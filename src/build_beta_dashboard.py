@@ -609,21 +609,39 @@ JS = r"""
   }
 
   // ---- PRN Southeast: one baler at another warehouse, from the same poll log; never in Monroe's totals
+  const PR = { wk: curWeek };
+  function renderPrnDays(Pn) {                          // one week, day by day
+    const first = mondayOf(Pn.first_day), opts = []; for (let w = curWeek; w >= first && opts.length < 60; w = addDays(w, -7)) opts.push([w, weekLabel(w)]);
+    pager($("#prnPager"), opts, PR.wk, v => { PR.wk = v; renderPrnDays(Pn); });
+    const by = new Map(Pn.days.map(d => [d[0], d]));
+    const days = [0, 1, 2, 3, 4, 5, 6].map(i => addDays(PR.wk, i)).filter((d, i) => i < 5 || by.has(d));
+    const rows = days.map(d => { const x = by.get(d); return { d, lbs: x ? x[1] : 0, bales: x ? x[2] : 0, avg: !!(x && x[3]) }; });
+    const tl = rows.reduce((t, r) => t + r.lbs, 0), tb = rows.reduce((t, r) => t + r.bales, 0), max = Math.max(1, ...rows.map(r => r.lbs));
+    const upto = live ? live.day : D.today;
+    $("#prnDayTitle").textContent = (PR.wk === curWeek ? "This week so far: " : "The week of " + fmtDay(PR.wk, { month: "short", day: "numeric" }) + ": ") + fmt(tl) + " lbs in " + fmt(tb) + " bale" + (Math.round(tb) === 1 ? "" : "s");
+    $("#prnDays").innerHTML = '<div class="table-wrap"><table><thead><tr><th>Day</th><th></th><th class="num">Pounds</th><th class="num">Bales</th><th class="num">Lbs a bale</th></tr></thead><tbody>'
+      + rows.map(r => '<tr><td class="mname">' + h(fmtDay(r.d, { weekday: "short", month: "short", day: "numeric" })) + (r.d === upto ? ' <span class="muted">today</span>' : "") + '</td><td style="width:40%">' + (r.lbs > 0 ? '<span class="wkbar" style="width:' + (100 * r.lbs / max).toFixed(1) + '%"></span>' : "") + '</td><td class="num">'
+        + (r.lbs ? fmt(r.lbs) + (r.avg ? "*" : "") : '<span class="muted">' + (r.d > upto ? "" : "–") + '</span>') + '</td><td class="num">' + (r.bales >= 0.5 ? fmt(r.bales) : '<span class="muted">' + (r.d > upto ? "" : "–") + '</span>') + '</td><td class="num">' + (r.bales >= 0.5 ? fmt(r.lbs / r.bales) : "") + '</td></tr>').join("")
+      + '</tbody><tfoot><tr><td>Week</td><td></td><td class="num total">' + fmt(tl) + '</td><td class="num total">' + fmt(tb) + '</td><td class="num">' + (tb >= 0.5 ? fmt(tl / tb) : "") + '</td></tr></tfoot></table></div>'
+      + (rows.some(r => r.avg) ? '<div class="card-foot">* averaged over the days between two sightings of the job.</div>' : "");
+  }
   function renderPrn() {
     const Pn = D.prn;
-    if (!Pn || !(Pn.days || []).length) { $("#prnStrip").innerHTML = ""; $("#prnWeeks").innerHTML = '<div class="empty">No PRN Southeast baler jobs in the cieTrade poll log yet.</div>'; return; }
+    if (!Pn || !(Pn.days || []).length) { $("#prnStrip").innerHTML = ""; $("#prnDays").innerHTML = ""; $("#prnWeeks").innerHTML = '<div class="empty">No PRN Southeast baler jobs in the cieTrade poll log yet.</div>'; return; }
     const wkOf = new Map(); Pn.days.forEach(([d, lbs, bales, avg]) => { const w = mondayOf(d), a = wkOf.get(w) || { lbs: 0, bales: 0, avg: false }; a.lbs += lbs; a.bales += bales; a.avg = a.avg || !!avg; wkOf.set(w, a); });
     const weeks = []; for (let i = 0; i < 13; i++) weeks.push(addDays(curWeek, -7 * i));
     const get = w => wkOf.get(w) || { lbs: 0, bales: 0, avg: false };
     const per = a => a.bales >= 0.5 ? fmt(a.lbs / a.bales) : "–";
     const cell = (label, value, sub, tone) => '<div><div class="sl">' + label + '</div><div class="sv">' + value + '</div>' + (sub ? '<div class="ss ' + (tone || "") + '">' + sub + '</div>' : "") + '</div>';
+    const td = Pn.days.find(d => d[0] === (live ? live.day : D.today)) || [null, 0, 0];
     const tw = get(curWeek), lw = get(addDays(curWeek, -7)), open = (Pn.open_jobs || []), last = (Pn.entries || [])[0];
     const when = t => fmtShort(t.slice(0, 10)) + " " + clock(parseTs(t));
     const oLbs = open.reduce((t, j) => t + j.lbs, 0), oBales = open.reduce((t, j) => t + j.bales, 0);
-    $("#prnStrip").innerHTML = cell("This week · " + h(Pn.name), fmt(tw.lbs) + ' <span class="unit">lbs</span>', fmt(tw.bales) + " bales" + (tw.bales >= 0.5 ? " · " + per(tw) + " lbs a bale" : ""))
-      + cell("Last week", fmt(lw.lbs), fmt(lw.bales) + " bales")
+    $("#prnStrip").innerHTML = cell("Today · " + h(Pn.name), fmt(td[1]) + ' <span class="unit">lbs</span>', fmt(td[2]) + " bale" + (Math.round(td[2]) === 1 ? "" : "s") + (td[2] >= 0.5 ? " · " + fmt(td[1] / td[2]) + " lbs a bale" : ""))
+      + cell("This week", fmt(tw.lbs), fmt(tw.bales) + " bales · last week " + fmt(lw.lbs) + " lbs")
       + cell("Open job" + (open.length === 1 ? " " + open[0].job : open.length ? "s" : ""), open.length ? fmt(oLbs) : "–", open.length ? fmt(oBales) + " bales so far · opened " + h(fmtShort(open[0].opened.slice(0, 10))) : "no job open", open.length ? "" : "warn")
       + cell("Last entry", last ? '<span class="small">' + h(when(last.t)) + '</span>' : "–", last ? (last.lbs > 0 ? "+" : "") + fmt(last.lbs) + " lbs" + (last.bales ? " · " + (last.bales > 0 ? "+" : "") + last.bales + " bale" + (Math.abs(last.bales) === 1 ? "" : "s") : "") : "");
+    renderPrnDays(Pn);
     const max = Math.max(1, ...weeks.map(w => get(w).lbs));
     $("#prnTitle").textContent = "The last 13 weeks came to " + compact(weeks.reduce((t, w) => t + get(w).lbs, 0)) + " lbs in " + fmt(weeks.reduce((t, w) => t + get(w).bales, 0)) + " bales";
     $("#prnWeeks").innerHTML = '<div class="table-wrap"><table><thead><tr><th>Week of</th><th></th><th class="num">Pounds</th><th class="num">Bales</th><th class="num">Lbs a bale</th></tr></thead><tbody>'
@@ -850,6 +868,11 @@ def render(D: dict) -> str:
     </section>
     <section class="view" data-view="prn" hidden>
       <div class="strip" id="prnStrip"></div>
+      <div class="controls"><div class="pager" id="prnPager"></div></div>
+      <div class="card">
+        <div class="card-head"><h2 id="prnDayTitle">By day</h2><div class="card-meta">each day's pounds and bales as entered in cieTrade</div></div>
+        <div id="prnDays"></div>
+      </div>
       <div class="card">
         <div class="card-head"><h2 id="prnTitle">By week</h2><div class="card-meta">pounds and bales as entered in cieTrade · not part of Monroe's totals</div></div>
         <div id="prnWeeks"></div>

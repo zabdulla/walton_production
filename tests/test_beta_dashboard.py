@@ -86,7 +86,7 @@ def test_dataset_carries_bale_counts_and_prn_southeast(tmp_path) -> None:
     assert D["prn"]["days"] == [["2026-09-28", 9000, 5.0, 0]]
     assert "PRN SE BALER" not in D["machines"]                                   # another warehouse: never in Monroe's rows or totals
     page = bb.render(D)
-    assert 'id="prnWeeks"' in page and 'href="#prn"' in page and "renderPrn()" in page
+    assert 'id="prnWeeks"' in page and 'id="prnDays"' in page and 'id="prnPager"' in page and 'href="#prn"' in page and "renderPrn()" in page
     # a status file from before this change has neither key: the page still builds, with the config defaults
     D0 = bb.dataset(df, {k: v for k, v in status.items() if k not in ("bales", "prn_se")}, today=date(2026, 9, 30))
     assert D0["prn"] is None and D0["bale"]["machines"] == ["AUTO TIE BALER", "BALER 1", "BALER 2"] and all(r[7] == 0 for r in D0["rows"])
