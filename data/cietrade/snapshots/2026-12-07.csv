@@ -1,0 +1,9 @@
+Snapshot,Job No,Job Date,Warehouse,Warehouse Status,Machine,Status,Post Date,Start-Time,End-Time,Elapsed-Time,UOM,Input Qty,Output Qty,Yield Loss Qty,Department,Description,Input Value,Output Value,Expenses,User Defined 1,UserDefined2,Input Units,Output Units,Operator,Finished Product
+2026-12-07T00:05:35,17163,2026-11-09,Plus Monroe Warehouse,IN PROCESS,AUTO-TIE BALER,Work,,11:12AM,,12:48:00,LBS,0.0,156297.0,-156297.0,Plus Materials,,0.0,0.0,0.0,,,0,7,,
+2026-12-07T00:05:35,17164,2026-11-09,Plus Monroe Warehouse,IN PROCESS,EXTRUDER,Work,,11:13AM,,12:47:00,LBS,0.0,281247.0,-281247.0,Plus Materials,,0.0,0.0,0.0,,,0,3,,
+2026-12-07T00:05:35,17165,2026-11-09,Plus Monroe Warehouse,IN PROCESS,GUILLOTINE,Work,,11:14AM,,12:46:00,LBS,0.0,332188.0,-332188.0,Plus Materials,,0.0,0.0,0.0,,,0,16,,
+2026-12-07T00:05:35,17166,2026-11-09,Plus Monroe Warehouse,IN PROCESS,SHREDDER,Work,,11:14AM,,12:46:00,LBS,0.0,0.0,0.0,Plus Materials,,0.0,0.0,0.0,,,0,0,LOGISTICS@PLUSMATERIALS.COM,
+2026-12-07T00:05:35,17167,2026-11-09,Plus Monroe Warehouse,IN PROCESS,SHREDDER/GRINDER,Work,,11:14AM,,12:46:00,LBS,0.0,221163.0,-221163.0,Plus Materials,,0.0,0.0,0.0,,,0,1,,
+2026-12-07T00:05:35,17168,2026-11-09,Plus Monroe Warehouse,IN PROCESS,GREEN MAX DENSIFIER,Work,,11:19AM,,12:41:00,LBS,0.0,40710.0,-40710.0,Plus Materials,,0.0,0.0,0.0,,,0,4,,
+2026-12-07T00:05:35,17169,2026-11-09,Plus Monroe Warehouse,IN PROCESS,SMALL GRINDER,Work,,11:19AM,,12:41:00,LBS,0.0,0.0,0.0,Plus Materials,,0.0,0.0,0.0,,,0,0,LOGISTICS@PLUSMATERIALS.COM,
+2026-12-07T00:05:35,17170,2026-12-03,PRN Southeast,IN PROCESS,BALER,Work,,10:18AM,,13:42:00,LBS,2868.0,9747.0,-6879.0,Plus Materials,,141.99,0.0,0.0,,,12,7,,
