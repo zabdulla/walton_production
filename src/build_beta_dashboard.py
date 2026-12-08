@@ -1,8 +1,8 @@
 """The production dashboard: docs/index.html.
 
-One page, five views (Today · Week · Shifts · Machines · More), a sidebar on desktop
+One page (Today · Live · Week · Shifts · Machines · PRN Southeast · More), a sidebar on desktop
 that becomes a bottom tab bar on a phone. The page carries the last 26 weeks of
-shift-day-machine rows (pounds, machine hours, man hours, expense) as JSON and renders
+shift-day-machine rows (pounds, machine hours, man hours, expense, bales on the balers) as JSON and renders
 every view in the browser, so the day, week, shift and metric selectors need no
 rebuild. Inputs are the same as the current site: data/aggregated_daily_data.xlsx,
 data/cietrade_status.json (End of Shift reports, freshness) and the live feed gist
@@ -24,7 +24,7 @@ from pathlib import Path
 import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from config import DATA_DIR, DEFAULT_WEEKS, LIVE_FEED_URL, PROJECT_ROOT, RUNNING_AVG_WINDOW, machine_rank  # noqa: E402
+from config import BALE_LBS_RANGE, BALE_MACHINES, BALE_TYPICAL_LBS, DATA_DIR, DEFAULT_WEEKS, LIVE_FEED_URL, PROJECT_ROOT, RUNNING_AVG_WINDOW, machine_rank  # noqa: E402
 
 DEFAULT_INPUT = DATA_DIR / "aggregated_daily_data.xlsx"
 STATUS_PATH = DATA_DIR / "cietrade_status.json"
@@ -76,7 +76,10 @@ def dataset(df: pd.DataFrame, status: dict, today: date | None = None, weeks: in
     dates = sorted(x.strftime("%Y-%m-%d") for x in g["Date"].unique())
     di = {s: i for i, s in enumerate(dates)}
     mi = {m: i for i, m in enumerate(machines)}
-    rows = [[di[r.Date.strftime("%Y-%m-%d")], SHIFTS.index(r.Shift), mi[r.Machine_Name], round(float(r.lbs)), round(float(r.mh), 2), round(float(r.manh), 2), round(float(r.cost), 2)]
+    bales = status.get("bales") or {}
+    counted = {(d_, s_, m_): u for d_, s_, m_, u in bales.get("rows", [])}       # cieTrade's bale count per baler shift-day
+    rows = [[di[r.Date.strftime("%Y-%m-%d")], SHIFTS.index(r.Shift), mi[r.Machine_Name], round(float(r.lbs)), round(float(r.mh), 2), round(float(r.manh), 2), round(float(r.cost), 2),
+             counted.get((r.Date.strftime("%Y-%m-%d"), r.Shift, r.Machine_Name), 0)]
             for r in g.itertuples(index=False)]
     have = df.loc[df["Date"] <= pd.Timestamp(today), "Date"]
     data_through = (have.max() if len(have) else pd.Timestamp(today)).strftime("%Y-%m-%d")
@@ -98,6 +101,9 @@ def dataset(df: pd.DataFrame, status: dict, today: date | None = None, weeks: in
         "shifts": list(SHIFTS), "dates": dates, "rows": rows,
         "reports": sorted(eos.get("reports", []), key=lambda r: (r["date"], r["shift"])),
         "flags": list(status.get("shift_flags", [])),
+        "bale": {"machines": list(bales.get("machines", BALE_MACHINES)), "lo": bales.get("range", BALE_LBS_RANGE)[0], "hi": bales.get("range", BALE_LBS_RANGE)[1],
+                 "typ": dict(bales.get("typical", {})), "def": bales.get("default", BALE_TYPICAL_LBS)},
+        "prn": status.get("prn_se"),
         "avg_window": RUNNING_AVG_WINDOW, "facet_weeks": DEFAULT_WEEKS, "feed": LIVE_FEED_URL,
     }
 
@@ -163,6 +169,7 @@ a { color:var(--brand-ink); }
 .bar-norm { position:absolute; top:-3px; bottom:-3px; width:2px; background:var(--ink-2); }
 .bar-val { text-align:right; font-weight:650; font-variant-numeric:tabular-nums; } .bar-sub { grid-column:2/5; font-size:11px; color:var(--muted); margin-top:-4px; }
 .bar-val small { display:block; font-size:11px; font-weight:500; }
+td.num small.bl { display:block; font-size:11px; font-weight:500; color:var(--muted); } #prnFeed li { grid-template-columns:132px 1fr auto; } .wkbar { display:inline-block; height:8px; border-radius:0 3px 3px 0; background:var(--brand); vertical-align:middle; min-width:1px; }
 .empty { color:var(--muted); font-size:14px; padding:8px 0; }
 .flags { list-style:none; margin:8px 0 0; padding:0; font-size:13px; color:var(--ink-2); } .flags:empty { display:none; }
 .flags li { display:flex; gap:8px; align-items:flex-start; padding:6px 0; border-top:1px solid var(--line); } .flags svg { width:16px; height:16px; flex:none; stroke:var(--warn); fill:none; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; margin-top:1px; }
@@ -245,9 +252,10 @@ ICONS = {
     "shifts": '<svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>',
     "machines": '<svg viewBox="0 0 24 24"><path d="M3 17l5-6 4 4 4-7 5 5"/><path d="M3 21h18"/></svg>',
     "live": '<svg viewBox="0 0 24 24"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg>',
+    "prn": '<svg viewBox="0 0 24 24"><path d="M3 9l9-5 9 5v10H3z"/><path d="M3 9l9 5 9-5M12 14v5"/></svg>',
     "more": '<svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/></svg>',
 }
-NAV = [("today", "Today"), ("live", "Live"), ("week", "Week"), ("shifts", "Shifts"), ("machines", "Machines"), ("more", "More")]
+NAV = [("today", "Today"), ("live", "Live"), ("week", "Week"), ("shifts", "Shifts"), ("machines", "Machines"), ("prn", "PRN Southeast"), ("more", "More")]
 
 JS = r"""
 (function () {
@@ -284,6 +292,20 @@ JS = r"""
   const byMachine = pred => aggBy(pred, r => D.machines[r[2]]);
   const sumLbs = pred => { let t = 0; for (const r of D.rows) if (pred(r)) t += r[3]; return t; };
   const dayLbs = (day, sh) => sumLbs(r => D.dates[r[0]] === day && shiftOk(r, sh));
+
+  // ---- bales: cieTrade's count where it is believable for the weight, otherwise an estimate from the weight (est)
+  const BALE = D.bale || { machines: [], lo: 500, hi: 2500, typ: {}, def: 1200 }, isBaler = m => BALE.machines.includes(m);
+  function baleOf(m, lbs, units) {
+    if (!isBaler(m) || !(lbs > 0)) return null;
+    const per = units > 0 ? lbs / units : Infinity;
+    return per >= BALE.lo && per <= BALE.hi ? { n: units, est: false } : { n: lbs / (BALE.typ[m] || BALE.def), est: true };
+  }
+  const baleSum = list => { let n = 0, est = false, any = false; list.forEach(b => { if (!b) return; any = true; n += b.n; est = est || b.est; }); return any ? { n, est } : null; };
+  const baleTxt = b => (b.est ? "≈" : "") + fmt(b.n) + " bale" + (Math.round(b.n) === 1 ? "" : "s");
+  function balesBy(pred, keyFn) {                       // each shift-day row judged on its own, then added up
+    const out = new Map(); for (const r of D.rows) { const m = D.machines[r[2]]; if (!isBaler(m) || !pred(r)) continue; const b = baleOf(m, r[3], r[7] || 0); if (!b) continue; const k = keyFn(r), a = out.get(k); out.set(k, a ? { n: a.n + b.n, est: a.est || b.est } : b); } return out;
+  }
+  const baleNote = "≈ means the bale count was not entered in cieTrade for that shift, so it is estimated from the weight";
 
   // ---- shared widgets
   function seg(el, options, active, onPick) {
@@ -344,6 +366,11 @@ JS = r"""
       const ps = aggBy(r => D.dates[r[0]] === day && shiftOk(r, sh), r => D.machines[r[2]] + "|" + D.shifts[r[1]]);
       per.forEach((a, m) => { a.by = {}; ps.forEach((v, k) => { if (k.startsWith(m + "|")) a.by[k.split("|")[1]] = v.lbs; }); });
     }
+    // bales per baler and shift: the live feed's count today, the embedded rows otherwise
+    const bl = new Map();
+    if (isLive) live.machines.forEach(m => { if (!isBaler(m.m)) return; const o = {}; Object.keys(m.by_shift || {}).forEach(k => { if (sh === "all" || k === sh) { const b = baleOf(m.m, m.by_shift[k], (m.units_by_shift || {})[k] || 0); if (b) o[k] = b; } }); bl.set(m.m, o); });
+    else balesBy(r => D.dates[r[0]] === day && shiftOk(r, sh), r => D.machines[r[2]] + "|" + D.shifts[r[1]]).forEach((b, k) => { const [m, s] = k.split("|"); if (!bl.has(m)) bl.set(m, {}); bl.get(m)[s] = b; });
+    const baleDay = m => baleSum(Object.values(bl.get(m) || {}));
     const norm = normalFor(day, sh);
     const ms = [...per.entries()].filter(([, a]) => a.lbs > 0).sort(byOrder(x => x[0]));
     let max = 1; ms.forEach(([m, a]) => { max = Math.max(max, a.lbs, (norm.per.get(m) || {}).lbs || 0); });
@@ -353,24 +380,25 @@ JS = r"""
     const bars = $("#todayBars");
     if (!ms.length) { bars.innerHTML = '<div class="empty">' + (closures.has(day) ? "Plant closed." : "Nothing booked" + (sh === "all" ? "" : " to the " + sh + " shift") + (isLive ? " yet." : " this day.")) + '</div>'; }
     else bars.innerHTML = ms.map(([m, a]) => { const nv = (norm.per.get(m) || {}).lbs || 0; const p = pct(a.lbs, nv);
-      const col = h(D.colors[m] || "#4a3aa7");
+      const col = h(D.colors[m] || "#4a3aa7"), bd = baleDay(m);
       let fill;
       if (sh === "all") {                                 // one segment per shift, the same hue in three shades, a 2px surface gap between
         const segs = SHIFT_ORDER.map(k => [k, Math.max(0, (a.by || {})[k] || 0)]).filter(([, v]) => v > 0);
         const other = a.lbs - segs.reduce((t, [, v]) => t + v, 0);
         if (other > 0.5) segs.push(["other", other]);
         let left = 0;
-        fill = segs.map(([k, v], i) => { const w = 100 * v / max, html = '<div class="bar-seg" style="left:' + left.toFixed(2) + '%;width:' + w.toFixed(2) + '%;background:' + col + ';opacity:' + SHADE[k] + '" data-lbs="' + Math.round(v) + '"' + (i === segs.length - 1 ? ' data-end="1"' : "") + '><span>' + (k === "other" ? "" : k) + '</span></div>'; left += w; return html; }).join("");
+        fill = segs.map(([k, v], i) => { const w = 100 * v / max, html = '<div class="bar-seg" style="left:' + left.toFixed(2) + '%;width:' + w.toFixed(2) + '%;background:' + col + ';opacity:' + SHADE[k] + '" data-lbs="' + Math.round(v) + '"' + ((bl.get(m) || {})[k] ? ' data-bales="' + h(baleTxt(bl.get(m)[k])) + '"' : "") + (i === segs.length - 1 ? ' data-end="1"' : "") + '><span>' + (k === "other" ? "" : k) + '</span></div>'; left += w; return html; }).join("");
       } else fill = '<div class="bar-fill" style="width:' + (100 * a.lbs / max).toFixed(1) + '%;background:' + col + '"></div>';
       return '<div class="bar-row" data-lbs="' + Math.round(a.lbs) + '">' + swatch(m) + '<span class="bar-name">' + h(name(m)) + '</span><div class="bar-track">' + fill
         + (nv ? '<div class="bar-norm" style="left:' + (100 * nv / max).toFixed(1) + '%" title="normal ' + fmt(nv) + '"></div>' : "") + '</div>'
         + '<span class="bar-val">' + fmt(a.lbs) + (p === null ? "" : '<small class="' + (p >= 0 ? "up" : "down") + '">' + (p >= 0 ? "+" : "") + p + '%</small>') + '</span>'
+        + (bd ? '<div class="bar-sub">' + h(baleTxt(bd)) + (bd.n >= 0.5 ? " · " + fmt(a.lbs / bd.n) + " lbs a bale" + (bd.est ? " assumed" : "") : "") + '</div>' : "")
         + (a.flag ? '<div class="bar-sub warn">quiet ' + a.quiet + ' min</div>' : "") + '</div>'; }).join("");
     $$(".bar-seg", bars).forEach(el => {
       const lab = el.firstChild; lab.style.visibility = el.clientWidth >= lab.scrollWidth + 12 ? "" : "hidden";
       const row = el.closest(".bar-row"), mname = row.querySelector(".bar-name").textContent, dayLbs = +row.dataset.lbs;
       const shiftName = lab.textContent || "other", lbsSeg = +el.dataset.lbs;
-      const on = ev => { ev.stopPropagation(); showTip(ev, mname + " · " + shiftName + " shift", [["Pounds", fmt(lbsSeg)], ["Share of the day", Math.round(100 * lbsSeg / Math.max(dayLbs, 1)) + "%"], ["Machine total", fmt(dayLbs)]]); };
+      const on = ev => { ev.stopPropagation(); showTip(ev, mname + " · " + shiftName + " shift", [["Pounds", fmt(lbsSeg)]].concat(el.dataset.bales ? [["Bales", el.dataset.bales]] : [], [["Share of the day", Math.round(100 * lbsSeg / Math.max(dayLbs, 1)) + "%"], ["Machine total", fmt(dayLbs)]])); };
       el.addEventListener("pointermove", on); el.addEventListener("pointerdown", on); el.addEventListener("pointerleave", leaveTip);
     });
     // the clock's corrections for this day: entries credited to another shift than the job's tag, weekend work
@@ -383,6 +411,7 @@ JS = r"""
     // one-line key under the bars; the Guillotine rule behind a disclosure
     $("#todayKey").innerHTML = !ms.length ? "" : (norm.n ? '<span><i class="k-tick"></i>normal ' + wdName[dow(day)] + ' for the machine, with the difference beside the value</span>' : '<span>No earlier ' + wdName[dow(day)] + 's to compare against</span>')
       + (sh === "all" ? '<span><i class="k-sh"></i><i class="k-sh" style="opacity:.72"></i><i class="k-sh" style="opacity:.46"></i>1st · 2nd · 3rd</span>' : "")
+      + (ms.some(([m]) => (baleDay(m) || {}).est) ? '<span>' + baleNote + '</span>' : "")
       + '<details><summary>How Guillotine is counted</summary>Guillotine books rolls in rather than pounds out, so its rolls count as its output; the normal day is the average of the last ' + (norm.n || 4) + ' ' + wdName[dow(day)] + 's with data.</details>';
     // status strip
     const wk = mondayOf(day), lwEnd = addDays(day, -7), lw = mondayOf(lwEnd);
@@ -442,7 +471,7 @@ JS = r"""
       const all = L.changes || [], shown = LV.all ? all : all.slice(0, 8);
       shown.forEach(c => {
         const li = document.createElement("li"); const t = document.createElement("span"); t.className = "t"; t.textContent = clock(parseTs(c.t1));
-        const w = document.createElement("span"); w.textContent = name(c.m) + (c.s ? " · " + c.s : "") + (c.units ? " · " + (c.units > 0 ? "+" : "") + c.units + " units" : "");
+        const w = document.createElement("span"); w.textContent = name(c.m) + (c.s ? " · " + c.s : "") + (c.units ? " · " + (c.units > 0 ? "+" : "") + c.units + (isBaler(c.m) ? " bale" + (Math.abs(c.units) === 1 ? "" : "s") : " units") : "");
         const v = document.createElement("span"); v.className = "v" + (c.lbs < 0 ? " neg" : ""); v.textContent = (c.lbs > 0 ? "+" : "") + fmt(c.lbs) + " lbs";
         li.append(t, w, v); feed.appendChild(li); });
       if (!all.length) { const li = document.createElement("li"); li.className = "empty"; li.textContent = "Nothing entered yet this production day."; feed.appendChild(li); }
@@ -461,6 +490,8 @@ JS = r"""
       const u = document.createElement("span"); u.className = "unit"; u.textContent = "lbs"; v.appendChild(u);
       const s = document.createElement("div"); s.className = "ts";
       const parts = SHIFT_ORDER.filter(k => m.by_shift && m.by_shift[k]).map(k => k + "\u00a0" + fmt(m.by_shift[k]));
+      const tb = baleSum(Object.keys(m.by_shift || {}).map(k => baleOf(m.m, m.by_shift[k], (m.units_by_shift || {})[k] || 0)));
+      if (tb) parts.unshift(baleTxt(tb).replace(" ", "\u00a0"));
       parts.push("last\u00a0" + clock(parseTs(m.last_change)).replace(" ", "\u00a0"));
       s.textContent = parts.join(" · ");                                   // each part wraps as a whole
       t.append(n, v, s);
@@ -567,11 +598,62 @@ JS = r"""
       sh === "all" ? [["Pounds", fmt(el.dataset.v)], ["Machine, all shifts", fmt(el.dataset.mv)], ["Day total", fmt(el.dataset.t)]] : [["Pounds", fmt(el.dataset.v)], ["Day total", fmt(el.dataset.t)]]);
       el.addEventListener("pointermove", on); el.addEventListener("pointerdown", on); el.addEventListener("pointerleave", leaveTip); });
     // table
-    const rows = machines.map(m => ({ m, days: days.map(d => val(d, m)), total: days.reduce((t, d) => t + val(d, m), 0) }));
+    const wb = balesBy(inWeek, r => D.dates[r[0]] + "|" + D.machines[r[2]]);          // bales per baler and day
+    const bcell = b => b ? '<small class="bl">' + h(baleTxt(b)) + '</small>' : "";
+    const rows = machines.map(m => ({ m, days: days.map(d => val(d, m)), total: days.reduce((t, d) => t + val(d, m), 0), bales: days.map(d => wb.get(d + "|" + m) || null) }));
+    const anyEst = rows.some(r => r.bales.some(b => b && b.est));
     $("#weekTable").innerHTML = !rows.length ? '<div class="empty">Nothing booked' + (sh === "all" ? "" : " to the " + sh + " shift") + ' this week.</div>'
       : '<div class="table-wrap"><table><thead><tr><th>Machine</th>' + days.map(d => '<th class="num">' + fmtDay(d, { weekday: "short", day: "numeric" }) + '</th>').join("") + '<th class="num">Week</th></tr></thead><tbody>'
-        + rows.map(r => '<tr><td class="mname">' + swatch(r.m) + h(name(r.m)) + '</td>' + r.days.map(v => '<td class="num">' + (v ? fmt(v) : '<span class="muted">–</span>') + '</td>').join("") + '<td class="num total">' + fmt(r.total) + '</td></tr>').join("")
-        + '</tbody><tfoot><tr><td>Plant</td>' + totals.map(v => '<td class="num">' + (v ? fmt(v) : "") + '</td>').join("") + '<td class="num total">' + fmt(total) + '</td></tr></tfoot></table></div>';
+        + rows.map(r => '<tr><td class="mname">' + swatch(r.m) + h(name(r.m)) + '</td>' + r.days.map((v, i) => '<td class="num">' + (v ? fmt(v) : '<span class="muted">–</span>') + bcell(r.bales[i]) + '</td>').join("") + '<td class="num total">' + fmt(r.total) + bcell(baleSum(r.bales)) + '</td></tr>').join("")
+        + '</tbody><tfoot><tr><td>Plant</td>' + totals.map(v => '<td class="num">' + (v ? fmt(v) : "") + '</td>').join("") + '<td class="num total">' + fmt(total) + '</td></tr></tfoot></table></div>' + (anyEst ? '<div class="card-foot">' + baleNote + '.</div>' : "");
+  }
+
+  // ---- PRN Southeast: one baler at another warehouse, from the same poll log; never in Monroe's totals
+  const PR = { wk: curWeek };
+  function renderPrnDays(Pn) {                          // one week, day by day
+    const first = mondayOf(Pn.first_day), opts = []; for (let w = curWeek; w >= first && opts.length < 60; w = addDays(w, -7)) opts.push([w, weekLabel(w)]);
+    pager($("#prnPager"), opts, PR.wk, v => { PR.wk = v; renderPrnDays(Pn); });
+    const by = new Map(Pn.days.map(d => [d[0], d]));
+    const days = [0, 1, 2, 3, 4, 5, 6].map(i => addDays(PR.wk, i)).filter((d, i) => i < 5 || by.has(d));
+    const rows = days.map(d => { const x = by.get(d); return { d, lbs: x ? x[1] : 0, bales: x ? x[2] : 0, avg: !!(x && x[3]) }; });
+    const tl = rows.reduce((t, r) => t + r.lbs, 0), tb = rows.reduce((t, r) => t + r.bales, 0), max = Math.max(1, ...rows.map(r => r.lbs));
+    const upto = live ? live.day : D.today;
+    $("#prnDayTitle").textContent = (PR.wk === curWeek ? "This week so far: " : "The week of " + fmtDay(PR.wk, { month: "short", day: "numeric" }) + ": ") + fmt(tl) + " lbs in " + fmt(tb) + " bale" + (Math.round(tb) === 1 ? "" : "s");
+    $("#prnDays").innerHTML = '<div class="table-wrap"><table><thead><tr><th>Day</th><th></th><th class="num">Pounds</th><th class="num">Bales</th><th class="num">Lbs a bale</th></tr></thead><tbody>'
+      + rows.map(r => '<tr><td class="mname">' + h(fmtDay(r.d, { weekday: "short", month: "short", day: "numeric" })) + (r.d === upto ? ' <span class="muted">today</span>' : "") + '</td><td style="width:40%">' + (r.lbs > 0 ? '<span class="wkbar" style="width:' + (100 * r.lbs / max).toFixed(1) + '%"></span>' : "") + '</td><td class="num">'
+        + (r.lbs ? fmt(r.lbs) + (r.avg ? "*" : "") : '<span class="muted">' + (r.d > upto ? "" : "–") + '</span>') + '</td><td class="num">' + (r.bales >= 0.5 ? fmt(r.bales) : '<span class="muted">' + (r.d > upto ? "" : "–") + '</span>') + '</td><td class="num">' + (r.bales >= 0.5 ? fmt(r.lbs / r.bales) : "") + '</td></tr>').join("")
+      + '</tbody><tfoot><tr><td>Week</td><td></td><td class="num total">' + fmt(tl) + '</td><td class="num total">' + fmt(tb) + '</td><td class="num">' + (tb >= 0.5 ? fmt(tl / tb) : "") + '</td></tr></tfoot></table></div>'
+      + (rows.some(r => r.avg) ? '<div class="card-foot">* averaged over the days between two sightings of the job.</div>' : "");
+  }
+  function renderPrn() {
+    const Pn = D.prn;
+    if (!Pn || !(Pn.days || []).length) { $("#prnStrip").innerHTML = ""; $("#prnDays").innerHTML = ""; $("#prnWeeks").innerHTML = '<div class="empty">No PRN Southeast baler jobs in the cieTrade poll log yet.</div>'; return; }
+    const wkOf = new Map(); Pn.days.forEach(([d, lbs, bales, avg]) => { const w = mondayOf(d), a = wkOf.get(w) || { lbs: 0, bales: 0, avg: false }; a.lbs += lbs; a.bales += bales; a.avg = a.avg || !!avg; wkOf.set(w, a); });
+    const weeks = []; for (let i = 0; i < 13; i++) weeks.push(addDays(curWeek, -7 * i));
+    const get = w => wkOf.get(w) || { lbs: 0, bales: 0, avg: false };
+    const per = a => a.bales >= 0.5 ? fmt(a.lbs / a.bales) : "–";
+    const cell = (label, value, sub, tone) => '<div><div class="sl">' + label + '</div><div class="sv">' + value + '</div>' + (sub ? '<div class="ss ' + (tone || "") + '">' + sub + '</div>' : "") + '</div>';
+    const td = Pn.days.find(d => d[0] === (live ? live.day : D.today)) || [null, 0, 0];
+    const tw = get(curWeek), lw = get(addDays(curWeek, -7)), open = (Pn.open_jobs || []), last = (Pn.entries || [])[0];
+    const when = t => fmtShort(t.slice(0, 10)) + " " + clock(parseTs(t));
+    const oLbs = open.reduce((t, j) => t + j.lbs, 0), oBales = open.reduce((t, j) => t + j.bales, 0);
+    $("#prnStrip").innerHTML = cell("Today · " + h(Pn.name), fmt(td[1]) + ' <span class="unit">lbs</span>', fmt(td[2]) + " bale" + (Math.round(td[2]) === 1 ? "" : "s") + (td[2] >= 0.5 ? " · " + fmt(td[1] / td[2]) + " lbs a bale" : ""))
+      + cell("This week", fmt(tw.lbs), fmt(tw.bales) + " bales · last week " + fmt(lw.lbs) + " lbs")
+      + cell("Open job" + (open.length === 1 ? " " + open[0].job : open.length ? "s" : ""), open.length ? fmt(oLbs) : "–", open.length ? fmt(oBales) + " bales so far · opened " + h(fmtShort(open[0].opened.slice(0, 10))) : "no job open", open.length ? "" : "warn")
+      + cell("Last entry", last ? '<span class="small">' + h(when(last.t)) + '</span>' : "–", last ? (last.lbs > 0 ? "+" : "") + fmt(last.lbs) + " lbs" + (last.bales ? " · " + (last.bales > 0 ? "+" : "") + last.bales + " bale" + (Math.abs(last.bales) === 1 ? "" : "s") : "") : "");
+    renderPrnDays(Pn);
+    const max = Math.max(1, ...weeks.map(w => get(w).lbs));
+    $("#prnTitle").textContent = "The last 13 weeks came to " + compact(weeks.reduce((t, w) => t + get(w).lbs, 0)) + " lbs in " + fmt(weeks.reduce((t, w) => t + get(w).bales, 0)) + " bales";
+    $("#prnWeeks").innerHTML = '<div class="table-wrap"><table><thead><tr><th>Week of</th><th></th><th class="num">Pounds</th><th class="num">Bales</th><th class="num">Lbs a bale</th></tr></thead><tbody>'
+      + weeks.map(w => { const a = get(w); return '<tr><td class="mname">' + h(fmtDay(w, { month: "short", day: "numeric" })) + (w === curWeek ? ' <span class="muted">this week</span>' : "") + '</td><td style="width:40%">' + (a.lbs > 0 ? '<span class="wkbar" style="width:' + (100 * a.lbs / max).toFixed(1) + '%"></span>' : "") + '</td><td class="num">' + (a.lbs ? fmt(a.lbs) + (a.avg ? "*" : "") : '<span class="muted">–</span>') + '</td><td class="num">' + (a.bales >= 0.5 ? fmt(a.bales) : '<span class="muted">–</span>') + '</td><td class="num">' + per(a) + '</td></tr>'; }).join("")
+      + '</tbody></table></div>';
+    $("#prnNote").textContent = "Pounds and bales count on the day they were entered in cieTrade, so a batch entered late shows as one large week after empty ones."
+      + (weeks.some(w => get(w).avg) ? " * includes pounds averaged over the days between two sightings of the job." : "") + " Data since " + fmtDay(Pn.first_day, { month: "short", day: "numeric", year: "numeric" }) + ".";
+    const feed = $("#prnFeed"); feed.replaceChildren();
+    (Pn.entries || []).forEach(c => { const li = document.createElement("li"); const t = document.createElement("span"); t.className = "t"; t.textContent = fmtDay(c.t.slice(0, 10), { month: "short", day: "numeric" }) + " " + clock(parseTs(c.t));
+      const w = document.createElement("span"); w.textContent = "job " + c.job + (c.bales ? " · " + (c.bales > 0 ? "+" : "") + c.bales + " bale" + (Math.abs(c.bales) === 1 ? "" : "s") : "");
+      const v = document.createElement("span"); v.className = "v" + (c.lbs < 0 ? " neg" : ""); v.textContent = (c.lbs > 0 ? "+" : "") + fmt(c.lbs) + " lbs"; li.append(t, w, v); feed.appendChild(li); });
+    if (!(Pn.entries || []).length) { const li = document.createElement("li"); li.className = "empty"; li.textContent = "No entries seen by the poller yet."; feed.appendChild(li); }
   }
 
   // ---- Shifts (End of Shift reports)
@@ -685,7 +767,7 @@ JS = r"""
   const app = $(".app");
   try { if (localStorage.getItem("beta-nav") === "collapsed") app.classList.add("collapsed"); } catch (e) {}
   $("#collapse").addEventListener("click", () => { app.classList.toggle("collapsed"); try { localStorage.setItem("beta-nav", app.classList.contains("collapsed") ? "collapsed" : "open"); } catch (e) {} });
-  const titles = { today: "Today", live: "Live", week: "Week at a glance", shifts: "End of Shift reports", machines: "Machines", more: "More" };
+  const titles = { today: "Today", live: "Live", week: "Week at a glance", shifts: "End of Shift reports", machines: "Machines", prn: "PRN Southeast baler", more: "More" };
   function show(n) { if (!titles[n]) n = "today"; $$(".view").forEach(v => { v.hidden = v.dataset.view !== n; }); $$("[data-nav]").forEach(a => a.classList.toggle("active", a.dataset.nav === n)); $("#pageTitle").textContent = titles[n]; hideTip(); window.scrollTo({ top: 0 }); if (n === "week" && typeof renderWeek === "function" && $("#weekPager").children.length) renderWeek(); if (n === "live" && typeof renderLive === "function") renderLive(); }
   window.addEventListener("hashchange", () => show(location.hash.slice(1)));
   show(location.hash.slice(1));
@@ -695,7 +777,7 @@ JS = r"""
   seg($("#metricSeg"), Object.entries(METRICS).map(([k, v]) => [k, v[0]]), M.metric, k => { M.metric = k; $("#metricSel").value = k; renderMachines(); });
   { const sel = $("#metricSel"); Object.entries(METRICS).forEach(([k, v]) => { const o = document.createElement("option"); o.value = k; o.textContent = v[0]; sel.appendChild(o); }); sel.value = M.metric;
     sel.addEventListener("change", () => { M.metric = sel.value; $$("#metricSeg .seg-btn").forEach(x => x.classList.toggle("active", x.dataset.k === sel.value)); renderMachines(); }); }
-  renderToday(); renderWeek(); renderShifts(); renderMachines();
+  renderToday(); renderWeek(); renderShifts(); renderMachines(); renderPrn();
   let rt; window.addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(() => { renderWeek(); renderToday(); renderLive(); }, 150); });
 
   // ---- live feed
@@ -714,7 +796,7 @@ JS = r"""
 
 def render(D: dict) -> str:
     nav_side = "".join(f'<a href="#{k}" data-nav="{k}">{ICONS[k]}<span>{lab}</span></a>' for k, lab in NAV)
-    nav_tab = "".join(f'<a href="#{k}" data-nav="{k}">{ICONS[k]}{lab}</a>' for k, lab in NAV if k != "more")
+    nav_tab = "".join(f'<a href="#{k}" data-nav="{k}">{ICONS[k]}{lab}</a>' for k, lab in NAV if k not in ("more", "prn"))
     banner = (f'<div class="banner">cieTrade API unavailable since {e(str(D["api_down_since"])[:16].replace("T", " "))}; figures are through the last good poll.</div>'
               if D.get("api_down_since") else "")
     data = json.dumps(D, separators=(",", ":")).replace("</", "<\\/")
@@ -784,9 +866,27 @@ def render(D: dict) -> str:
       <div class="controls"><div class="seg" id="machSeg" role="group" aria-label="Shift"></div><div class="seg only-desk" id="metricSeg" role="group" aria-label="Metric"></div><select class="sel only-phone" id="metricSel" aria-label="Metric"></select><div class="controls-note" id="machNote"></div></div>
       <div class="facets" id="facets"></div>
     </section>
+    <section class="view" data-view="prn" hidden>
+      <div class="strip" id="prnStrip"></div>
+      <div class="controls"><div class="pager" id="prnPager"></div></div>
+      <div class="card">
+        <div class="card-head"><h2 id="prnDayTitle">By day</h2><div class="card-meta">each day's pounds and bales as entered in cieTrade</div></div>
+        <div id="prnDays"></div>
+      </div>
+      <div class="card">
+        <div class="card-head"><h2 id="prnTitle">By week</h2><div class="card-meta">pounds and bales as entered in cieTrade · not part of Monroe's totals</div></div>
+        <div id="prnWeeks"></div>
+        <div class="card-foot" id="prnNote"></div>
+      </div>
+      <div class="card">
+        <div class="card-head"><h2>Latest entries</h2><div class="card-meta">newest first · each line is one change seen by the poller</div></div>
+        <ol class="feed" id="prnFeed"></ol>
+      </div>
+    </section>
     <section class="view" data-view="more" hidden>
       <div class="card"><div class="card-head"><h2>More</h2></div>
       <ul class="links">
+        <li><a href="#prn" data-nav="prn">PRN Southeast baler</a><span>pounds and bales from the PRN Southeast warehouse, kept apart from Monroe's totals</span></li>
         <li><a href="classic/">Classic dashboard</a><span>the previous site: every chart and table, weekly trends, costs</span></li>
         <li><a href="classic/daily.html">Classic daily details</a><span>day-by-day calendar with notes and validation</span></li>
         <li><a href="shift/">End of Shift form</a><span>for supervisors, works on a phone</span></li>

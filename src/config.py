@@ -343,6 +343,19 @@ CIETRADE_BASE_URL = "https://api.cietrade.net"
 CIETRADE_DATA_DIR = DATA_DIR / "cietrade"                 # polls.jsonl, posted.csv, snapshots/  (committed)
 CIETRADE_EXPORT_DIR = DATA_DIR / "cietrade_exports"       # manual Converting Inquiry CSV exports (history)
 CIETRADE_SITES = {"Plus Monroe Warehouse", "Monroe Processing Warehouse"}
+# PRN Southeast: a second warehouse with one baler, tracked beside Monroe and never added
+# to Monroe's plant totals. Its cieTrade line is plain "BALER", which means nothing at Monroe.
+PRN_SE_SITES = {"PRN Southeast"}
+PRN_SE_NAME = "PRN Southeast"
+PRN_SE_LINES = {"BALER": "PRN SE BALER"}
+
+# Bale counts: cieTrade's Output Units on a baler job. A shift-day's count is believed when
+# its pounds per bale fall inside BALE_LBS_RANGE; otherwise the count was not (fully) entered
+# and the dashboard shows an estimate from the weight, marked with "≈".
+BALE_MACHINES: tuple[str, ...] = ("AUTO TIE BALER", "BALER 1", "BALER 2")
+BALE_LBS_RANGE = (500, 2500)
+BALE_TYPICAL_LBS = 1200          # used until a machine has enough counted bales of its own
+
 CIETRADE_POSTED_LOOKBACK_DAYS = 14                        # each poll re-reads postings this far back
 CIETRADE_POLL_INTERVAL_MIN = 10
 

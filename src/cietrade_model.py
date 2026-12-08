@@ -146,6 +146,8 @@ def read_export_csv(path: Path) -> pd.DataFrame:
     df["Job Date"] = _parse_dates(df["Job Date"])
     df["Post Date"] = _parse_dates(df["Post Date"])
     df["Output Qty"] = pd.to_numeric(df["Output Qty"].astype(str).str.replace(",", ""), errors="coerce").fillna(0.0)
+    units = df["Output Units"] if "Output Units" in df.columns else pd.Series(0, index=df.index)
+    df["Output Units"] = pd.to_numeric(units.astype(str).str.replace(",", ""), errors="coerce").fillna(0.0)   # bales, where the job counts them
     df["Job No"] = pd.to_numeric(df["Job No"], errors="coerce").astype("Int64")
     return df.dropna(subset=["Job No"]).astype({"Job No": int})
 
@@ -196,8 +198,12 @@ def _tod(s: pd.Series) -> pd.Series:
     return pd.to_timedelta(t.dt.hour * 60 + t.dt.minute, unit="m")
 
 
-def job_master(raw: pd.DataFrame, sites: set = CIETRADE_SITES) -> tuple[pd.DataFrame, list[str]]:
-    """One row per site job: its latest observation (a posted observation always wins)."""
+def job_master(raw: pd.DataFrame, sites: set = CIETRADE_SITES, machine_map: dict | None = None) -> tuple[pd.DataFrame, list[str]]:
+    """One row per site job: its latest observation (a posted observation always wins).
+
+    ``machine_map`` (cieTrade line -> series) replaces MACHINE_MAP for another site, whose
+    line names mean other machines (PRN Southeast's "BALER")."""
+    canon = _MACHINE_CANON if machine_map is None else {canon_line(k): v for k, v in machine_map.items()}
     warnings: list[str] = []
     obs = raw[raw["Warehouse"].isin(sites)].sort_values(["Job No", "export_ts"])
     latest = obs.groupby("Job No").tail(1)
@@ -210,7 +216,7 @@ def job_master(raw: pd.DataFrame, sites: set = CIETRADE_SITES) -> tuple[pd.DataF
     posted = posted_obs.groupby("Job No").tail(1)
     m = pd.concat([posted, latest[~latest["Job No"].isin(posted["Job No"])]]).copy()
     m["line"] = m["Machine"].str.replace(r"\s*" + SHIFT_RE, "", regex=True).str.strip()
-    m["machine"] = m["line"].map(lambda s: _MACHINE_CANON.get(canon_line(s)))
+    m["machine"] = m["line"].map(lambda s: canon.get(canon_line(s)))
     m["shift"] = m["Machine"].str.extract(SHIFT_RE)[0].map({"1": "1st", "2": "2nd", "3": "3rd"}).fillna(UNTAGGED)
     unmapped = sorted(m.loc[m["machine"].isna(), "Machine"].unique())
     if unmapped:
@@ -236,7 +242,7 @@ def closures(m: pd.DataFrame) -> set:
 
 def snapshot_points(raw: pd.DataFrame, m: pd.DataFrame) -> pd.DataFrame:
     s = raw[~raw["posted"] & raw["Job No"].isin(m["Job No"])]
-    return s[["Job No", "export_ts", "export_file", "Output Qty"]].sort_values(["Job No", "export_ts"]).reset_index(drop=True)
+    return s[["Job No", "export_ts", "export_file", "Output Qty", "Output Units"]].sort_values(["Job No", "export_ts"]).reset_index(drop=True)
 
 
 def coverage(m: pd.DataFrame, closed_days: set, horizon: pd.Timestamp, last_seen: pd.Timestamp | None = None) -> pd.DataFrame:
@@ -276,6 +282,10 @@ def attribute(m: pd.DataFrame, cov: pd.DataFrame, points: pd.DataFrame, reassign
               closed_days: set | None = None, polls: pd.DataFrame | None = None) -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame]:
     """Fill lbs/mode per owned shift-day; return (coverage rows, windows log, flags).
 
+    ``units`` (cieTrade's Output Units: bales on a baler) rides along with the pounds:
+    every window's unit delta lands on the same shift-day as its pounds, so a spread
+    job's units are fractional, like its pounds.
+
     A window between two API snapshots is narrowed to start at the last successful
     poll before the change (``polls``), so its clock position is one polling interval
     wide. A time-resolved window (classify_window) that lands off its tagged shift, or
@@ -285,6 +295,7 @@ def attribute(m: pd.DataFrame, cov: pd.DataFrame, points: pd.DataFrame, reassign
                 if polls is not None and len(polls) else np.array([], dtype="datetime64[ns]"))
     cov = cov.copy()
     cov["lbs"] = np.nan
+    cov["units"] = np.nan
     cov["src"] = "job"
     cov["note"] = ""
     closed_days = closed_days or set()
@@ -293,6 +304,7 @@ def attribute(m: pd.DataFrame, cov: pd.DataFrame, points: pd.DataFrame, reassign
     snap_jobs = set(points["Job No"])
     plain = cov["job"].notna() & ~cov["job"].isin(snap_jobs)
     cov.loc[plain, "lbs"] = cov.loc[plain, "job"].map(by_job["Output Qty"]) / cov.loc[plain, "job"].map(n_days)
+    cov.loc[plain, "units"] = cov.loc[plain, "job"].map(by_job["Output Units"]) / cov.loc[plain, "job"].map(n_days)
     cov.loc[plain, "mode"] = np.where(cov.loc[plain, "job"].map(n_days) == 1, "exact", "spread")
 
     windows = []
@@ -301,20 +313,22 @@ def attribute(m: pd.DataFrame, cov: pd.DataFrame, points: pd.DataFrame, reassign
         job = by_job.loc[j]
         idx = list(cov.index[cov["job"] == j])
         owned = {(cov.at[i, "Date"], cov.at[i, "Shift"]): i for i in idx}
-        seq = [(job["start_dt"], 0.0, "opened")]
-        seq += [(t, float(q), f) for t, q, f in zip(pts["export_ts"], pts["Output Qty"], pts["export_file"])]
+        seq = [(job["start_dt"], 0.0, "opened", 0.0)]
+        seq += [(t, float(q), f, float(u)) for t, q, f, u in zip(pts["export_ts"], pts["Output Qty"], pts["export_file"], pts["Output Units"])]
         if job["posted"]:
             t_end = seq[-1][0] + pd.Timedelta(minutes=1)
             if pd.notna(job["closed_at"]):
                 t_end = max(job["closed_at"], t_end)
-            seq.append((t_end, float(job["Output Qty"]), "posted"))
+            seq.append((t_end, float(job["Output Qty"]), "posted", float(job["Output Units"])))
         t_last = seq[-1][0]
         span = {i: (cov.at[i, "Date"] + pd.Timedelta(hours=SHIFT_HOURS[cov.at[i, "Shift"]][0]),
                     cov.at[i, "Date"] + pd.Timedelta(hours=SHIFT_HOURS[cov.at[i, "Shift"]][1])) for i in idx}
         lbs = {i: 0.0 for i in idx}
+        units = {i: 0.0 for i in idx}
         solo = {i: True for i in idx}
-        for (t0, q0, f0), (t1, q1, f1) in zip(seq, seq[1:]):
+        for (t0, q0, f0, u0), (t1, q1, f1, u1) in zip(seq, seq[1:]):
             delta = q1 - q0
+            du = u1 - u0
             shares: dict = {}
             kind, target = "", None
             t0c = t0
@@ -352,10 +366,15 @@ def attribute(m: pd.DataFrame, cov: pd.DataFrame, points: pd.DataFrame, reassign
                     near = min(pool, key=lambda i: abs((span[i][0] + (span[i][1] - span[i][0]) / 2) - mid_w))
                     shares = {near: 1.0}
             if target is not None and abs(delta) > 0:
-                x = extras.setdefault(target, dict(lbs=0.0, n=0, t0=t0c, t1=t1, from_shift=job["shift"], line=job["line"], machine=job["machine"]))
-                x["lbs"] += delta; x["n"] += 1; x["t0"] = min(x["t0"], t0c); x["t1"] = max(x["t1"], t1)
+                x = extras.setdefault(target, dict(lbs=0.0, units=0.0, n=0, t0=t0c, t1=t1, from_shift=job["shift"], line=job["line"], machine=job["machine"]))
+                x["lbs"] += delta; x["units"] += du; x["n"] += 1; x["t0"] = min(x["t0"], t0c); x["t1"] = max(x["t1"], t1)
+            elif target is not None and du and idx:
+                # a count corrected with no pounds: no row of its own, so it joins the job's nearest day
+                near_u = min(idx, key=lambda i: abs(cov.at[i, "Date"] - target[1]))
+                units[near_u] += du
             for i, sh in shares.items():
                 lbs[i] += delta * sh
+                units[i] += du * sh
                 if len(shares) > 1:
                     solo[i] = False
             if abs(delta) > 0 or f1 == "posted":
@@ -370,11 +389,11 @@ def attribute(m: pd.DataFrame, cov: pd.DataFrame, points: pd.DataFrame, reassign
             s_, e_ = span[i]
             cov.at[i, "src"] = "snap"
             if not job["posted"] and s_ > t_last:
-                cov.at[i, "mode"], cov.at[i, "lbs"] = "not yet posted", np.nan
+                cov.at[i, "mode"], cov.at[i, "lbs"], cov.at[i, "units"] = "not yet posted", np.nan, np.nan
             elif not job["posted"] and s_ <= t_last < e_:
-                cov.at[i, "mode"], cov.at[i, "lbs"] = "partial", lbs[i]
+                cov.at[i, "mode"], cov.at[i, "lbs"], cov.at[i, "units"] = "partial", lbs[i], units[i]
             else:
-                cov.at[i, "mode"], cov.at[i, "lbs"] = ("exact" if solo[i] else "spread"), lbs[i]
+                cov.at[i, "mode"], cov.at[i, "lbs"], cov.at[i, "units"] = ("exact" if solo[i] else "spread"), lbs[i], units[i]
 
     # rows the clock created: off-shift entries, weekend and closure work
     flags, extra_rows = [], []
@@ -391,7 +410,7 @@ def attribute(m: pd.DataFrame, cov: pd.DataFrame, points: pd.DataFrame, reassign
         s0 = d + pd.Timedelta(hours=SHIFT_HOURS[sh][0]); e0 = d + pd.Timedelta(hours=SHIFT_HOURS[sh][1])
         last_seen = points.loc[points["Job No"] == j, "export_ts"].max()
         mode = "partial" if (not job["posted"] and s0 <= last_seen < e0) else "exact"
-        extra_rows.append(dict(Date=d, Shift=sh, line=job["line"], Machine=job["machine"], job=int(j), mode=mode, lbs=x["lbs"], src="snap", note=note))
+        extra_rows.append(dict(Date=d, Shift=sh, line=job["line"], Machine=job["machine"], job=int(j), mode=mode, lbs=x["lbs"], units=x["units"], src="snap", note=note))
         flags.append(dict(date=d, shift=sh, from_shift=x["from_shift"] if kind == "reassigned" else sh, kind=kind, line=job["line"],
                           machine=job["machine"], job=int(j), lbs=float(x["lbs"]), windows=int(x["n"]), first=x["t0"], last=x["t1"]))
     if extra_rows:
@@ -404,7 +423,7 @@ def attribute(m: pd.DataFrame, cov: pd.DataFrame, points: pd.DataFrame, reassign
         r = by_job.loc[j]
         extra.append(dict(Date=r["Job Date"], Shift=r["shift"] if is_tag(r["shift"]) else shift_at(r["start_dt"])[1],
                           line=r["line"], Machine=r["machine"], job=int(j),
-                          mode="exact", lbs=float(r["Output Qty"]), src="snap" if j in snap_jobs else "job", note=""))
+                          mode="exact", lbs=float(r["Output Qty"]), units=float(r["Output Units"]), src="snap" if j in snap_jobs else "job", note=""))
     if extra:
         cov = pd.concat([cov, pd.DataFrame(extra)], ignore_index=True)
     known = by_job["Output Qty"].sum()
@@ -516,10 +535,17 @@ def _lines(w: pd.DataFrame) -> list[dict]:
 # ---------------------------------------------------------------------------
 
 def run(export_dir: Path = CIETRADE_EXPORT_DIR, api_dir: Path = CIETRADE_DATA_DIR,
-        aggregate: Path = DEFAULT_AGGREGATED_DATA, verbose: bool = True) -> dict:
-    raw = load_observations(export_dir, api_dir)
-    polls = load_polls(api_dir)
-    m, warnings = job_master(raw)
+        aggregate: Path | None = DEFAULT_AGGREGATED_DATA, verbose: bool = True,
+        sites: set = CIETRADE_SITES, machine_map: dict | None = None,
+        raw: pd.DataFrame | None = None, polls: pd.DataFrame | None = None) -> dict:
+    """``sites`` and ``machine_map`` run the same attribution for another warehouse
+    (PRN Southeast); pass ``aggregate=None`` there, the workbook validation is Monroe's,
+    and the first run's ``raw`` and ``polls`` to skip reading the files again."""
+    raw = load_observations(export_dir, api_dir) if raw is None else raw     # a second site reuses the first run's read
+    polls = load_polls(api_dir) if polls is None else polls
+    m, warnings = job_master(raw, sites, machine_map)
+    if m.empty:
+        raise ValueError(f"no cieTrade jobs for {sorted(sites)}")
     closed_days = closures(m)
     pts = snapshot_points(raw, m)
     last_poll = polls.loc[polls["ok"], "ts"].max() if len(polls) and polls["ok"].any() else None
@@ -539,7 +565,7 @@ def run(export_dir: Path = CIETRADE_EXPORT_DIR, api_dir: Path = CIETRADE_DATA_DI
         if len(wk):
             warnings.append(f"{len(wk)} weekend/closure shift-day(s) ({wk['lbs'].sum():,.0f} lbs) kept on their own days")
     cells = to_cells(cov)
-    val = validate(cells, aggregate) if Path(aggregate).exists() else None
+    val = validate(cells, aggregate) if aggregate is not None and Path(aggregate).exists() else None
     meta = dict(
         data_through=horizon.strftime("%Y-%m-%d"), export_date=raw["export_ts"].max().strftime("%Y-%m-%d"),
         first_day=cells["Date"].min().strftime("%Y-%m-%d"),
@@ -563,7 +589,7 @@ def run(export_dir: Path = CIETRADE_EXPORT_DIR, api_dir: Path = CIETRADE_DATA_DI
         if val:
             print(f"validation {VALIDATION[0]:%b %d}–{VALIDATION[1]:%b %d}: {val['pct_exact']}% of {val['cells']} shift-days exact; "
                   f"plant {val['plant_est']:,.0f} vs {val['plant_truth']:,.0f}; {len(val['bad'])} disagreeing cell(s)")
-    return dict(meta=meta, cells=cells, cov=cov, windows=windows, flags=flags, log=export_log(raw, windows, polls), jobs=m, polls=polls)
+    return dict(meta=meta, cells=cells, cov=cov, windows=windows, flags=flags, log=export_log(raw, windows, polls, sites), jobs=m, polls=polls, raw=raw)
 
 
 if __name__ == "__main__":

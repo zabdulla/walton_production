@@ -84,6 +84,10 @@ of life: retune it, split "new since last run" from settled history, or
 acknowledge it (`config.KNOWN_DATA_GAPS`). Chronic warnings train people to
 ignore the whole block, which is how real problems go unnoticed for months.
 
+**Bale counts and PRN Southeast.** The balers show bales beside pounds (cieTrade's unit count,
+or an estimate marked `≈` where it was not entered), and the PRN Southeast warehouse's baler has
+its own view, apart from Monroe's totals. See `setup/CIETRADE_API.md` (*Bale counts and PRN Southeast*).
+
 **Adding a machine** requires touching four dicts in `src/config.py`:
 `MACHINE_DATA_RANGES`, `MACHINE_WEEKLY_CAPACITY`,
 `MACHINE_WEEKLY_OUTPUT_TARGETS` (optional), `MACHINE_PRESETS`.
