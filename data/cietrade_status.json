@@ -1,6 +1,18 @@
 {
  "shift_flags": [
   {
+   "date": "2026-12-08",
+   "shift": "2nd",
+   "from_shift": "2nd",
+   "kind": "closure",
+   "machine": "GRINDER",
+   "job": 17167,
+   "lbs": 2288,
+   "windows": 2,
+   "first": "2026-12-08T14:43",
+   "last": "2026-12-08T15:41"
+  },
+  {
    "date": "2026-12-05",
    "shift": "1st",
    "from_shift": "1st",
@@ -133,12 +145,12 @@
    "last": "2026-11-14T11:13"
   }
  ],
- "data_through": "2026-12-07",
- "last_poll": "2026-12-07T21:21:30",
- "last_snapshot": "2026-12-07T20:52:22",
- "polls": 11861,
+ "data_through": "2026-12-08",
+ "last_poll": "2026-12-08T17:27:43",
+ "last_snapshot": "2026-12-08T17:08:13",
+ "polls": 11985,
  "open_jobs": 11,
- "open_lbs": 1068685,
+ "open_lbs": 1389,
  "from_date": "2026-08-24",
  "closures": [
   "2026-04-03",
@@ -525,27 +537,7 @@
   [
    "2026-12-07",
    "3rd",
-   "AUTO TIE BALER"
-  ],
-  [
-   "2026-12-07",
-   "3rd",
-   "EXTRUDER"
-  ],
-  [
-   "2026-12-07",
-   "3rd",
-   "GREEN MAX DENSIFIER (NEW)"
-  ],
-  [
-   "2026-12-07",
-   "3rd",
    "GRINDER"
-  ],
-  [
-   "2026-12-07",
-   "3rd",
-   "GUILLOTINE"
   ],
   [
    "2026-12-07",
@@ -553,7 +545,47 @@
    "SHREDDER"
   ],
   [
-   "2026-12-07",
+   "2026-12-08",
+   "2nd",
+   "AUTO TIE BALER"
+  ],
+  [
+   "2026-12-08",
+   "2nd",
+   "SHREDDER"
+  ],
+  [
+   "2026-12-08",
+   "3rd",
+   "AUTO TIE BALER"
+  ],
+  [
+   "2026-12-08",
+   "3rd",
+   "EXTRUDER"
+  ],
+  [
+   "2026-12-08",
+   "3rd",
+   "GREEN MAX DENSIFIER (NEW)"
+  ],
+  [
+   "2026-12-08",
+   "3rd",
+   "GRINDER"
+  ],
+  [
+   "2026-12-08",
+   "3rd",
+   "GUILLOTINE"
+  ],
+  [
+   "2026-12-08",
+   "3rd",
+   "SHREDDER"
+  ],
+  [
+   "2026-12-08",
    "3rd",
    "SMALL GRINDER"
   ]
@@ -562,11 +594,30 @@
   "ignored (no machine mapping): REPACKAGING",
   "12 window(s) where a job's output went DOWN between observations (deleted or re-weighed items); carried as negative pounds",
   "26 shift-day(s) with entries made during another shift's hours (79,984 lbs), credited to the shift on the clock",
-  "19 weekend/closure shift-day(s) (99,031 lbs) kept on their own days"
+  "20 weekend/closure shift-day(s) (101,319 lbs) kept on their own days"
  ],
  "end_of_shift": {
-  "as_of": "2026-12-07",
+  "as_of": "2026-12-08",
   "days": [
+   {
+    "date": "2026-12-08",
+    "shifts": {
+     "1st": {
+      "filed": true,
+      "by": "Tim",
+      "machines": 4,
+      "machine_hours": 26.8,
+      "man_hours": 29.8,
+      "downtime_min": 0
+     },
+     "2nd": {
+      "filed": false
+     },
+     "3rd": {
+      "filed": false
+     }
+    }
+   },
    {
     "date": "2026-12-07",
     "shifts": {
@@ -579,10 +630,20 @@
       "downtime_min": 0
      },
      "2nd": {
-      "filed": false
+      "filed": true,
+      "by": "Brandon",
+      "machines": 3,
+      "machine_hours": 22.5,
+      "man_hours": 22.5,
+      "downtime_min": 0
      },
      "3rd": {
-      "filed": false
+      "filed": true,
+      "by": "Connor",
+      "machines": 4,
+      "machine_hours": 28.0,
+      "man_hours": 28.0,
+      "downtime_min": 0
      }
     }
    },
@@ -690,40 +751,11 @@
       "downtime_min": 120
      }
     }
-   },
-   {
-    "date": "2026-12-01",
-    "shifts": {
-     "1st": {
-      "filed": true,
-      "by": "Tim",
-      "machines": 4,
-      "machine_hours": 26.0,
-      "man_hours": 40.2,
-      "downtime_min": 0
-     },
-     "2nd": {
-      "filed": true,
-      "by": "Brandon",
-      "machines": 3,
-      "machine_hours": 22.5,
-      "man_hours": 29.5,
-      "downtime_min": 0
-     },
-     "3rd": {
-      "filed": true,
-      "by": "Connor",
-      "machines": 2,
-      "machine_hours": 13.0,
-      "man_hours": 13.0,
-      "downtime_min": 60
-     }
-    }
    }
   ],
   "filed": 11,
-  "entries": 454,
-  "last_filed": "2026-12-07",
+  "entries": 465,
+  "last_filed": "2026-12-08",
   "recent": [
    {
     "date": "2026-12-04",
@@ -829,6 +861,11 @@
   "notes": [
    {
     "date": "2026-12-07",
+    "shift": "2nd",
+    "note": "Devin and Marcus was cleaning"
+   },
+   {
+    "date": "2026-12-07",
     "shift": "1st",
     "note": "Extruder was down due to belts on cuter compactor going out"
    },
@@ -851,14 +888,151 @@
     "date": "2026-12-02",
     "shift": "2nd",
     "note": "Steven b was deboxing"
-   },
-   {
-    "date": "2026-12-01",
-    "shift": "3rd",
-    "note": "Darius sorted the paper plates into boxes"
    }
   ],
   "reports": [
+   {
+    "date": "2026-12-08",
+    "shift": "1st",
+    "by": "Tim",
+    "filed_at": "2026-12-08 15:28:20",
+    "source": "form",
+    "machines": [
+     {
+      "machine": "AUTO TIE BALER",
+      "machine_hours": 7.25,
+      "man_hours": 7.25,
+      "operators": "Tony",
+      "material": "Cardboard",
+      "downtime_min": 0,
+      "reason": "",
+      "comment": ""
+     },
+     {
+      "machine": "GREEN MAX DENSIFIER (NEW)",
+      "machine_hours": 5.0,
+      "man_hours": 8.0,
+      "operators": "Kemonica, Steven",
+      "material": "EPS fines",
+      "downtime_min": 0,
+      "reason": "",
+      "comment": ""
+     },
+     {
+      "machine": "GRINDER",
+      "machine_hours": 7.25,
+      "man_hours": 7.25,
+      "operators": "Anthony",
+      "material": "PP",
+      "downtime_min": 0,
+      "reason": "",
+      "comment": ""
+     },
+     {
+      "machine": "GUILLOTINE",
+      "machine_hours": 7.25,
+      "man_hours": 7.25,
+      "operators": "Trevon",
+      "material": "BOPP",
+      "downtime_min": 0,
+      "reason": "",
+      "comment": ""
+     }
+    ],
+    "notes": []
+   },
+   {
+    "date": "2026-12-07",
+    "shift": "3rd",
+    "by": "Connor",
+    "filed_at": "2026-12-08 06:04:28",
+    "source": "form",
+    "machines": [
+     {
+      "machine": "AUTO TIE BALER",
+      "machine_hours": 7.0,
+      "man_hours": 7.0,
+      "operators": "Darius",
+      "material": "Cardboard",
+      "downtime_min": 0,
+      "reason": "",
+      "comment": ""
+     },
+     {
+      "machine": "GREEN MAX DENSIFIER (NEW)",
+      "machine_hours": 7.0,
+      "man_hours": 7.0,
+      "operators": "James",
+      "material": "Eps",
+      "downtime_min": 0,
+      "reason": "",
+      "comment": ""
+     },
+     {
+      "machine": "GRINDER",
+      "machine_hours": 7.0,
+      "man_hours": 7.0,
+      "operators": "Connor",
+      "material": "Pp regrind",
+      "downtime_min": 0,
+      "reason": "",
+      "comment": ""
+     },
+     {
+      "machine": "GUILLOTINE",
+      "machine_hours": 7.0,
+      "man_hours": 7.0,
+      "operators": "Marcus",
+      "material": "BOPP",
+      "downtime_min": 0,
+      "reason": "",
+      "comment": ""
+     }
+    ],
+    "notes": []
+   },
+   {
+    "date": "2026-12-07",
+    "shift": "2nd",
+    "by": "Brandon",
+    "filed_at": "2026-12-07 21:27:03",
+    "source": "form",
+    "machines": [
+     {
+      "machine": "GREEN MAX DENSIFIER (NEW)",
+      "machine_hours": 7.5,
+      "man_hours": 7.5,
+      "operators": "Brandon",
+      "material": "Eps",
+      "downtime_min": 0,
+      "reason": "",
+      "comment": ""
+     },
+     {
+      "machine": "GRINDER",
+      "machine_hours": 7.5,
+      "man_hours": 7.5,
+      "operators": "Tevin",
+      "material": "LDPE",
+      "downtime_min": 0,
+      "reason": "",
+      "comment": ""
+     },
+     {
+      "machine": "GUILLOTINE",
+      "machine_hours": 7.5,
+      "man_hours": 7.5,
+      "operators": "Robion",
+      "material": "BOPP/sliacone",
+      "downtime_min": 0,
+      "reason": "",
+      "comment": ""
+     }
+    ],
+    "notes": [
+     "Devin and Marcus was cleaning"
+    ]
+   },
    {
     "date": "2026-12-07",
     "shift": "1st",
@@ -2852,151 +3026,2073 @@
      }
     ],
     "notes": []
-   },
-   {
-    "date": "2026-11-10",
-    "shift": "3rd",
-    "by": "Connor Phanthavong",
-    "filed_at": "2026-11-11 05:19:36",
-    "source": "form",
-    "machines": [
-     {
-      "machine": "AUTO TIE BALER",
-      "machine_hours": 7.0,
-      "man_hours": 7.0,
-      "operators": "Darius",
-      "material": "Mixed plastic cardboard sbs",
-      "downtime_min": 0,
-      "reason": "",
-      "comment": ""
-     },
-     {
-      "machine": "EXTRUDER",
-      "machine_hours": 5.0,
-      "man_hours": 10.0,
-      "operators": "Connor, James",
-      "material": "BOPP resin",
-      "downtime_min": 120,
-      "reason": "",
-      "comment": "2 screen changes 2 blades changes and drill the die face"
-     },
-     {
-      "machine": "GUILLOTINE",
-      "machine_hours": 7.0,
-      "man_hours": 7.0,
-      "operators": "Daniel",
-      "material": "Silicone",
-      "downtime_min": 0,
-      "reason": "",
-      "comment": ""
-     }
-    ],
-    "notes": []
-   },
-   {
-    "date": "2026-11-10",
-    "shift": "2nd",
-    "by": "Brandon",
-    "filed_at": "2026-11-10 21:04:10",
-    "source": "form",
-    "machines": [
-     {
-      "machine": "AUTO TIE BALER",
-      "machine_hours": 7.5,
-      "man_hours": 7.5,
-      "operators": "Steven",
-      "material": "Cardboard",
-      "downtime_min": 0,
-      "reason": "",
-      "comment": ""
-     },
-     {
-      "machine": "EXTRUDER",
-      "machine_hours": 7.5,
-      "man_hours": 14.5,
-      "operators": "Brandon Marcus",
-      "material": "BOPP resin",
-      "downtime_min": 0,
-      "reason": "",
-      "comment": "Did a screen change and a blade change"
-     },
-     {
-      "machine": "GRINDER",
-      "machine_hours": 7.5,
-      "man_hours": 14.5,
-      "operators": "Tevin, Steven",
-      "material": "Pet",
-      "downtime_min": 0,
-      "reason": "",
-      "comment": "Had to go get material at the begging of shift"
-     },
-     {
-      "machine": "GUILLOTINE",
-      "machine_hours": 7.5,
-      "man_hours": 7.5,
-      "operators": "Andrew",
-      "material": "Silicone",
-      "downtime_min": 0,
-      "reason": "",
-      "comment": ""
-     }
-    ],
-    "notes": []
-   },
-   {
-    "date": "2026-11-10",
-    "shift": "1st",
-    "by": "Tim",
-    "filed_at": "2026-11-10 16:57:32",
-    "source": "form",
-    "machines": [
-     {
-      "machine": "AUTO TIE BALER",
-      "machine_hours": 7.25,
-      "man_hours": 7.25,
-      "operators": "Tony",
-      "material": "Cardboard",
-      "downtime_min": 0,
-      "reason": "",
-      "comment": ""
-     },
-     {
-      "machine": "EXTRUDER",
-      "machine_hours": 7.5,
-      "man_hours": 14.5,
-      "operators": "Daniel, Steven",
-      "material": "BOPP",
-      "downtime_min": 0,
-      "reason": "",
-      "comment": ""
-     },
-     {
-      "machine": "GRINDER",
-      "machine_hours": 7.5,
-      "man_hours": 10.5,
-      "operators": "Kemonica Anthony",
-      "material": "PET regrind",
-      "downtime_min": 0,
-      "reason": "",
-      "comment": ""
-     },
-     {
-      "machine": "GUILLOTINE",
-      "machine_hours": 7.25,
-      "man_hours": 7.25,
-      "operators": "Vince",
-      "material": "Silicone",
-      "downtime_min": 0,
-      "reason": "",
-      "comment": ""
-     }
-    ],
-    "notes": []
    }
+  ]
+ },
+ "bales": {
+  "machines": [
+   "AUTO TIE BALER",
+   "BALER 1",
+   "BALER 2"
+  ],
+  "range": [
+   500,
+   2500
+  ],
+  "typical": {
+   "AUTO TIE BALER": 1280,
+   "BALER 1": 1200,
+   "BALER 2": 1200
+  },
+  "default": 1200,
+  "rows": [
+   [
+    "2026-01-02",
+    "1st",
+    "AUTO TIE BALER",
+    5.0
+   ],
+   [
+    "2026-01-05",
+    "1st",
+    "AUTO TIE BALER",
+    5.0
+   ],
+   [
+    "2026-01-06",
+    "1st",
+    "AUTO TIE BALER",
+    7.0
+   ],
+   [
+    "2026-01-07",
+    "1st",
+    "AUTO TIE BALER",
+    3.0
+   ],
+   [
+    "2026-01-13",
+    "1st",
+    "AUTO TIE BALER",
+    4.0
+   ],
+   [
+    "2026-01-14",
+    "1st",
+    "AUTO TIE BALER",
+    3.0
+   ],
+   [
+    "2026-01-15",
+    "1st",
+    "AUTO TIE BALER",
+    6.0
+   ],
+   [
+    "2026-01-19",
+    "1st",
+    "AUTO TIE BALER",
+    5.0
+   ],
+   [
+    "2026-01-20",
+    "1st",
+    "AUTO TIE BALER",
+    7.0
+   ],
+   [
+    "2026-01-21",
+    "1st",
+    "AUTO TIE BALER",
+    2.0
+   ],
+   [
+    "2026-01-22",
+    "1st",
+    "AUTO TIE BALER",
+    6.0
+   ],
+   [
+    "2026-01-23",
+    "1st",
+    "AUTO TIE BALER",
+    1.0
+   ],
+   [
+    "2026-01-27",
+    "1st",
+    "AUTO TIE BALER",
+    4.0
+   ],
+   [
+    "2026-01-28",
+    "1st",
+    "AUTO TIE BALER",
+    6.0
+   ],
+   [
+    "2026-01-29",
+    "1st",
+    "AUTO TIE BALER",
+    1.0
+   ],
+   [
+    "2026-01-30",
+    "1st",
+    "AUTO TIE BALER",
+    6.0
+   ],
+   [
+    "2026-02-02",
+    "1st",
+    "AUTO TIE BALER",
+    3.0
+   ],
+   [
+    "2026-02-03",
+    "1st",
+    "AUTO TIE BALER",
+    5.0
+   ],
+   [
+    "2026-02-04",
+    "1st",
+    "AUTO TIE BALER",
+    8.0
+   ],
+   [
+    "2026-02-05",
+    "1st",
+    "AUTO TIE BALER",
+    7.0
+   ],
+   [
+    "2026-02-06",
+    "1st",
+    "AUTO TIE BALER",
+    6.0
+   ],
+   [
+    "2026-02-09",
+    "1st",
+    "AUTO TIE BALER",
+    9.0
+   ],
+   [
+    "2026-02-10",
+    "1st",
+    "AUTO TIE BALER",
+    6.0
+   ],
+   [
+    "2026-02-11",
+    "1st",
+    "AUTO TIE BALER",
+    8.0
+   ],
+   [
+    "2026-02-12",
+    "1st",
+    "AUTO TIE BALER",
+    8.0
+   ],
+   [
+    "2026-02-13",
+    "1st",
+    "AUTO TIE BALER",
+    4.0
+   ],
+   [
+    "2026-02-16",
+    "1st",
+    "AUTO TIE BALER",
+    1.0
+   ],
+   [
+    "2026-02-17",
+    "1st",
+    "AUTO TIE BALER",
+    8.0
+   ],
+   [
+    "2026-02-18",
+    "1st",
+    "AUTO TIE BALER",
+    6.0
+   ],
+   [
+    "2026-02-19",
+    "1st",
+    "AUTO TIE BALER",
+    5.0
+   ],
+   [
+    "2026-02-23",
+    "1st",
+    "AUTO TIE BALER",
+    2.0
+   ],
+   [
+    "2026-02-24",
+    "1st",
+    "AUTO TIE BALER",
+    5.0
+   ],
+   [
+    "2026-02-25",
+    "1st",
+    "AUTO TIE BALER",
+    5.0
+   ],
+   [
+    "2026-02-27",
+    "1st",
+    "AUTO TIE BALER",
+    1.0
+   ],
+   [
+    "2026-03-02",
+    "1st",
+    "AUTO TIE BALER",
+    2.0
+   ],
+   [
+    "2026-03-03",
+    "1st",
+    "AUTO TIE BALER",
+    5.0
+   ],
+   [
+    "2026-03-04",
+    "1st",
+    "AUTO TIE BALER",
+    3.0
+   ],
+   [
+    "2026-03-05",
+    "1st",
+    "AUTO TIE BALER",
+    4.0
+   ],
+   [
+    "2026-03-06",
+    "1st",
+    "AUTO TIE BALER",
+    5.0
+   ],
+   [
+    "2026-03-09",
+    "1st",
+    "AUTO TIE BALER",
+    6.0
+   ],
+   [
+    "2026-03-10",
+    "1st",
+    "AUTO TIE BALER",
+    5.0
+   ],
+   [
+    "2026-03-11",
+    "1st",
+    "AUTO TIE BALER",
+    5.0
+   ],
+   [
+    "2026-03-12",
+    "1st",
+    "AUTO TIE BALER",
+    6.0
+   ],
+   [
+    "2026-03-13",
+    "1st",
+    "AUTO TIE BALER",
+    4.0
+   ],
+   [
+    "2026-03-17",
+    "1st",
+    "AUTO TIE BALER",
+    5.0
+   ],
+   [
+    "2026-03-18",
+    "1st",
+    "AUTO TIE BALER",
+    4.0
+   ],
+   [
+    "2026-03-19",
+    "1st",
+    "AUTO TIE BALER",
+    2.0
+   ],
+   [
+    "2026-03-20",
+    "1st",
+    "AUTO TIE BALER",
+    1.0
+   ],
+   [
+    "2026-03-23",
+    "1st",
+    "AUTO TIE BALER",
+    5.0
+   ],
+   [
+    "2026-03-24",
+    "1st",
+    "AUTO TIE BALER",
+    6.0
+   ],
+   [
+    "2026-03-25",
+    "1st",
+    "AUTO TIE BALER",
+    5.0
+   ],
+   [
+    "2026-03-26",
+    "1st",
+    "AUTO TIE BALER",
+    6.0
+   ],
+   [
+    "2026-03-27",
+    "1st",
+    "AUTO TIE BALER",
+    8.0
+   ],
+   [
+    "2026-03-30",
+    "1st",
+    "AUTO TIE BALER",
+    4.0
+   ],
+   [
+    "2026-03-31",
+    "1st",
+    "AUTO TIE BALER",
+    3.0
+   ],
+   [
+    "2026-04-02",
+    "1st",
+    "AUTO TIE BALER",
+    2.0
+   ],
+   [
+    "2026-04-06",
+    "1st",
+    "AUTO TIE BALER",
+    1.0
+   ],
+   [
+    "2026-04-07",
+    "1st",
+    "AUTO TIE BALER",
+    8.0
+   ],
+   [
+    "2026-04-08",
+    "1st",
+    "AUTO TIE BALER",
+    8.0
+   ],
+   [
+    "2026-04-09",
+    "1st",
+    "AUTO TIE BALER",
+    4.0
+   ],
+   [
+    "2026-04-10",
+    "1st",
+    "AUTO TIE BALER",
+    5.0
+   ],
+   [
+    "2026-04-13",
+    "1st",
+    "AUTO TIE BALER",
+    2.0
+   ],
+   [
+    "2026-04-14",
+    "1st",
+    "AUTO TIE BALER",
+    2.0
+   ],
+   [
+    "2026-04-15",
+    "1st",
+    "AUTO TIE BALER",
+    5.0
+   ],
+   [
+    "2026-04-16",
+    "1st",
+    "AUTO TIE BALER",
+    7.0
+   ],
+   [
+    "2026-04-20",
+    "1st",
+    "AUTO TIE BALER",
+    4.0
+   ],
+   [
+    "2026-04-21",
+    "1st",
+    "AUTO TIE BALER",
+    5.0
+   ],
+   [
+    "2026-04-22",
+    "1st",
+    "AUTO TIE BALER",
+    3.0
+   ],
+   [
+    "2026-04-23",
+    "1st",
+    "AUTO TIE BALER",
+    3.0
+   ],
+   [
+    "2026-04-24",
+    "1st",
+    "AUTO TIE BALER",
+    2.0
+   ],
+   [
+    "2026-04-27",
+    "1st",
+    "AUTO TIE BALER",
+    4.0
+   ],
+   [
+    "2026-04-28",
+    "1st",
+    "AUTO TIE BALER",
+    3.0
+   ],
+   [
+    "2026-04-29",
+    "1st",
+    "AUTO TIE BALER",
+    3.0
+   ],
+   [
+    "2026-04-30",
+    "1st",
+    "AUTO TIE BALER",
+    3.0
+   ],
+   [
+    "2026-05-01",
+    "1st",
+    "AUTO TIE BALER",
+    2.0
+   ],
+   [
+    "2026-05-04",
+    "1st",
+    "AUTO TIE BALER",
+    3.0
+   ],
+   [
+    "2026-05-05",
+    "1st",
+    "AUTO TIE BALER",
+    5.0
+   ],
+   [
+    "2026-05-06",
+    "1st",
+    "AUTO TIE BALER",
+    6.0
+   ],
+   [
+    "2026-05-07",
+    "1st",
+    "AUTO TIE BALER",
+    2.0
+   ],
+   [
+    "2026-05-08",
+    "1st",
+    "AUTO TIE BALER",
+    5.0
+   ],
+   [
+    "2026-05-11",
+    "1st",
+    "AUTO TIE BALER",
+    2.0
+   ],
+   [
+    "2026-05-12",
+    "1st",
+    "AUTO TIE BALER",
+    2.0
+   ],
+   [
+    "2026-05-13",
+    "1st",
+    "AUTO TIE BALER",
+    1.0
+   ],
+   [
+    "2026-05-14",
+    "1st",
+    "AUTO TIE BALER",
+    4.0
+   ],
+   [
+    "2026-05-15",
+    "1st",
+    "AUTO TIE BALER",
+    3.0
+   ],
+   [
+    "2026-05-18",
+    "1st",
+    "AUTO TIE BALER",
+    2.0
+   ],
+   [
+    "2026-05-19",
+    "1st",
+    "AUTO TIE BALER",
+    3.0
+   ],
+   [
+    "2026-05-20",
+    "1st",
+    "AUTO TIE BALER",
+    5.0
+   ],
+   [
+    "2026-05-21",
+    "1st",
+    "AUTO TIE BALER",
+    1.0
+   ],
+   [
+    "2026-05-22",
+    "1st",
+    "AUTO TIE BALER",
+    4.0
+   ],
+   [
+    "2026-05-26",
+    "1st",
+    "AUTO TIE BALER",
+    4.0
+   ],
+   [
+    "2026-05-27",
+    "1st",
+    "AUTO TIE BALER",
+    3.0
+   ],
+   [
+    "2026-05-28",
+    "1st",
+    "AUTO TIE BALER",
+    3.0
+   ],
+   [
+    "2026-05-29",
+    "1st",
+    "AUTO TIE BALER",
+    4.0
+   ],
+   [
+    "2026-06-01",
+    "1st",
+    "AUTO TIE BALER",
+    3.0
+   ],
+   [
+    "2026-06-02",
+    "1st",
+    "AUTO TIE BALER",
+    6.0
+   ],
+   [
+    "2026-06-03",
+    "1st",
+    "AUTO TIE BALER",
+    4.0
+   ],
+   [
+    "2026-06-04",
+    "1st",
+    "AUTO TIE BALER",
+    4.0
+   ],
+   [
+    "2026-06-05",
+    "1st",
+    "AUTO TIE BALER",
+    4.0
+   ],
+   [
+    "2026-06-08",
+    "1st",
+    "AUTO TIE BALER",
+    6.0
+   ],
+   [
+    "2026-06-09",
+    "1st",
+    "AUTO TIE BALER",
+    2.0
+   ],
+   [
+    "2026-06-10",
+    "1st",
+    "AUTO TIE BALER",
+    2.0
+   ],
+   [
+    "2026-06-11",
+    "1st",
+    "AUTO TIE BALER",
+    6.0
+   ],
+   [
+    "2026-06-15",
+    "1st",
+    "AUTO TIE BALER",
+    4.0
+   ],
+   [
+    "2026-06-16",
+    "1st",
+    "AUTO TIE BALER",
+    7.0
+   ],
+   [
+    "2026-06-17",
+    "1st",
+    "AUTO TIE BALER",
+    7.0
+   ],
+   [
+    "2026-06-18",
+    "1st",
+    "AUTO TIE BALER",
+    4.0
+   ],
+   [
+    "2026-06-19",
+    "1st",
+    "AUTO TIE BALER",
+    4.0
+   ],
+   [
+    "2026-06-22",
+    "1st",
+    "AUTO TIE BALER",
+    5.0
+   ],
+   [
+    "2026-06-23",
+    "1st",
+    "AUTO TIE BALER",
+    6.0
+   ],
+   [
+    "2026-06-24",
+    "1st",
+    "AUTO TIE BALER",
+    3.0
+   ],
+   [
+    "2026-06-25",
+    "1st",
+    "AUTO TIE BALER",
+    6.0
+   ],
+   [
+    "2026-06-26",
+    "1st",
+    "AUTO TIE BALER",
+    6.0
+   ],
+   [
+    "2026-06-29",
+    "1st",
+    "AUTO TIE BALER",
+    6.0
+   ],
+   [
+    "2026-06-30",
+    "1st",
+    "AUTO TIE BALER",
+    10.0
+   ],
+   [
+    "2026-07-01",
+    "1st",
+    "AUTO TIE BALER",
+    2.0
+   ],
+   [
+    "2026-07-02",
+    "1st",
+    "AUTO TIE BALER",
+    6.0
+   ],
+   [
+    "2026-07-06",
+    "1st",
+    "AUTO TIE BALER",
+    7.0
+   ],
+   [
+    "2026-07-07",
+    "1st",
+    "AUTO TIE BALER",
+    7.0
+   ],
+   [
+    "2026-07-08",
+    "1st",
+    "AUTO TIE BALER",
+    2.0
+   ],
+   [
+    "2026-07-10",
+    "1st",
+    "AUTO TIE BALER",
+    10.0
+   ],
+   [
+    "2026-07-13",
+    "1st",
+    "AUTO TIE BALER",
+    4.0
+   ],
+   [
+    "2026-07-13",
+    "3rd",
+    "AUTO TIE BALER",
+    9.0
+   ],
+   [
+    "2026-07-14",
+    "1st",
+    "AUTO TIE BALER",
+    4.0
+   ],
+   [
+    "2026-07-14",
+    "3rd",
+    "AUTO TIE BALER",
+    5.0
+   ],
+   [
+    "2026-07-15",
+    "3rd",
+    "AUTO TIE BALER",
+    7.0
+   ],
+   [
+    "2026-07-16",
+    "1st",
+    "AUTO TIE BALER",
+    3.0
+   ],
+   [
+    "2026-07-16",
+    "3rd",
+    "AUTO TIE BALER",
+    6.0
+   ],
+   [
+    "2026-07-17",
+    "1st",
+    "AUTO TIE BALER",
+    2.0
+   ],
+   [
+    "2026-07-17",
+    "3rd",
+    "AUTO TIE BALER",
+    4.0
+   ],
+   [
+    "2026-07-20",
+    "1st",
+    "AUTO TIE BALER",
+    3.0
+   ],
+   [
+    "2026-07-20",
+    "3rd",
+    "AUTO TIE BALER",
+    8.0
+   ],
+   [
+    "2026-07-21",
+    "1st",
+    "AUTO TIE BALER",
+    5.0
+   ],
+   [
+    "2026-07-21",
+    "3rd",
+    "AUTO TIE BALER",
+    1.0
+   ],
+   [
+    "2026-07-22",
+    "1st",
+    "AUTO TIE BALER",
+    3.0
+   ],
+   [
+    "2026-07-22",
+    "3rd",
+    "AUTO TIE BALER",
+    6.0
+   ],
+   [
+    "2026-07-23",
+    "1st",
+    "AUTO TIE BALER",
+    6.0
+   ],
+   [
+    "2026-07-23",
+    "3rd",
+    "AUTO TIE BALER",
+    6.0
+   ],
+   [
+    "2026-07-24",
+    "1st",
+    "AUTO TIE BALER",
+    5.0
+   ],
+   [
+    "2026-07-24",
+    "3rd",
+    "AUTO TIE BALER",
+    6.0
+   ],
+   [
+    "2026-07-27",
+    "1st",
+    "AUTO TIE BALER",
+    3.0
+   ],
+   [
+    "2026-07-27",
+    "2nd",
+    "AUTO TIE BALER",
+    5780.0
+   ],
+   [
+    "2026-07-27",
+    "3rd",
+    "AUTO TIE BALER",
+    45.0
+   ],
+   [
+    "2026-07-29",
+    "3rd",
+    "AUTO TIE BALER",
+    4.0
+   ],
+   [
+    "2026-07-30",
+    "1st",
+    "AUTO TIE BALER",
+    2.0
+   ],
+   [
+    "2026-07-30",
+    "3rd",
+    "AUTO TIE BALER",
+    4.0
+   ],
+   [
+    "2026-07-31",
+    "1st",
+    "AUTO TIE BALER",
+    5.0
+   ],
+   [
+    "2026-07-31",
+    "3rd",
+    "AUTO TIE BALER",
+    5.0
+   ],
+   [
+    "2026-08-03",
+    "1st",
+    "AUTO TIE BALER",
+    5.0
+   ],
+   [
+    "2026-08-03",
+    "3rd",
+    "AUTO TIE BALER",
+    8.0
+   ],
+   [
+    "2026-08-04",
+    "3rd",
+    "AUTO TIE BALER",
+    4.0
+   ],
+   [
+    "2026-08-05",
+    "1st",
+    "AUTO TIE BALER",
+    3.0
+   ],
+   [
+    "2026-08-05",
+    "3rd",
+    "AUTO TIE BALER",
+    5.0
+   ],
+   [
+    "2026-08-06",
+    "1st",
+    "AUTO TIE BALER",
+    2.0
+   ],
+   [
+    "2026-08-06",
+    "3rd",
+    "AUTO TIE BALER",
+    3.0
+   ],
+   [
+    "2026-08-07",
+    "1st",
+    "AUTO TIE BALER",
+    2.0
+   ],
+   [
+    "2026-08-10",
+    "1st",
+    "AUTO TIE BALER",
+    5.0
+   ],
+   [
+    "2026-08-10",
+    "3rd",
+    "AUTO TIE BALER",
+    7.0
+   ],
+   [
+    "2026-08-11",
+    "1st",
+    "AUTO TIE BALER",
+    6.0
+   ],
+   [
+    "2026-08-11",
+    "3rd",
+    "AUTO TIE BALER",
+    1.0
+   ],
+   [
+    "2026-08-12",
+    "1st",
+    "AUTO TIE BALER",
+    3.0
+   ],
+   [
+    "2026-08-12",
+    "3rd",
+    "AUTO TIE BALER",
+    3.0
+   ],
+   [
+    "2026-08-13",
+    "1st",
+    "AUTO TIE BALER",
+    3.0
+   ],
+   [
+    "2026-08-13",
+    "3rd",
+    "AUTO TIE BALER",
+    7.0
+   ],
+   [
+    "2026-08-14",
+    "3rd",
+    "AUTO TIE BALER",
+    5.0
+   ],
+   [
+    "2026-08-17",
+    "3rd",
+    "AUTO TIE BALER",
+    10.0
+   ],
+   [
+    "2026-08-18",
+    "1st",
+    "AUTO TIE BALER",
+    4.0
+   ],
+   [
+    "2026-08-18",
+    "3rd",
+    "AUTO TIE BALER",
+    6.0
+   ],
+   [
+    "2026-08-19",
+    "1st",
+    "AUTO TIE BALER",
+    4.0
+   ],
+   [
+    "2026-08-19",
+    "3rd",
+    "AUTO TIE BALER",
+    9.0
+   ],
+   [
+    "2026-08-20",
+    "1st",
+    "AUTO TIE BALER",
+    3.0
+   ],
+   [
+    "2026-08-20",
+    "3rd",
+    "AUTO TIE BALER",
+    5.0
+   ],
+   [
+    "2026-08-21",
+    "1st",
+    "AUTO TIE BALER",
+    3.0
+   ],
+   [
+    "2026-08-21",
+    "3rd",
+    "AUTO TIE BALER",
+    6.0
+   ],
+   [
+    "2026-08-24",
+    "1st",
+    "AUTO TIE BALER",
+    1.6
+   ],
+   [
+    "2026-08-24",
+    "3rd",
+    "AUTO TIE BALER",
+    2.8
+   ],
+   [
+    "2026-08-25",
+    "1st",
+    "AUTO TIE BALER",
+    1.6
+   ],
+   [
+    "2026-08-25",
+    "3rd",
+    "AUTO TIE BALER",
+    2.8
+   ],
+   [
+    "2026-08-26",
+    "1st",
+    "AUTO TIE BALER",
+    1.6
+   ],
+   [
+    "2026-08-26",
+    "3rd",
+    "AUTO TIE BALER",
+    2.8
+   ],
+   [
+    "2026-08-27",
+    "1st",
+    "AUTO TIE BALER",
+    1.6
+   ],
+   [
+    "2026-08-27",
+    "3rd",
+    "AUTO TIE BALER",
+    2.8
+   ],
+   [
+    "2026-08-28",
+    "1st",
+    "AUTO TIE BALER",
+    1.6
+   ],
+   [
+    "2026-08-28",
+    "3rd",
+    "AUTO TIE BALER",
+    2.8
+   ],
+   [
+    "2026-08-31",
+    "3rd",
+    "AUTO TIE BALER",
+    2.8
+   ],
+   [
+    "2026-09-01",
+    "3rd",
+    "AUTO TIE BALER",
+    6.0
+   ],
+   [
+    "2026-09-02",
+    "3rd",
+    "AUTO TIE BALER",
+    3.5
+   ],
+   [
+    "2026-09-03",
+    "3rd",
+    "AUTO TIE BALER",
+    3.5
+   ],
+   [
+    "2026-09-04",
+    "3rd",
+    "AUTO TIE BALER",
+    5.0
+   ],
+   [
+    "2026-09-08",
+    "3rd",
+    "AUTO TIE BALER",
+    7.0
+   ],
+   [
+    "2026-09-09",
+    "3rd",
+    "AUTO TIE BALER",
+    7.0
+   ],
+   [
+    "2026-09-10",
+    "3rd",
+    "AUTO TIE BALER",
+    5.0
+   ],
+   [
+    "2026-09-11",
+    "3rd",
+    "AUTO TIE BALER",
+    7.0
+   ],
+   [
+    "2026-09-14",
+    "3rd",
+    "AUTO TIE BALER",
+    4.3
+   ],
+   [
+    "2026-09-15",
+    "3rd",
+    "AUTO TIE BALER",
+    4.3
+   ],
+   [
+    "2026-09-16",
+    "3rd",
+    "AUTO TIE BALER",
+    4.3
+   ],
+   [
+    "2026-09-17",
+    "3rd",
+    "AUTO TIE BALER",
+    7.0
+   ],
+   [
+    "2026-09-18",
+    "3rd",
+    "AUTO TIE BALER",
+    2.0
+   ],
+   [
+    "2026-09-21",
+    "3rd",
+    "AUTO TIE BALER",
+    3.0
+   ],
+   [
+    "2026-09-22",
+    "3rd",
+    "AUTO TIE BALER",
+    4.0
+   ],
+   [
+    "2026-09-23",
+    "3rd",
+    "AUTO TIE BALER",
+    3.0
+   ],
+   [
+    "2026-09-24",
+    "3rd",
+    "AUTO TIE BALER",
+    1.0
+   ],
+   [
+    "2026-09-25",
+    "3rd",
+    "AUTO TIE BALER",
+    2.0
+   ],
+   [
+    "2026-09-28",
+    "3rd",
+    "AUTO TIE BALER",
+    4.0
+   ],
+   [
+    "2026-09-29",
+    "3rd",
+    "AUTO TIE BALER",
+    4.0
+   ],
+   [
+    "2026-09-30",
+    "3rd",
+    "AUTO TIE BALER",
+    2.0
+   ],
+   [
+    "2026-10-01",
+    "1st",
+    "AUTO TIE BALER",
+    1.0
+   ],
+   [
+    "2026-10-01",
+    "3rd",
+    "AUTO TIE BALER",
+    4.0
+   ],
+   [
+    "2026-10-05",
+    "3rd",
+    "AUTO TIE BALER",
+    2.0
+   ],
+   [
+    "2026-10-06",
+    "3rd",
+    "AUTO TIE BALER",
+    5.0
+   ],
+   [
+    "2026-10-07",
+    "3rd",
+    "AUTO TIE BALER",
+    3.0
+   ],
+   [
+    "2026-10-08",
+    "3rd",
+    "AUTO TIE BALER",
+    1.0
+   ],
+   [
+    "2026-10-09",
+    "3rd",
+    "AUTO TIE BALER",
+    4.0
+   ],
+   [
+    "2026-10-13",
+    "3rd",
+    "AUTO TIE BALER",
+    3.0
+   ],
+   [
+    "2026-10-15",
+    "1st",
+    "AUTO TIE BALER",
+    6.0
+   ],
+   [
+    "2026-10-15",
+    "3rd",
+    "AUTO TIE BALER",
+    4.0
+   ],
+   [
+    "2026-10-16",
+    "1st",
+    "AUTO TIE BALER",
+    1.0
+   ],
+   [
+    "2026-10-16",
+    "3rd",
+    "AUTO TIE BALER",
+    3.0
+   ],
+   [
+    "2026-10-19",
+    "1st",
+    "AUTO TIE BALER",
+    1.0
+   ],
+   [
+    "2026-10-19",
+    "3rd",
+    "AUTO TIE BALER",
+    4.0
+   ],
+   [
+    "2026-10-21",
+    "3rd",
+    "AUTO TIE BALER",
+    1.0
+   ],
+   [
+    "2026-10-22",
+    "1st",
+    "AUTO TIE BALER",
+    2.0
+   ],
+   [
+    "2026-10-28",
+    "3rd",
+    "AUTO TIE BALER",
+    6.0
+   ],
+   [
+    "2026-10-30",
+    "2nd",
+    "AUTO TIE BALER",
+    1.0
+   ],
+   [
+    "2026-11-02",
+    "2nd",
+    "AUTO TIE BALER",
+    1.0
+   ],
+   [
+    "2026-11-02",
+    "3rd",
+    "AUTO TIE BALER",
+    2.0
+   ],
+   [
+    "2026-11-04",
+    "3rd",
+    "AUTO TIE BALER",
+    4.0
+   ],
+   [
+    "2026-11-10",
+    "3rd",
+    "AUTO TIE BALER",
+    4.0
+   ],
+   [
+    "2026-11-13",
+    "3rd",
+    "AUTO TIE BALER",
+    3.0
+   ],
+   [
+    "2026-12-07",
+    "3rd",
+    "AUTO TIE BALER",
+    3.0
+   ]
+  ]
+ },
+ "prn_se": {
+  "name": "PRN Southeast",
+  "machine": "PRN SE BALER",
+  "first_day": "2026-01-06",
+  "days": [
+   [
+    "2026-01-06",
+    9260,
+    4.0,
+    1
+   ],
+   [
+    "2026-01-20",
+    8630,
+    4.0,
+    1
+   ],
+   [
+    "2026-01-22",
+    3625,
+    2.0,
+    1
+   ],
+   [
+    "2026-01-27",
+    3455,
+    2.0,
+    1
+   ],
+   [
+    "2026-01-28",
+    6585,
+    8.0,
+    1
+   ],
+   [
+    "2026-01-30",
+    2000,
+    0.0,
+    1
+   ],
+   [
+    "2026-02-03",
+    23772,
+    18.0,
+    1
+   ],
+   [
+    "2026-02-05",
+    9240,
+    6.0,
+    1
+   ],
+   [
+    "2026-02-06",
+    8310,
+    7.0,
+    1
+   ],
+   [
+    "2026-02-10",
+    7895,
+    6.0,
+    1
+   ],
+   [
+    "2026-02-11",
+    2550,
+    2.0,
+    1
+   ],
+   [
+    "2026-02-12",
+    8515,
+    6.0,
+    1
+   ],
+   [
+    "2026-02-13",
+    3350,
+    2.0,
+    1
+   ],
+   [
+    "2026-02-16",
+    10360,
+    6.0,
+    1
+   ],
+   [
+    "2026-02-24",
+    7185,
+    5.0,
+    1
+   ],
+   [
+    "2026-02-25",
+    6990,
+    4.0,
+    1
+   ],
+   [
+    "2026-02-26",
+    5620,
+    3.0,
+    1
+   ],
+   [
+    "2026-02-27",
+    1945,
+    1.0,
+    1
+   ],
+   [
+    "2026-03-02",
+    3796,
+    2.0,
+    1
+   ],
+   [
+    "2026-03-10",
+    16995,
+    11.0,
+    1
+   ],
+   [
+    "2026-03-12",
+    6155,
+    6.0,
+    1
+   ],
+   [
+    "2026-03-16",
+    20085,
+    9.0,
+    1
+   ],
+   [
+    "2026-03-19",
+    15190,
+    11.0,
+    1
+   ],
+   [
+    "2026-03-23",
+    10175,
+    6.0,
+    1
+   ],
+   [
+    "2026-03-24",
+    5810,
+    4.0,
+    1
+   ],
+   [
+    "2026-03-26",
+    5190,
+    3.0,
+    1
+   ],
+   [
+    "2026-04-09",
+    3655,
+    2.0,
+    1
+   ],
+   [
+    "2026-04-13",
+    15165,
+    9.0,
+    0
+   ],
+   [
+    "2026-04-15",
+    3900,
+    3.0,
+    1
+   ],
+   [
+    "2026-04-16",
+    8420,
+    6.0,
+    0
+   ],
+   [
+    "2026-04-20",
+    13557,
+    6.0,
+    0
+   ],
+   [
+    "2026-04-21",
+    12380,
+    6.0,
+    0
+   ],
+   [
+    "2026-04-22",
+    1850,
+    1.0,
+    1
+   ],
+   [
+    "2026-04-23",
+    8215,
+    8.0,
+    0
+   ],
+   [
+    "2026-04-30",
+    10665,
+    6.0,
+    1
+   ],
+   [
+    "2026-05-01",
+    1870,
+    1.0,
+    1
+   ],
+   [
+    "2026-05-04",
+    6883,
+    4.0,
+    1
+   ],
+   [
+    "2026-05-05",
+    1595,
+    1.0,
+    1
+   ],
+   [
+    "2026-05-11",
+    4340,
+    4.0,
+    1
+   ],
+   [
+    "2026-05-27",
+    4100,
+    2.0,
+    1
+   ],
+   [
+    "2026-06-01",
+    2696,
+    3.0,
+    1
+   ],
+   [
+    "2026-06-08",
+    9090,
+    6.0,
+    1
+   ],
+   [
+    "2026-06-09",
+    7465,
+    6.0,
+    1
+   ],
+   [
+    "2026-06-11",
+    2740,
+    2.0,
+    1
+   ],
+   [
+    "2026-06-16",
+    2635,
+    2.0,
+    1
+   ],
+   [
+    "2026-06-17",
+    4566,
+    2.0,
+    1
+   ],
+   [
+    "2026-06-18",
+    3240,
+    2.0,
+    1
+   ],
+   [
+    "2026-06-19",
+    9406,
+    5.0,
+    1
+   ],
+   [
+    "2026-06-23",
+    4223,
+    0.0,
+    1
+   ],
+   [
+    "2026-06-24",
+    2383,
+    2.0,
+    1
+   ],
+   [
+    "2026-06-30",
+    14775,
+    9.0,
+    1
+   ],
+   [
+    "2026-07-01",
+    1470,
+    1.0,
+    1
+   ],
+   [
+    "2026-07-02",
+    2470,
+    1.0,
+    1
+   ],
+   [
+    "2026-07-06",
+    1944,
+    1.0,
+    1
+   ],
+   [
+    "2026-07-07",
+    6049,
+    3.0,
+    1
+   ],
+   [
+    "2026-07-08",
+    7425,
+    4.0,
+    1
+   ],
+   [
+    "2026-07-09",
+    3920,
+    2.0,
+    1
+   ],
+   [
+    "2026-07-10",
+    5907,
+    3.0,
+    1
+   ],
+   [
+    "2026-07-13",
+    8471,
+    8.0,
+    1
+   ],
+   [
+    "2026-07-14",
+    4052,
+    2.0,
+    1
+   ],
+   [
+    "2026-07-15",
+    11741,
+    6.0,
+    1
+   ],
+   [
+    "2026-07-17",
+    6990,
+    5.0,
+    1
+   ],
+   [
+    "2026-07-20",
+    1840,
+    1.0,
+    1
+   ],
+   [
+    "2026-07-22",
+    2730,
+    2.0,
+    1
+   ],
+   [
+    "2026-07-23",
+    4975,
+    3.0,
+    1
+   ],
+   [
+    "2026-07-24",
+    7865,
+    5.0,
+    1
+   ],
+   [
+    "2026-07-27",
+    4285,
+    3.0,
+    1
+   ],
+   [
+    "2026-07-28",
+    6690,
+    3.0,
+    1
+   ],
+   [
+    "2026-07-30",
+    6312,
+    4.0,
+    1
+   ],
+   [
+    "2026-07-31",
+    6032,
+    3.0,
+    1
+   ],
+   [
+    "2026-08-04",
+    7000,
+    4.0,
+    1
+   ],
+   [
+    "2026-08-05",
+    3164,
+    2.0,
+    1
+   ],
+   [
+    "2026-08-07",
+    5364,
+    3.0,
+    1
+   ],
+   [
+    "2026-08-10",
+    1665,
+    1.0,
+    1
+   ],
+   [
+    "2026-08-11",
+    9070,
+    4.0,
+    1
+   ],
+   [
+    "2026-08-12",
+    5900,
+    2.0,
+    1
+   ],
+   [
+    "2026-08-13",
+    8920,
+    5.0,
+    1
+   ],
+   [
+    "2026-08-14",
+    7689,
+    4.0,
+    1
+   ],
+   [
+    "2026-08-17",
+    2212,
+    1.0,
+    1
+   ],
+   [
+    "2026-08-19",
+    4980,
+    3.0,
+    1
+   ],
+   [
+    "2026-08-21",
+    7973,
+    3.0,
+    1
+   ],
+   [
+    "2026-08-24",
+    1827,
+    0.9,
+    1
+   ],
+   [
+    "2026-08-25",
+    1827,
+    0.9,
+    1
+   ],
+   [
+    "2026-08-26",
+    1827,
+    0.9,
+    1
+   ],
+   [
+    "2026-08-27",
+    1827,
+    0.9,
+    1
+   ],
+   [
+    "2026-08-28",
+    1827,
+    0.9,
+    1
+   ],
+   [
+    "2026-08-31",
+    1827,
+    0.9,
+    1
+   ],
+   [
+    "2026-09-01",
+    1827,
+    0.9,
+    1
+   ],
+   [
+    "2026-09-02",
+    1827,
+    0.9,
+    1
+   ],
+   [
+    "2026-09-03",
+    1827,
+    0.9,
+    1
+   ],
+   [
+    "2026-09-04",
+    1827,
+    0.9,
+    1
+   ],
+   [
+    "2026-09-08",
+    1827,
+    0.9,
+    1
+   ],
+   [
+    "2026-09-09",
+    1827,
+    0.9,
+    1
+   ],
+   [
+    "2026-09-10",
+    1827,
+    0.9,
+    1
+   ],
+   [
+    "2026-09-11",
+    400,
+    0.2,
+    1
+   ],
+   [
+    "2026-12-02",
+    53457,
+    31.0,
+    0
+   ],
+   [
+    "2026-12-03",
+    9747,
+    7.0,
+    0
+   ],
+   [
+    "2026-12-07",
+    10974,
+    6.0,
+    1
+   ],
+   [
+    "2026-12-08",
+    8460,
+    5.0,
+    0
+   ]
+  ],
+  "open_jobs": [
+   {
+    "job": 17176,
+    "opened": "2026-12-08T16:20",
+    "lbs": 0,
+    "bales": 0,
+    "last_entry": null
+   }
+  ],
+  "entries": [
+   {
+    "t": "2026-12-08T14:13",
+    "job": 17170,
+    "lbs": 8460,
+    "bales": 5
+   },
+   {
+    "t": "2026-12-07T17:29",
+    "job": 17170,
+    "lbs": 6194,
+    "bales": 3
+   },
+   {
+    "t": "2026-12-07T11:36",
+    "job": 17170,
+    "lbs": 4780,
+    "bales": 3
+   },
+   {
+    "t": "2026-12-03T13:52",
+    "job": 17170,
+    "lbs": 9747,
+    "bales": 7
+   },
+   {
+    "t": "2026-12-02T13:32",
+    "job": 17040,
+    "lbs": 6736,
+    "bales": 3
+   },
+   {
+    "t": "2026-12-02T13:23",
+    "job": 17040,
+    "lbs": 2382,
+    "bales": 3
+   },
+   {
+    "t": "2026-12-02T13:13",
+    "job": 17040,
+    "lbs": 1590,
+    "bales": 1
+   },
+   {
+    "t": "2026-12-02T13:03",
+    "job": 17040,
+    "lbs": 42749,
+    "bales": 24
+   }
+  ],
+  "warnings": [
+   "2 weekend/closure shift-day(s) (18,207 lbs) kept on their own days"
   ]
  },
  "api_down_since": null,
  "failed_polls": 0,
  "last_error": "",
- "generated": "2026-12-07T21:21:55"
+ "generated": "2026-12-08T17:28:07"
 }
