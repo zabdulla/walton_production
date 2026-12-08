@@ -134,11 +134,11 @@
   }
  ],
  "data_through": "2026-12-07",
- "last_poll": "2026-12-07T01:13:49",
- "last_snapshot": "2026-12-07T00:05:35",
- "polls": 11756,
+ "last_poll": "2026-12-07T21:21:30",
+ "last_snapshot": "2026-12-07T20:52:22",
+ "polls": 11861,
  "open_jobs": 11,
- "open_lbs": 1031605,
+ "open_lbs": 1068685,
  "from_date": "2026-08-24",
  "closures": [
   "2026-04-03",
@@ -514,73 +514,13 @@
   ],
   [
    "2026-12-07",
-   "1st",
-   "AUTO TIE BALER"
-  ],
-  [
-   "2026-12-07",
-   "1st",
-   "EXTRUDER"
-  ],
-  [
-   "2026-12-07",
-   "1st",
-   "GREEN MAX DENSIFIER (NEW)"
-  ],
-  [
-   "2026-12-07",
-   "1st",
-   "GRINDER"
-  ],
-  [
-   "2026-12-07",
-   "1st",
-   "GUILLOTINE"
-  ],
-  [
-   "2026-12-07",
-   "1st",
-   "SHREDDER"
-  ],
-  [
-   "2026-12-07",
-   "1st",
-   "SMALL GRINDER"
-  ],
-  [
-   "2026-12-07",
    "2nd",
    "AUTO TIE BALER"
   ],
   [
    "2026-12-07",
    "2nd",
-   "EXTRUDER"
-  ],
-  [
-   "2026-12-07",
-   "2nd",
-   "GREEN MAX DENSIFIER (NEW)"
-  ],
-  [
-   "2026-12-07",
-   "2nd",
-   "GRINDER"
-  ],
-  [
-   "2026-12-07",
-   "2nd",
-   "GUILLOTINE"
-  ],
-  [
-   "2026-12-07",
-   "2nd",
    "SHREDDER"
-  ],
-  [
-   "2026-12-07",
-   "2nd",
-   "SMALL GRINDER"
   ],
   [
    "2026-12-07",
@@ -620,7 +560,7 @@
  ],
  "warnings": [
   "ignored (no machine mapping): REPACKAGING",
-  "11 window(s) where a job's output went DOWN between observations (deleted or re-weighed items); carried as negative pounds",
+  "12 window(s) where a job's output went DOWN between observations (deleted or re-weighed items); carried as negative pounds",
   "26 shift-day(s) with entries made during another shift's hours (79,984 lbs), credited to the shift on the clock",
   "19 weekend/closure shift-day(s) (99,031 lbs) kept on their own days"
  ],
@@ -631,7 +571,12 @@
     "date": "2026-12-07",
     "shifts": {
      "1st": {
-      "filed": false
+      "filed": true,
+      "by": "Tim",
+      "machines": 4,
+      "machine_hours": 26.8,
+      "man_hours": 26.8,
+      "downtime_min": 0
      },
      "2nd": {
       "filed": false
@@ -776,9 +721,9 @@
     }
    }
   ],
-  "filed": 10,
-  "entries": 450,
-  "last_filed": "2026-12-04",
+  "filed": 11,
+  "entries": 454,
+  "last_filed": "2026-12-07",
   "recent": [
    {
     "date": "2026-12-04",
@@ -883,6 +828,11 @@
   ],
   "notes": [
    {
+    "date": "2026-12-07",
+    "shift": "1st",
+    "note": "Extruder was down due to belts on cuter compactor going out"
+   },
+   {
     "date": "2026-12-04",
     "shift": "2nd",
     "note": "Devin was cleaning"
@@ -906,14 +856,61 @@
     "date": "2026-12-01",
     "shift": "3rd",
     "note": "Darius sorted the paper plates into boxes"
-   },
-   {
-    "date": "2026-12-01",
-    "shift": "2nd",
-    "note": "Steven b was moving the stuff at the densifire into a Gaylord"
    }
   ],
   "reports": [
+   {
+    "date": "2026-12-07",
+    "shift": "1st",
+    "by": "Tim",
+    "filed_at": "2026-12-07 17:58:34",
+    "source": "form",
+    "machines": [
+     {
+      "machine": "AUTO TIE BALER",
+      "machine_hours": 7.25,
+      "man_hours": 7.25,
+      "operators": "Tony",
+      "material": "Cardboard",
+      "downtime_min": 0,
+      "reason": "",
+      "comment": ""
+     },
+     {
+      "machine": "GREEN MAX DENSIFIER (NEW)",
+      "machine_hours": 5.0,
+      "man_hours": 5.0,
+      "operators": "Kemonica",
+      "material": "EPS fines",
+      "downtime_min": 0,
+      "reason": "",
+      "comment": ""
+     },
+     {
+      "machine": "GRINDER",
+      "machine_hours": 7.25,
+      "man_hours": 7.25,
+      "operators": "Anthony",
+      "material": "BOPP",
+      "downtime_min": 0,
+      "reason": "",
+      "comment": ""
+     },
+     {
+      "machine": "GUILLOTINE",
+      "machine_hours": 7.25,
+      "man_hours": 7.25,
+      "operators": "Trevon",
+      "material": "BOPP",
+      "downtime_min": 0,
+      "reason": "",
+      "comment": ""
+     }
+    ],
+    "notes": [
+     "Extruder was down due to belts on cuter compactor going out"
+    ]
+   },
    {
     "date": "2026-12-04",
     "shift": "2nd",
@@ -3001,5 +2998,5 @@
  "api_down_since": null,
  "failed_polls": 0,
  "last_error": "",
- "generated": "2026-12-07T01:14:15"
+ "generated": "2026-12-07T21:21:55"
 }
