@@ -145,10 +145,10 @@
    "last": "2026-11-14T11:13"
   }
  ],
- "data_through": "2026-12-12",
- "last_poll": "2026-12-12T21:52:55",
- "last_snapshot": "2026-12-12T04:37:01",
- "polls": 12605,
+ "data_through": "2026-12-13",
+ "last_poll": "2026-12-13T17:55:58",
+ "last_snapshot": "2026-12-13T09:07:48",
+ "polls": 12728,
  "open_jobs": 11,
  "open_lbs": 217247,
  "from_date": "2026-08-24",
@@ -632,8 +632,22 @@
   "20 weekend/closure shift-day(s) (101,319 lbs) kept on their own days"
  ],
  "end_of_shift": {
-  "as_of": "2026-12-12",
+  "as_of": "2026-12-13",
   "days": [
+   {
+    "date": "2026-12-13",
+    "shifts": {
+     "1st": {
+      "filed": false
+     },
+     "2nd": {
+      "filed": false
+     },
+     "3rd": {
+      "filed": false
+     }
+    }
+   },
    {
     "date": "2026-12-12",
     "shifts": {
@@ -780,20 +794,6 @@
       "machine_hours": 28.0,
       "man_hours": 28.0,
       "downtime_min": 0
-     }
-    }
-   },
-   {
-    "date": "2026-12-06",
-    "shifts": {
-     "1st": {
-      "filed": false
-     },
-     "2nd": {
-      "filed": false
-     },
-     "3rd": {
-      "filed": false
      }
     }
    }
@@ -5325,5 +5325,5 @@
  "api_down_since": null,
  "failed_polls": 0,
  "last_error": "",
- "generated": "2026-12-12T21:53:26"
+ "generated": "2026-12-13T17:56:28"
 }
