@@ -146,11 +146,11 @@
   }
  ],
  "data_through": "2026-12-12",
- "last_poll": "2026-12-12T01:43:59",
- "last_snapshot": "2026-12-12T00:06:51",
- "polls": 12480,
+ "last_poll": "2026-12-12T21:52:55",
+ "last_snapshot": "2026-12-12T04:37:01",
+ "polls": 12605,
  "open_jobs": 11,
- "open_lbs": 207943,
+ "open_lbs": 217247,
  "from_date": "2026-08-24",
  "closures": [
   "2026-04-03",
@@ -4638,6 +4638,12 @@
     "3rd",
     "AUTO TIE BALER",
     2.0
+   ],
+   [
+    "2026-12-11",
+    "3rd",
+    "AUTO TIE BALER",
+    4.0
    ]
   ]
  },
@@ -5319,5 +5325,5 @@
  "api_down_since": null,
  "failed_polls": 0,
  "last_error": "",
- "generated": "2026-12-12T01:44:18"
+ "generated": "2026-12-12T21:53:26"
 }
