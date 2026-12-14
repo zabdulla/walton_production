@@ -145,12 +145,12 @@
    "last": "2026-11-14T11:13"
   }
  ],
- "data_through": "2026-12-13",
- "last_poll": "2026-12-13T17:55:58",
- "last_snapshot": "2026-12-13T09:07:48",
- "polls": 12728,
+ "data_through": "2026-12-14",
+ "last_poll": "2026-12-14T14:00:59",
+ "last_snapshot": "2026-12-14T14:00:59",
+ "polls": 12852,
  "open_jobs": 11,
- "open_lbs": 217247,
+ "open_lbs": 245666,
  "from_date": "2026-08-24",
  "closures": [
   "2026-04-03",
@@ -623,6 +623,51 @@
    "2026-12-11",
    "3rd",
    "SHREDDER"
+  ],
+  [
+   "2026-12-14",
+   "2nd",
+   "AUTO TIE BALER"
+  ],
+  [
+   "2026-12-14",
+   "2nd",
+   "SHREDDER"
+  ],
+  [
+   "2026-12-14",
+   "3rd",
+   "AUTO TIE BALER"
+  ],
+  [
+   "2026-12-14",
+   "3rd",
+   "EXTRUDER"
+  ],
+  [
+   "2026-12-14",
+   "3rd",
+   "GREEN MAX DENSIFIER (NEW)"
+  ],
+  [
+   "2026-12-14",
+   "3rd",
+   "GRINDER"
+  ],
+  [
+   "2026-12-14",
+   "3rd",
+   "GUILLOTINE"
+  ],
+  [
+   "2026-12-14",
+   "3rd",
+   "SHREDDER"
+  ],
+  [
+   "2026-12-14",
+   "3rd",
+   "SMALL GRINDER"
   ]
  ],
  "warnings": [
@@ -632,8 +677,22 @@
   "20 weekend/closure shift-day(s) (101,319 lbs) kept on their own days"
  ],
  "end_of_shift": {
-  "as_of": "2026-12-13",
+  "as_of": "2026-12-14",
   "days": [
+   {
+    "date": "2026-12-14",
+    "shifts": {
+     "1st": {
+      "filed": false
+     },
+     "2nd": {
+      "filed": false
+     },
+     "3rd": {
+      "filed": false
+     }
+    }
+   },
    {
     "date": "2026-12-13",
     "shifts": {
@@ -767,38 +826,9 @@
       "downtime_min": 0
      }
     }
-   },
-   {
-    "date": "2026-12-07",
-    "shifts": {
-     "1st": {
-      "filed": true,
-      "by": "Tim",
-      "machines": 4,
-      "machine_hours": 26.8,
-      "man_hours": 26.8,
-      "downtime_min": 0
-     },
-     "2nd": {
-      "filed": true,
-      "by": "Brandon",
-      "machines": 3,
-      "machine_hours": 22.5,
-      "man_hours": 22.5,
-      "downtime_min": 0
-     },
-     "3rd": {
-      "filed": true,
-      "by": "Connor",
-      "machines": 4,
-      "machine_hours": 28.0,
-      "man_hours": 28.0,
-      "downtime_min": 0
-     }
-    }
    }
   ],
-  "filed": 13,
+  "filed": 10,
   "entries": 500,
   "last_filed": "2026-12-11",
   "recent": [
@@ -3059,168 +3089,6 @@
      }
     ],
     "notes": []
-   },
-   {
-    "date": "2026-11-16",
-    "shift": "3rd",
-    "by": "Connor",
-    "filed_at": "2026-11-17 05:34:09",
-    "source": "form",
-    "machines": [
-     {
-      "machine": "EXTRUDER",
-      "machine_hours": 5.3,
-      "man_hours": 14.6,
-      "operators": "Connor, James Marcus",
-      "material": "BOPP resin",
-      "downtime_min": 150,
-      "reason": "",
-      "comment": "Had to fix belt tensioner \nScreen and blade change 2 times"
-     },
-     {
-      "machine": "GREEN MAX DENSIFIER (NEW)",
-      "machine_hours": 7.0,
-      "man_hours": 11.0,
-      "operators": "Darius, Daniel",
-      "material": "Eps",
-      "downtime_min": 0,
-      "reason": "",
-      "comment": ""
-     },
-     {
-      "machine": "GUILLOTINE",
-      "machine_hours": 4.0,
-      "man_hours": 8.0,
-      "operators": "Daniel Marcus",
-      "material": "",
-      "downtime_min": 0,
-      "reason": "",
-      "comment": ""
-     }
-    ],
-    "notes": [
-     "Ran out of things for guillotine to cut had Daniel and Marcus help on the extruder and densifier"
-    ]
-   },
-   {
-    "date": "2026-11-16",
-    "shift": "2nd",
-    "by": "Brandon",
-    "filed_at": "2026-11-16 22:03:02",
-    "source": "form",
-    "machines": [
-     {
-      "machine": "AUTO TIE BALER",
-      "machine_hours": 7.5,
-      "man_hours": 7.5,
-      "operators": "Steven",
-      "material": "Cardboard hd",
-      "downtime_min": 0,
-      "reason": "",
-      "comment": ""
-     },
-     {
-      "machine": "AVANGUARD DENSIFIER (OLD)",
-      "machine_hours": 7.5,
-      "man_hours": 7.5,
-      "operators": "Steven A",
-      "material": "Eps",
-      "downtime_min": 0,
-      "reason": "",
-      "comment": ""
-     },
-     {
-      "machine": "EXTRUDER",
-      "machine_hours": 6.5,
-      "man_hours": 6.5,
-      "operators": "Brandon Marcus",
-      "material": "BOPP resin",
-      "downtime_min": 0,
-      "reason": "",
-      "comment": "Did a screen change and a blade change and a drill out"
-     },
-     {
-      "machine": "GRINDER",
-      "machine_hours": 5.0,
-      "man_hours": 5.0,
-      "operators": "Tevin",
-      "material": "Hdpe",
-      "downtime_min": 0,
-      "reason": "",
-      "comment": ""
-     },
-     {
-      "machine": "GUILLOTINE",
-      "machine_hours": 7.5,
-      "man_hours": 14.5,
-      "operators": "Andrew  Devin",
-      "material": "BOPP silicone",
-      "downtime_min": 0,
-      "reason": "",
-      "comment": ""
-     }
-    ],
-    "notes": []
-   },
-   {
-    "date": "2026-11-16",
-    "shift": "1st",
-    "by": "Tim",
-    "filed_at": "2026-11-16 14:09:33",
-    "source": "form",
-    "machines": [
-     {
-      "machine": "AUTO TIE BALER",
-      "machine_hours": 2.0,
-      "man_hours": 2.0,
-      "operators": "Tony",
-      "material": "Mixed plastic",
-      "downtime_min": 0,
-      "reason": "",
-      "comment": ""
-     },
-     {
-      "machine": "AVANGUARD DENSIFIER (OLD)",
-      "machine_hours": 5.0,
-      "man_hours": 5.0,
-      "operators": "Kemonica",
-      "material": "EPS fines",
-      "downtime_min": 0,
-      "reason": "",
-      "comment": ""
-     },
-     {
-      "machine": "EXTRUDER",
-      "machine_hours": 7.5,
-      "man_hours": 14.5,
-      "operators": "Daniel Anthony",
-      "material": "BOPP",
-      "downtime_min": 0,
-      "reason": "",
-      "comment": ""
-     },
-     {
-      "machine": "GRINDER",
-      "machine_hours": 4.0,
-      "man_hours": 4.0,
-      "operators": "Tony",
-      "material": "Hdpe",
-      "downtime_min": 0,
-      "reason": "",
-      "comment": "Shut down early for maintenance"
-     },
-     {
-      "machine": "GUILLOTINE",
-      "machine_hours": 7.25,
-      "man_hours": 7.25,
-      "operators": "Vince",
-      "material": "BOPP",
-      "downtime_min": 0,
-      "reason": "",
-      "comment": ""
-     }
-    ],
-    "notes": []
    }
   ]
  },
@@ -5251,18 +5119,36 @@
     6811,
     4.0,
     0
+   ],
+   [
+    "2026-12-14",
+    15937,
+    10.0,
+    0
    ]
   ],
   "open_jobs": [
    {
     "job": 17176,
     "opened": "2026-12-08T16:20",
-    "lbs": 6811,
-    "bales": 4,
-    "last_entry": "2026-12-10T08:09"
+    "lbs": 22748,
+    "bales": 14,
+    "last_entry": "2026-12-14T13:12"
    }
   ],
   "entries": [
+   {
+    "t": "2026-12-14T13:12",
+    "job": 17176,
+    "lbs": 8692,
+    "bales": 6
+   },
+   {
+    "t": "2026-12-14T11:14",
+    "job": 17176,
+    "lbs": 7245,
+    "bales": 4
+   },
    {
     "t": "2026-12-10T08:09",
     "job": 17176,
@@ -5325,5 +5211,5 @@
  "api_down_since": null,
  "failed_polls": 0,
  "last_error": "",
- "generated": "2026-12-13T17:56:28"
+ "generated": "2026-12-14T14:01:19"
 }
