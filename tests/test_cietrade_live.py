@@ -67,6 +67,7 @@ def test_build_live_tiles_curves_and_feed(tmp_path) -> None:
     L = live.build_live(now=pd.Timestamp("2026-09-17 14:35:00"), api_dir=d)
     assert L["day"] == "2026-09-17" and L["current_shift"] == "2nd" and L["lbs_today"] == 400 and L["changes_today"] == 3
     tiles = {m["m"]: m for m in L["machines"]}
+    assert tiles["AUTO TIE BALER"]["units"] == 1 and tiles["AUTO TIE BALER"]["units_by_shift"] == {"1st": 1} and tiles["EXTRUDER"]["units"] == 0   # bales
     assert tiles["AUTO TIE BALER"]["lbs"] == 300 and tiles["EXTRUDER"]["lbs"] == 100 and tiles["EXTRUDER"]["by_shift"] == {"1st": 100}
     assert tiles["EXTRUDER"]["quiet_min"] == 65 and tiles["EXTRUDER"]["flag"] is False      # produced on 1st, quiet during 2nd: no flag
     ext = L["series"]["EXTRUDER"]

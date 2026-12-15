@@ -226,6 +226,63 @@ def test_model_credits_off_shift_entries_to_the_clock_and_keeps_weekend_work_apa
         ("2026-10-17", "EXTRUDER", "weekend", 2000), ("2026-10-13", "GRINDER", "reassigned", 3400)]
 
 
+def _write_bale_api_dir(tmp_path: Path) -> Path:
+    """Monroe's auto-tie baler and PRN Southeast's baler in one poll log, Tue 2026-10-13 and Wed 10-14, with one
+    posted Monroe job from the week before."""
+    api_dir = tmp_path / "cietrade"
+    (api_dir / "snapshots").mkdir(parents=True)
+
+    def at(ts, no, machine, qty, units, warehouse="Plus Monroe Warehouse", start="6:05AM", job_date="2026-10-13"):
+        df = api.normalize([dict(job(no, machine, job_date, start, qty), OutputUnits=units, Warehouse=warehouse)])
+        df.insert(0, "Snapshot", ts)
+        return df
+
+    obs = [("2026-10-13T06:10:00", [at("2026-10-13T06:10:00", 700, "AUTO-TIE BALER", 0, 0), at("2026-10-13T06:10:00", 800, "BALER", 0, 0, "PRN Southeast")]),
+           ("2026-10-13T09:00:00", [at("2026-10-13T09:00:00", 700, "AUTO-TIE BALER", 2500, 2), at("2026-10-13T09:00:00", 800, "BALER", 3600, 2, "PRN Southeast")]),
+           ("2026-10-13T15:00:00", [at("2026-10-13T15:00:00", 700, "AUTO-TIE BALER", 6100, 2), at("2026-10-13T15:00:00", 800, "BALER", 3600, 2, "PRN Southeast")]),   # 2nd shift: 3,600 lbs, no count
+           ("2026-10-14T09:00:00", [at("2026-10-14T09:00:00", 700, "AUTO-TIE BALER", 6100, 2), at("2026-10-14T09:00:00", 800, "BALER", 9000, 5, "PRN Southeast")])]
+    pd.concat([f for _, fs in obs for f in fs]).to_csv(api_dir / "snapshots" / "2026-10-13.csv", index=False)
+    posted = api.normalize([dict(job(600, "AUTO-TIE BALER (1ST SHIFT)", "2026-10-06", "6:00AM", 30000, status="Posted", post="2026-10-07"), OutputUnits=24)])
+    posted["First Seen"] = posted["Last Seen"] = "2026-10-07T08:00:00"
+    posted.to_csv(api_dir / "posted.csv", index=False)
+    polls = ["2026-10-13T06:10:00", "2026-10-13T08:50:00", "2026-10-13T09:00:00", "2026-10-13T14:50:00", "2026-10-13T15:00:00", "2026-10-14T08:50:00", "2026-10-14T09:00:00"]
+    (api_dir / "polls.jsonl").write_text("".join(json.dumps({"ts": t, "ok": True, "changed": True}) + "\n" for t in polls))
+    return api_dir
+
+
+def test_bales_follow_the_pounds_to_their_shift_day(tmp_path) -> None:
+    api_dir = _write_bale_api_dir(tmp_path)
+    (tmp_path / "exports").mkdir()
+    res = model.run(export_dir=tmp_path / "exports", api_dir=api_dir, aggregate=tmp_path / "none.xlsx", verbose=False)
+    cov = res["cov"].dropna(subset=["lbs"])
+    by = {(d.strftime("%m-%d"), s): (float(v), float(u)) for d, s, v, u in zip(cov["Date"], cov["Shift"], cov["lbs"], cov["units"])}
+    assert by[("10-13", "1st")] == (2500, 2) and by[("10-13", "2nd")] == (3600, 0) and by[("10-06", "1st")] == (30000, 24)
+    assert cov["units"].sum() == res["jobs"]["Output Units"].sum() == 26          # every counted bale lands somewhere, PRN's are not Monroe's
+    b = daily.bale_counts(res["cov"])
+    assert b["rows"] == [["2026-10-06", "1st", "AUTO TIE BALER", 24.0], ["2026-10-13", "1st", "AUTO TIE BALER", 2.0]]
+    assert b["typical"]["AUTO TIE BALER"] == 1250 and b["typical"]["BALER 1"] == b["default"] == 1200   # 32,500 lbs over 26 counted bales
+    rows, _, _ = daily.daily_rows(res, labor_path=tmp_path / "no-labor.xlsx", from_date="2026-10-01")
+    assert set(rows["Machine_Name"]) == {"AUTO TIE BALER"} and rows["Actual_Output"].sum() == 36100   # the aggregate is unchanged by PRN Southeast
+
+
+def test_prn_southeast_is_summarised_apart_from_monroe(tmp_path) -> None:
+    api_dir = _write_bale_api_dir(tmp_path)
+    (tmp_path / "exports").mkdir()
+    res = model.run(export_dir=tmp_path / "exports", api_dir=api_dir, aggregate=tmp_path / "none.xlsx", verbose=False)
+    st = daily.build_status(res, from_date="2026-10-01", labor_path=tmp_path / "no-labor.xlsx", api_dir=api_dir)
+    prn = st["prn_se"]
+    assert prn["name"] == "PRN Southeast" and prn["machine"] == "PRN SE BALER"
+    assert prn["days"] == [["2026-10-13", 3600, 2.0, 0], ["2026-10-14", 5400, 3.0, 0]]       # pounds, bales, averaged flag
+    assert prn["open_jobs"] == [{"job": 800, "opened": "2026-10-13T06:05", "lbs": 9000, "bales": 5, "last_entry": "2026-10-14T09:00"}]
+    assert [(x["t"], x["lbs"], x["bales"]) for x in prn["entries"]] == [("2026-10-14T09:00", 5400, 3), ("2026-10-13T09:00", 3600, 2)]
+    assert st["bales"]["rows"][-1] == ["2026-10-13", "1st", "AUTO TIE BALER", 2.0] and st["open_lbs"] == 6100   # Monroe's figures hold no PRN pound
+    # a poll log with no PRN Southeast job: no section, and nothing fails
+    only = _write_api_dir(tmp_path / "monroe")
+    (tmp_path / "monroe" / "exports").mkdir()
+    res2 = model.run(export_dir=tmp_path / "monroe" / "exports", api_dir=only, aggregate=tmp_path / "none.xlsx", verbose=False)
+    assert daily.prn_southeast(res2) is None and daily.bale_counts(res2["cov"])["rows"] == []
+
+
 def test_model_only_flags_when_reassignment_is_off(tmp_path) -> None:
     api_dir = _write_clock_api_dir(tmp_path)
     raw = model.load_observations(tmp_path / "exports", api_dir) if (tmp_path / "exports").exists() else model.load_observations(api_dir, api_dir)

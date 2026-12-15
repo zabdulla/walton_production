@@ -5,7 +5,7 @@ observations of one job bracket what that job gained; the previous *poll* (chang
 not) narrows the window to one polling interval. From that this module builds
 data/cietrade/live.json:
 
-  machines   today's pounds per machine and shift, last change, quiet-time flag
+  machines   today's pounds and units (bales) per machine and shift, last change, quiet-time flag
   series     cumulative pounds per machine through the production day (6 AM to 6 AM)
   yesterday  the previous production day's plant curve, for comparison
   changes    the most recent changes, newest first (unchanged polls never appear)
@@ -173,6 +173,7 @@ def build_live(now: pd.Timestamp | None = None, api_dir: Path = CIETRADE_DATA_DI
         quiet = int((now - last).total_seconds() // 60)
         this_shift = shift_now is not None and (g["s_eff"] == shift_now).any()
         machines.append(dict(m=m, lbs=int(g["lbs"].sum()), by_shift={s: int(v) for s, v in g.groupby("s_eff")["lbs"].sum().items()},
+                             units=int(g["units"].sum()), units_by_shift={s: int(v) for s, v in g.groupby("s_eff")["units"].sum().items()},   # bales, where counted
                              changes=int(len(g)), last_change=last.isoformat(), quiet_min=quiet,
                              flag=bool(this_shift and quiet >= LIVE_QUIET_MINUTES)))
     machines.sort(key=lambda x: -x["lbs"])

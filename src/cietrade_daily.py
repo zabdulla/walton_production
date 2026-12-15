@@ -27,8 +27,8 @@ from pathlib import Path
 import pandas as pd
 
 from config import (
-    CIETRADE_FROM_DATE, DATA_DIR, DEFAULT_AGGREGATED_DATA, line_to_machine,
-    DEFAULT_AGGREGATED_NOTES, LABOR_RATE,
+    BALE_LBS_RANGE, BALE_MACHINES, BALE_TYPICAL_LBS, CIETRADE_FROM_DATE, DATA_DIR, DEFAULT_AGGREGATED_DATA, line_to_machine,
+    DEFAULT_AGGREGATED_NOTES, LABOR_RATE, PRN_SE_LINES, PRN_SE_NAME, PRN_SE_SITES,
 )
 from aggregate_daily_data import _categorize_note, dedup_daily, merge_incremental
 from atomic import write_atomic_excel, write_with_snapshot
@@ -219,6 +219,73 @@ def shift_flags(flags: pd.DataFrame | None, since: pd.Timestamp | None = None, d
             for r in f.itertuples(index=False)]
 
 
+def bale_counts(cov: pd.DataFrame, machines: tuple = BALE_MACHINES, lbs_range: tuple = BALE_LBS_RANGE,
+                default_lbs: float = BALE_TYPICAL_LBS, min_bales: int = 20) -> dict:
+    """Bales per shift-day for the balers, as cieTrade counted them (Output Units).
+
+    ``rows`` lists every baler shift-day with a count: [date, shift, machine, bales]. ``typical``
+    is each machine's pounds per bale over the shift-days whose count is believable (pounds per
+    bale inside ``lbs_range``); the dashboard uses it to estimate a shift-day whose count was
+    not entered. A machine with fewer than ``min_bales`` believable bales keeps ``default_lbs``."""
+    lo, hi = lbs_range
+    c = cov[cov["mode"].isin(["exact", "spread", "partial"]) & cov["lbs"].notna()].copy()
+    c["Machine_Name"] = c["line"].map(line_to_machine)
+    c = c[c["Machine_Name"].isin(machines)]
+    c["units"] = pd.to_numeric(c["units"], errors="coerce").fillna(0.0) if "units" in c.columns else 0.0
+    g = c.groupby(["Date", "Shift", "Machine_Name"], as_index=False).agg(lbs=("lbs", "sum"), units=("units", "sum"))
+    typical = {}
+    for m in machines:
+        sub = g[(g["Machine_Name"] == m) & (g["units"] > 0)]
+        ok = sub[(sub["lbs"] / sub["units"]).between(lo, hi)]
+        typical[m] = round(float(ok["lbs"].sum() / ok["units"].sum())) if ok["units"].sum() >= min_bales else default_lbs
+    rows = [[r.Date.strftime("%Y-%m-%d"), r.Shift, r.Machine_Name, round(float(r.units), 1)] for r in g[g["units"] > 0].itertuples(index=False)]
+    return {"machines": [m for m in machines], "range": [lo, hi], "typical": typical, "default": default_lbs, "rows": rows}
+
+
+def site_summary(res: dict, name: str = PRN_SE_NAME, entries: int = 12) -> dict:
+    """Another warehouse's baler for its own page section: pounds and bales per day, the open
+    job, and the latest entries. Days are production days; all three shifts are summed, since
+    the site's one job carries no shift tag. Nothing here reaches Monroe's totals."""
+    from cietrade_live import changes as live_changes
+
+    cov, m, raw, polls = res["cov"], res["jobs"], res["raw"], res["polls"]
+    c = cov[cov["mode"].isin(["exact", "spread", "partial"]) & cov["lbs"].notna()]
+    c = c.assign(avg=(c["mode"] == "spread") & (c["lbs"].abs() > 0.5))      # pounds spread over the days between two sightings
+    d = c.groupby("Date", as_index=False).agg(lbs=("lbs", "sum"), units=("units", "sum"), averaged=("avg", "any"))
+    d = d[(d["lbs"].abs() > 0.5) | (d["units"].abs() > 0.05)]
+    days = [[r.Date.strftime("%Y-%m-%d"), round(float(r.lbs)), round(float(r.units), 1), int(r.averaged)] for r in d.itertuples(index=False)]
+    sites = set(m["Warehouse"])
+    snaps = raw[raw["api"] & ~raw["posted"] & raw["Warehouse"].isin(sites)]
+    s = pd.DataFrame({"ts": snaps["export_ts"], "job": snaps["Job No"].astype(int), "machine": snaps["Job No"].map(m.set_index("Job No")["machine"]),
+                      "shift": snaps["Job No"].map(m.set_index("Job No")["shift"]), "qty": snaps["Output Qty"], "units": snaps["Output Units"].astype(int),
+                      "created": snaps["Job No"].map(m.set_index("Job No")["start_dt"])}).dropna(subset=["machine"])
+    ch = live_changes(s, polls.assign(ok=polls["ok"].astype(bool)) if len(polls) else polls)
+    latest = [{"t": r.t1.strftime("%Y-%m-%dT%H:%M"), "job": int(r.job), "lbs": int(r.lbs), "bales": int(r.units)}
+              for r in ch.sort_values("t1", ascending=False).head(entries).itertuples(index=False)]
+    last_change = ch.groupby("job")["t1"].max() if len(ch) else pd.Series(dtype="datetime64[ns]")
+    open_jobs = [{"job": int(r["Job No"]), "opened": r["start_dt"].strftime("%Y-%m-%dT%H:%M"), "lbs": round(float(r["Output Qty"])),
+                  "bales": int(round(float(r["Output Units"]))),
+                  "last_entry": last_change[r["Job No"]].strftime("%Y-%m-%dT%H:%M") if r["Job No"] in last_change.index else None}
+                 for _, r in m[~m["posted"]].sort_values("start_dt").iterrows()]
+    return {"name": name, "machine": sorted(set(m["machine"]))[0], "first_day": days[0][0] if days else None, "days": days,
+            "open_jobs": open_jobs, "entries": latest, "warnings": list(res["meta"].get("warnings", []))}
+
+
+def prn_southeast(res: dict) -> dict | None:
+    """PRN Southeast's summary from the observations the Monroe run already read; None when
+    the poll log holds no PRN Southeast job. Never fatal: Monroe's page must still build."""
+    if res.get("raw") is None:
+        return None
+    try:
+        prn = model.run(aggregate=None, verbose=False, sites=PRN_SE_SITES, machine_map=PRN_SE_LINES, raw=res["raw"], polls=res["polls"])
+        return site_summary(prn)
+    except ValueError:
+        return None                                          # no job there (yet)
+    except Exception as exc:  # noqa: BLE001
+        LOG.warning("PRN Southeast summary failed: %s", exc)
+        return None
+
+
 def build_status(res: dict, from_date: str = CIETRADE_FROM_DATE, labor_path: Path = LABOR_ENTRIES_PATH,
                  api_dir: Path = model.CIETRADE_DATA_DIR, previous: dict | None = None) -> dict:
     """What the dashboards need to know beyond the rows: freshness, open jobs, the
@@ -242,6 +309,7 @@ def build_status(res: dict, from_date: str = CIETRADE_FROM_DATE, labor_path: Pat
         "from_date": from_date, "closures": meta.get("closures", []),
         "awaiting": [list(c) for c in awaiting_cells], "warnings": list(meta.get("warnings", [])),
         "end_of_shift": eos,
+        "bales": bale_counts(cov), "prn_se": prn_southeast(res),
         **{k: v for k, v in api_outage(model.load_polls(api_dir)).items() if k in ("api_down_since", "failed_polls", "last_error")},
         "generated": pd.Timestamp.now().strftime("%Y-%m-%dT%H:%M:%S"),
     }

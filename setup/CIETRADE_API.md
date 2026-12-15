@@ -131,6 +131,27 @@ validate → build dashboards, and the workflow deploys the result to
 <https://zabdulla.github.io/walton_production/> (classic site under `/classic/`). The Monday weekly run does the
 same and then commits and pushes.
 
+## Bale counts and PRN Southeast
+
+**Bales.** cieTrade's `OutputUnits` on a baler job is the number of bales. The model carries it
+beside the pounds (`cov["units"]`), so each bale lands on the same shift-day as its weight, and
+`cietrade_daily.bale_counts()` writes the counts for `config.BALE_MACHINES` into
+`data/cietrade_status.json` (`bales`). The dashboard shows them under the baler's pounds on Today,
+Live and Week. A shift-day's count is believed when its pounds per bale fall inside
+`config.BALE_LBS_RANGE` (500 to 2,500 lbs); otherwise the count was not entered, or only partly,
+and the page shows an estimate marked `≈`: the pounds divided by the machine's typical bale weight
+(its own counted shift-days, `BALE_TYPICAL_LBS` until it has 20 counted bales). **For real counts
+the bale count has to be entered with each weight on the Auto-Tie Baler job**; since the single
+untagged job began on 2026-11-09 almost none have been.
+
+**PRN Southeast.** The poller has always saved every warehouse's open jobs; only Monroe's
+(`config.CIETRADE_SITES`) reached the dashboard. `cietrade_daily.prn_southeast()` runs the same
+model over `config.PRN_SE_SITES` with `PRN_SE_LINES` (its line is plain `BALER`) and writes
+pounds and bales per day, the open job and the latest entries to the status file (`prn_se`). The
+dashboard's *PRN Southeast* view renders that; nothing from it enters Monroe's aggregate, plant
+totals or live feed. PRN Southeast enters its bales in batches, so pounds count on the day they
+were entered in cieTrade, not the day they were baled.
+
 ## Weekly routine for the office
 
 - **Post jobs once a week** (any day). The API sees the posting within 10 minutes; nothing else
