@@ -32,6 +32,27 @@ from graph_client import GraphClient  # noqa: E402
 from labor_sheet import normalize_machine  # noqa: E402
 
 KEY_COLUMNS = ("Submission ID", "Machine")
+TABLES = ("Entries", "Submissions")
+
+
+def check_fixes(fixes: Any) -> list[dict]:
+    """The --fixes-json list, validated before any Graph call: a list of objects with
+    submission, column and value, an optional table (Entries by default) and machine."""
+    if not isinstance(fixes, list) or not fixes:
+        raise ValueError("--fixes-json must be a non-empty JSON list of fixes")
+    out = []
+    for i, f in enumerate(fixes):
+        if not isinstance(f, dict):
+            raise ValueError(f"fix {i} is not an object")
+        missing = [k for k in ("submission", "column", "value") if k not in f]
+        if missing:
+            raise ValueError(f"fix {i} lacks {missing}")
+        table = f.get("table") or "Entries"
+        if table not in TABLES:
+            raise ValueError(f"fix {i}: table must be one of {TABLES}, not {table!r}")
+        out.append(dict(table=table, submission=str(f["submission"]).strip(), machine=f.get("machine"),
+                        column=str(f["column"]).strip(), value=f["value"]))
+    return out
 
 
 def workbook_base(cfg: dict[str, str]) -> str:
@@ -67,24 +88,39 @@ def same_machine(a: object, b: object) -> bool:
     return na is not None and na == nb
 
 
+ALL_ROWS = "*"
+
+
 def find_rows(rows: list[dict], headers: list[str], submission: str, machine: str | None) -> list[dict]:
-    """The rows of one submission: all of them for machine "*" or a table without a Machine
-    column (Submissions), else exactly the one machine."""
+    """The rows of one submission: exactly one machine, or every row when ``machine`` is
+    explicitly "*"; a table without a Machine column (Submissions) needs no machine. A
+    blank machine on Entries is an error, never a fan-out."""
+    submission = str(submission or "").strip()
+    machine = str(machine or "").strip()
     si = headers.index("Submission ID")
     hits = [r for r in rows if str(r["values"][0][si]).strip() == submission]
-    if "Machine" in headers and machine not in (None, "", "*"):
+    if not hits:
+        raise LookupError(f"no rows match submission {submission!r}")
+    if "Machine" in headers:
+        if machine == ALL_ROWS:
+            return hits
+        if not machine:
+            raise LookupError(f"give the machine of the row for submission {submission!r}, or * for every row of it")
         mi = headers.index("Machine")
         hits = [r for r in hits if same_machine(r["values"][0][mi], machine)]
         if len(hits) != 1:
             raise LookupError(f"{len(hits)} rows match submission {submission!r} and machine {machine!r} (need exactly one)")
-    elif not hits:
-        raise LookupError(f"no rows match submission {submission!r}")
     return hits
 
 
 def fix_cells(client: Any, cfg: dict[str, str], table: str, submission: str, machine: str | None, column: str, value: Any,
               dry_run: bool = False) -> list[dict]:
     """Write ``value`` into ``column`` of the matching row(s); one dict per cell changed."""
+    if table not in TABLES:
+        raise LookupError(f"table must be one of {TABLES}, not {table!r}")
+    column = str(column or "").strip()
+    if isinstance(value, str) and not value.strip():
+        raise ValueError("an empty value would clear the cell; give the value to write")
     base = workbook_base(cfg)
     headers = [str(h) for h in client.get(f"{base}/tables/{table}/headerRowRange")["values"][0]]
     if column not in headers:
@@ -127,16 +163,19 @@ def main() -> int:
     ap.add_argument("--fixes-json", help="A JSON list of {table?, submission, machine?, column, value} applied in order")
     ap.add_argument("--dry-run", action="store_true")
     a = ap.parse_args()
-    if a.fixes_json:
-        fixes = json.loads(a.fixes_json)
-    elif a.submission and a.column and a.value is not None:
-        fixes = [dict(table=a.table, submission=a.submission, machine=a.machine, column=a.column, value=a.value)]
-    else:
-        ap.error("give --submission, --column and --value, or --fixes-json")
+    try:
+        if a.fixes_json:
+            fixes = check_fixes(json.loads(a.fixes_json))
+        elif a.submission and a.column and a.value is not None:
+            fixes = check_fixes([dict(table=a.table, submission=a.submission, machine=a.machine, column=a.column, value=a.value)])
+        else:
+            ap.error("give --submission, --column and --value, or --fixes-json")
+    except (ValueError, json.JSONDecodeError) as e:
+        ap.error(str(e))
     client, cfg = GraphClient.from_env(), load_settings()
     for f in fixes:
-        value = f["value"] if not isinstance(f["value"], str) else parse_value(f["value"])
-        for res in fix_cells(client, cfg, f.get("table") or "Entries", f["submission"], f.get("machine"), f["column"], value, a.dry_run):
+        value = f["value"] if not isinstance(f["value"], str) else parse_value(f["value"].strip())
+        for res in fix_cells(client, cfg, f["table"], f["submission"], f.get("machine"), f["column"], value, a.dry_run):
             print(describe(res, a.dry_run))
     return 0
 

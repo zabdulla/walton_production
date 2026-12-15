@@ -269,7 +269,7 @@ def step_labor_pull() -> bool:
         entries, notes = labor_sheet.responses_to_entries(raw)
         if notes_raw is not None and len(notes_raw):
             notes = pd.concat([notes, labor_sheet.submissions_to_notes(notes_raw)], ignore_index=True)
-        r = labor_sheet.record(entries, notes)
+        r = labor_sheet.record(entries, notes, replace_sources=True)      # the whole log was read: earlier rows of it are replaced
         log_info(f"  End of Shift sheet: {r['total_entries']} entries, {r['total_notes']} shift notes")
         return True
     except Exception as e:  # noqa: BLE001
