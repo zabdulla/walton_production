@@ -145,12 +145,12 @@
    "last": "2026-11-14T11:13"
   }
  ],
- "data_through": "2026-12-14",
- "last_poll": "2026-12-14T14:00:59",
- "last_snapshot": "2026-12-14T14:00:59",
- "polls": 12852,
+ "data_through": "2026-12-15",
+ "last_poll": "2026-12-15T10:03:26",
+ "last_snapshot": "2026-12-15T10:03:26",
+ "polls": 12975,
  "open_jobs": 11,
- "open_lbs": 245666,
+ "open_lbs": 283819,
  "from_date": "2026-08-24",
  "closures": [
   "2026-04-03",
@@ -637,27 +637,7 @@
   [
    "2026-12-14",
    "3rd",
-   "AUTO TIE BALER"
-  ],
-  [
-   "2026-12-14",
-   "3rd",
-   "EXTRUDER"
-  ],
-  [
-   "2026-12-14",
-   "3rd",
-   "GREEN MAX DENSIFIER (NEW)"
-  ],
-  [
-   "2026-12-14",
-   "3rd",
    "GRINDER"
-  ],
-  [
-   "2026-12-14",
-   "3rd",
-   "GUILLOTINE"
   ],
   [
    "2026-12-14",
@@ -665,7 +645,72 @@
    "SHREDDER"
   ],
   [
-   "2026-12-14",
+   "2026-12-15",
+   "2nd",
+   "AUTO TIE BALER"
+  ],
+  [
+   "2026-12-15",
+   "2nd",
+   "EXTRUDER"
+  ],
+  [
+   "2026-12-15",
+   "2nd",
+   "GREEN MAX DENSIFIER (NEW)"
+  ],
+  [
+   "2026-12-15",
+   "2nd",
+   "GRINDER"
+  ],
+  [
+   "2026-12-15",
+   "2nd",
+   "GUILLOTINE"
+  ],
+  [
+   "2026-12-15",
+   "2nd",
+   "SHREDDER"
+  ],
+  [
+   "2026-12-15",
+   "2nd",
+   "SMALL GRINDER"
+  ],
+  [
+   "2026-12-15",
+   "3rd",
+   "AUTO TIE BALER"
+  ],
+  [
+   "2026-12-15",
+   "3rd",
+   "EXTRUDER"
+  ],
+  [
+   "2026-12-15",
+   "3rd",
+   "GREEN MAX DENSIFIER (NEW)"
+  ],
+  [
+   "2026-12-15",
+   "3rd",
+   "GRINDER"
+  ],
+  [
+   "2026-12-15",
+   "3rd",
+   "GUILLOTINE"
+  ],
+  [
+   "2026-12-15",
+   "3rd",
+   "SHREDDER"
+  ],
+  [
+   "2026-12-15",
    "3rd",
    "SMALL GRINDER"
   ]
@@ -677,10 +722,10 @@
   "20 weekend/closure shift-day(s) (101,319 lbs) kept on their own days"
  ],
  "end_of_shift": {
-  "as_of": "2026-12-14",
+  "as_of": "2026-12-15",
   "days": [
    {
-    "date": "2026-12-14",
+    "date": "2026-12-15",
     "shifts": {
      "1st": {
       "filed": false
@@ -690,6 +735,35 @@
      },
      "3rd": {
       "filed": false
+     }
+    }
+   },
+   {
+    "date": "2026-12-14",
+    "shifts": {
+     "1st": {
+      "filed": true,
+      "by": "Tim",
+      "machines": 4,
+      "machine_hours": 27.0,
+      "man_hours": 33.5,
+      "downtime_min": 0
+     },
+     "2nd": {
+      "filed": true,
+      "by": "Brandon",
+      "machines": 4,
+      "machine_hours": 30.0,
+      "man_hours": 37.0,
+      "downtime_min": 0
+     },
+     "3rd": {
+      "filed": true,
+      "by": "Connor",
+      "machines": 3,
+      "machine_hours": 18.0,
+      "man_hours": 25.0,
+      "downtime_min": 0
      }
     }
    },
@@ -797,41 +871,32 @@
       "downtime_min": 30
      }
     }
-   },
-   {
-    "date": "2026-12-08",
-    "shifts": {
-     "1st": {
-      "filed": true,
-      "by": "Tim",
-      "machines": 4,
-      "machine_hours": 26.8,
-      "man_hours": 29.8,
-      "downtime_min": 0
-     },
-     "2nd": {
-      "filed": true,
-      "by": "Brandon",
-      "machines": 5,
-      "machine_hours": 30.5,
-      "man_hours": 30.5,
-      "downtime_min": 0
-     },
-     "3rd": {
-      "filed": true,
-      "by": "Connor",
-      "machines": 3,
-      "machine_hours": 21.0,
-      "man_hours": 21.0,
-      "downtime_min": 0
-     }
-    }
    }
   ],
   "filed": 10,
-  "entries": 500,
-  "last_filed": "2026-12-11",
+  "entries": 511,
+  "last_filed": "2026-12-14",
   "recent": [
+   {
+    "date": "2026-12-14",
+    "shift": "2nd",
+    "machine": "EXTRUDER",
+    "operator": "Brandon Marcus",
+    "hours": 7.5,
+    "downtime_min": 0,
+    "reason": "",
+    "comment": "Blower clogged did a blade change and a screen change"
+   },
+   {
+    "date": "2026-12-14",
+    "shift": "2nd",
+    "machine": "GRINDER",
+    "operator": "Tevin",
+    "hours": 7.5,
+    "downtime_min": 0,
+    "reason": "",
+    "comment": "Had to get the material cut"
+   },
    {
     "date": "2026-12-11",
     "shift": "2nd",
@@ -911,29 +976,19 @@
     "downtime_min": 0,
     "reason": "",
     "comment": "Did a blade change and a screen change had to open up the cutter compactor so Chad could take pictures"
-   },
-   {
-    "date": "2026-12-03",
-    "shift": "3rd",
-    "machine": "EXTRUDER",
-    "operator": "Connor, James",
-    "hours": 6.3,
-    "downtime_min": 30,
-    "reason": "",
-    "comment": "Screen and blade change at start of shift \nShut don\u2019t let heats come down"
-   },
-   {
-    "date": "2026-12-03",
-    "shift": "2nd",
-    "machine": "EXTRUDER",
-    "operator": "Brandon Marcus",
-    "hours": 7.5,
-    "downtime_min": 0,
-    "reason": "",
-    "comment": "Lost barrel pressure had to build it back up did a blade change and a screen change"
    }
   ],
   "notes": [
+   {
+    "date": "2026-12-14",
+    "shift": "3rd",
+    "note": "Darius moved material from one pallet to another and put red pallets on truck\nMarcus wrapped bopp boxes for shipment"
+   },
+   {
+    "date": "2026-12-14",
+    "shift": "2nd",
+    "note": "Devin was down stacking"
+   },
    {
     "date": "2026-12-11",
     "shift": "2nd",
@@ -953,19 +1008,153 @@
     "date": "2026-12-08",
     "shift": "2nd",
     "note": "Devin was cleaning"
-   },
-   {
-    "date": "2026-12-07",
-    "shift": "2nd",
-    "note": "Devin and Marcus was cleaning"
-   },
-   {
-    "date": "2026-12-07",
-    "shift": "1st",
-    "note": "Extruder was down due to belts on cuter compactor going out"
    }
   ],
   "reports": [
+   {
+    "date": "2026-12-14",
+    "shift": "3rd",
+    "by": "Connor",
+    "filed_at": "2026-12-15 05:24:17",
+    "source": "form",
+    "machines": [
+     {
+      "machine": "AUTO TIE BALER",
+      "machine_hours": 5.0,
+      "man_hours": 5.0,
+      "operators": "Darius",
+      "material": "EPS fines",
+      "downtime_min": 0,
+      "reason": "",
+      "comment": ""
+     },
+     {
+      "machine": "EXTRUDER",
+      "machine_hours": 7.0,
+      "man_hours": 14.0,
+      "operators": "Connor, James",
+      "material": "BOPP resin",
+      "downtime_min": 0,
+      "reason": "",
+      "comment": ""
+     },
+     {
+      "machine": "GUILLOTINE",
+      "machine_hours": 6.0,
+      "man_hours": 6.0,
+      "operators": "Marcus",
+      "material": "BOPP",
+      "downtime_min": 0,
+      "reason": "",
+      "comment": ""
+     }
+    ],
+    "notes": [
+     "Darius moved material from one pallet to another and put red pallets on truck\nMarcus wrapped bopp boxes for shipment"
+    ]
+   },
+   {
+    "date": "2026-12-14",
+    "shift": "2nd",
+    "by": "Brandon",
+    "filed_at": "2026-12-14 22:03:53",
+    "source": "form",
+    "machines": [
+     {
+      "machine": "AUTO TIE BALER",
+      "machine_hours": 7.5,
+      "man_hours": 7.5,
+      "operators": "Steven",
+      "material": "Mixed plastic",
+      "downtime_min": 0,
+      "reason": "",
+      "comment": ""
+     },
+     {
+      "machine": "EXTRUDER",
+      "machine_hours": 7.5,
+      "man_hours": 14.5,
+      "operators": "Brandon Marcus",
+      "material": "BOPP",
+      "downtime_min": 0,
+      "reason": "",
+      "comment": "Blower clogged did a blade change and a screen change"
+     },
+     {
+      "machine": "GRINDER",
+      "machine_hours": 7.5,
+      "man_hours": 7.5,
+      "operators": "Tevin",
+      "material": "Hdpe",
+      "downtime_min": 0,
+      "reason": "",
+      "comment": "Had to get the material cut"
+     },
+     {
+      "machine": "GUILLOTINE",
+      "machine_hours": 7.5,
+      "man_hours": 7.5,
+      "operators": "Robion",
+      "material": "Hdpe",
+      "downtime_min": 0,
+      "reason": "",
+      "comment": ""
+     }
+    ],
+    "notes": [
+     "Devin was down stacking"
+    ]
+   },
+   {
+    "date": "2026-12-14",
+    "shift": "1st",
+    "by": "Tim",
+    "filed_at": "2026-12-14 14:18:13",
+    "source": "form",
+    "machines": [
+     {
+      "machine": "AUTO TIE BALER",
+      "machine_hours": 7.25,
+      "man_hours": 7.25,
+      "operators": "Tony",
+      "material": "Cardboard",
+      "downtime_min": 0,
+      "reason": "",
+      "comment": ""
+     },
+     {
+      "machine": "EXTRUDER",
+      "machine_hours": 6.5,
+      "man_hours": 13.0,
+      "operators": "Steven, Anthony",
+      "material": "BOPP",
+      "downtime_min": 0,
+      "reason": "",
+      "comment": ""
+     },
+     {
+      "machine": "GRINDER",
+      "machine_hours": 6.0,
+      "man_hours": 6.0,
+      "operators": "Kemonica",
+      "material": "PP",
+      "downtime_min": 0,
+      "reason": "",
+      "comment": ""
+     },
+     {
+      "machine": "GUILLOTINE",
+      "machine_hours": 7.25,
+      "man_hours": 7.25,
+      "operators": "Trevon",
+      "material": "BOPP",
+      "downtime_min": 0,
+      "reason": "",
+      "comment": ""
+     }
+    ],
+    "notes": []
+   },
    {
     "date": "2026-12-11",
     "shift": "2nd",
@@ -2927,168 +3116,6 @@
      }
     ],
     "notes": []
-   },
-   {
-    "date": "2026-11-17",
-    "shift": "3rd",
-    "by": "Connor",
-    "filed_at": "2026-11-18 05:37:56",
-    "source": "form",
-    "machines": [
-     {
-      "machine": "EXTRUDER",
-      "machine_hours": 4.0,
-      "man_hours": 8.0,
-      "operators": "Connor, James",
-      "material": "BOPP resin",
-      "downtime_min": 180,
-      "reason": "Other",
-      "comment": "Bad material at start had to clean belt change screen and blades \nReset water chiller \nDrill holes ran into more bad material \nScreen change \nAnd drill holes again on die face"
-     },
-     {
-      "machine": "GREEN MAX DENSIFIER (NEW)",
-      "machine_hours": 7.0,
-      "man_hours": 7.0,
-      "operators": "Darius",
-      "material": "",
-      "downtime_min": 0,
-      "reason": "",
-      "comment": ""
-     },
-     {
-      "machine": "GUILLOTINE",
-      "machine_hours": 4.0,
-      "man_hours": 8.0,
-      "operators": "Daniel Marcus",
-      "material": "BOPP",
-      "downtime_min": 0,
-      "reason": "",
-      "comment": ""
-     }
-    ],
-    "notes": [
-     "Had guillotine guys clean back wall by the guillotine till end of shift"
-    ]
-   },
-   {
-    "date": "2026-11-17",
-    "shift": "2nd",
-    "by": "Brandon",
-    "filed_at": "2026-11-17 22:36:57",
-    "source": "form",
-    "machines": [
-     {
-      "machine": "AUTO TIE BALER",
-      "machine_hours": 7.5,
-      "man_hours": 7.5,
-      "operators": "Steven",
-      "material": "Cardboard",
-      "downtime_min": 0,
-      "reason": "",
-      "comment": ""
-     },
-     {
-      "machine": "EXTRUDER",
-      "machine_hours": 7.5,
-      "man_hours": 14.5,
-      "operators": "Brandon Marcus",
-      "material": "BOPP",
-      "downtime_min": 0,
-      "reason": "",
-      "comment": "Had two rap ups and I had to unwrap the s Sredder there was material wrap up around the belt and had to pull a peace of metal out the blower"
-     },
-     {
-      "machine": "GREEN MAX DENSIFIER (NEW)",
-      "machine_hours": 7.5,
-      "man_hours": 7.5,
-      "operators": "Steven a",
-      "material": "Eps",
-      "downtime_min": 0,
-      "reason": "",
-      "comment": ""
-     },
-     {
-      "machine": "GRINDER",
-      "machine_hours": 6.5,
-      "man_hours": 6.5,
-      "operators": "Tevin, Andrew",
-      "material": "Hdpe",
-      "downtime_min": 0,
-      "reason": "",
-      "comment": "Had to purge the machine out tried to open it up but had no Allen keys"
-     },
-     {
-      "machine": "GUILLOTINE",
-      "machine_hours": 7.5,
-      "man_hours": 7.5,
-      "operators": "Andrew Devin",
-      "material": "BOPP",
-      "downtime_min": 0,
-      "reason": "",
-      "comment": ""
-     }
-    ],
-    "notes": []
-   },
-   {
-    "date": "2026-11-17",
-    "shift": "1st",
-    "by": "Tim",
-    "filed_at": "2026-11-17 15:02:49",
-    "source": "form",
-    "machines": [
-     {
-      "machine": "AUTO TIE BALER",
-      "machine_hours": 7.25,
-      "man_hours": 7.25,
-      "operators": "Tony",
-      "material": "Cardboard",
-      "downtime_min": 0,
-      "reason": "",
-      "comment": ""
-     },
-     {
-      "machine": "EXTRUDER",
-      "machine_hours": 7.5,
-      "man_hours": 14.5,
-      "operators": "Daniel, Steven",
-      "material": "BOPP",
-      "downtime_min": 0,
-      "reason": "",
-      "comment": ""
-     },
-     {
-      "machine": "GREEN MAX DENSIFIER (NEW)",
-      "machine_hours": 5.0,
-      "man_hours": 5.0,
-      "operators": "Kemonica",
-      "material": "EPS fines",
-      "downtime_min": 0,
-      "reason": "",
-      "comment": ""
-     },
-     {
-      "machine": "GRINDER",
-      "machine_hours": 7.25,
-      "man_hours": 7.25,
-      "operators": "Anthony",
-      "material": "Hdpe",
-      "downtime_min": 0,
-      "reason": "",
-      "comment": ""
-     },
-     {
-      "machine": "GUILLOTINE",
-      "machine_hours": 7.25,
-      "man_hours": 7.25,
-      "operators": "Vince",
-      "material": "BOPP",
-      "downtime_min": 0,
-      "reason": "",
-      "comment": ""
-     }
-    ],
-    "notes": []
    }
   ]
  },
@@ -4512,6 +4539,12 @@
     "3rd",
     "AUTO TIE BALER",
     4.0
+   ],
+   [
+    "2026-12-14",
+    "3rd",
+    "AUTO TIE BALER",
+    1.0
    ]
   ]
  },
@@ -5211,5 +5244,5 @@
  "api_down_since": null,
  "failed_polls": 0,
  "last_error": "",
- "generated": "2026-12-14T14:01:19"
+ "generated": "2026-12-15T10:03:55"
 }
