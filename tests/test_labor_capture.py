@@ -59,6 +59,38 @@ def test_crew_splitting_handles_separators() -> None:
     assert L.parse_operators("Connor / James & Rohan and Daniel") == ["Connor", "James", "Rohan", "Daniel"]
 
 
+def test_two_first_names_typed_together_are_two_people() -> None:
+    assert L.parse_operators("Brandon Marcus") == ["Brandon", "Marcus"]
+    assert L.parse_operators("Jay Anthony") == ["Jay", "Anthony"] and L.parse_operators("Kemonica Anthony") == ["Kemonica", "Anthony"]
+    assert L.parse_operators("Andrew  Devin") == ["Andrew", "Devin"]
+    assert L.parse_operators("Brandon Marcus robion") == ["Brandon", "Marcus robion"]      # a surname stays with its name
+    assert L.parse_operators("Steven B") == ["Steven B"] and L.parse_operators("Tevin s, Steven") == ["Tevin s", "Steven"]
+    assert L.parse_operators("Connor Phanthavong") == ["Connor Phanthavong"]                # one person with a surname
+    assert L.parse_operators("Brandon, Kevin Marcus") == ["Brandon", "Kevin", "Marcus"]
+    assert L.parse_operators(float("nan")) == [] and L.parse_operators(None) == [] and L.parse_operators("") == []
+
+
+def test_a_full_re_read_of_a_source_replaces_its_earlier_rows() -> None:
+    """A report moved from 3rd to 2nd shift at the source must not linger under 3rd in the landing file."""
+    import pandas as pd
+    old = pd.DataFrame([L.make_entry(Date="2026-11-09", Shift="3rd", Machine_Name="EXTRUDER", Man_Hours=7.5, Source="webapp"),
+                        L.make_entry(Date="2026-11-09", Shift="3rd", Machine_Name="GUILLOTINE", Man_Hours=7, Source="image:a.jpg")])
+    new = pd.DataFrame([L.make_entry(Date="2026-11-09", Shift="2nd", Machine_Name="EXTRUDER", Man_Hours=7.5, Source="webapp")])
+    merged = L.merge_entries(old, new, replace_sources=True)
+    keys = sorted(zip(merged["Shift"], merged["Machine_Name"], merged["Source"]))
+    assert keys == [("2nd", "EXTRUDER", "webapp"), ("3rd", "GUILLOTINE", "image:a.jpg")]   # the photo's rows are untouched
+    kept = L.merge_entries(old, new)                                                       # a partial landing still merges
+    assert len(kept) == 3
+    notes_old = pd.DataFrame([{"Date": "2026-11-09", "Shift": "3rd", "Note": "x", "Source": "webapp", "Captured_At": ""}])
+    notes_new = pd.DataFrame([{"Date": "2026-11-09", "Shift": "2nd", "Note": "x", "Source": "webapp", "Captured_At": ""}])
+    assert list(L.merge_notes(notes_old, notes_new, replace_sources=True)["Shift"]) == ["2nd"]
+    # through record(): the web-app pull replaces, a CSV slice merges
+    import tempfile, pathlib
+    p = pathlib.Path(tempfile.mkdtemp()) / "labor.xlsx"
+    L.record(old, None, path=p)
+    assert L.record(new, None, path=p, replace_sources=True)["total_entries"] == 2
+
+
 # ---------------------------------------------------------------------------
 # Photo extraction -> landing rows
 # ---------------------------------------------------------------------------

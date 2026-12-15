@@ -347,6 +347,39 @@ def test_eos_fix_writes_one_cell_found_by_submission_and_machine() -> None:
     with pytest.raises(LookupError):
         eos_fix.fix_cell(Client(), cfg, "Entries", "20261028-211835-2nd", "Auto tie", "Man hours", 7.25)
     assert eos_fix.parse_value("7.25") == 7.25 and eos_fix.parse_value("7") == 7 and eos_fix.parse_value("Tony") == "Tony"
+    # every row of a submission at once ("*"), e.g. a report filed under the wrong shift
+    c3 = Client(); c3.routes["/tables/Entries/rows/itemAt(index=298)/range"] = {"address": "Entries!A300:M300"}
+    res = eos_fix.fix_cells(c3, cfg, "Entries", "20261028-211835-2nd", "*", "Shift", "3rd")
+    assert [(r["cell"], r["machine"], r["before"]) for r in res] == [("D300", "Extruder", "2nd"), ("D301", "Auto tie", "2nd")]
+    assert [p[1][-21:] for p in c3.patches] == ["range(address='D300')", "range(address='D301')"]
+    # the Submissions table has no Machine column: the submission alone names the row
+    sub_headers = ["Timestamp", "Submission ID", "Date", "Shift", "Submitted by", "Shift notes", "Machines reported", "Replaces earlier"]
+    c4 = Client(); c4.routes.update({"/tables/Submissions/headerRowRange": {"values": [sub_headers]},
+                                    "/tables/Submissions/rows": {"value": [{"index": 70, "values": [[46323.9, "20261028-211835-2nd", 46323, "2nd", "Brandon", "", 4, ""]]}]},
+                                    "/tables/Submissions/rows/itemAt(index=70)/range": {"address": "Submissions!A72:H72"}})
+    res = eos_fix.fix_cells(c4, cfg, "Submissions", "20261028-211835-2nd", None, "Shift", "3rd")
+    assert [(r["cell"], r["machine"], r["before"]) for r in res] == [("D72", None, "2nd")]
+    assert "would set Submissions!D72 (Shift) for 20261028-211835-2nd: '2nd' -> '3rd'" in eos_fix.describe(res[0], True)
+    # a blank machine on Entries is an error, never a fan-out; a blank value never clears a cell
+    with pytest.raises(LookupError, match="give the machine"):
+        eos_fix.fix_cells(Client(), cfg, "Entries", "20261028-211835-2nd", "", "Total man hours", 7.25)
+    with pytest.raises(LookupError, match="give the machine"):
+        eos_fix.fix_cells(Client(), cfg, "Entries", "20261028-211835-2nd", None, "Total man hours", 7.25)
+    with pytest.raises(ValueError, match="empty value"):
+        eos_fix.fix_cells(Client(), cfg, "Entries", "20261028-211835-2nd", "Auto tie", "Total man hours", " ")
+    with pytest.raises(LookupError, match="table must be"):
+        eos_fix.fix_cells(Client(), cfg, "Entries/..", "20261028-211835-2nd", "Auto tie", "Total man hours", 7.25)
+    # typed with stray spaces: still the one row
+    c5 = Client()
+    assert eos_fix.fix_cells(c5, cfg, "Entries", " 20261028-211835-2nd ", " Auto tie ", " Total man hours ", 7.25)[0]["cell"] == "G301"
+    # the batch input is validated before any Graph call
+    ok = eos_fix.check_fixes([{"submission": "s", "column": "Shift", "value": "2nd"}, {"table": "Submissions", "submission": " s ", "column": "Shift", "value": "2nd"}])
+    assert ok[0]["table"] == "Entries" and ok[0]["machine"] is None and ok[1]["submission"] == "s"
+    for bad in ({"submission": "s"}, [], [["x"]], [{"submission": "s", "column": "Shift"}], [{"submission": "s", "column": "Shift", "value": 1, "table": "Other"}]):
+        with pytest.raises(ValueError):
+            eos_fix.check_fixes(bad)
+    wf = (WORKFLOWS / "eos-fix.yml").read_text()
+    assert "${{ inputs.machine }}\"" not in wf and "FIX_MACHINE: ${{ inputs.machine }}" in wf     # inputs reach the shell only as env vars
     assert eos_fix.col_letter(0) == "A" and eos_fix.col_letter(6) == "G" and eos_fix.col_letter(26) == "AA"
 
 

@@ -247,7 +247,8 @@ def main() -> int:
     entries, notes = responses_to_entries(raw)
     if notes_raw is not None and len(notes_raw):
         notes = pd.concat([notes, submissions_to_notes(notes_raw)], ignore_index=True)
-    result = record(entries, notes, path=args.output, dry_run=args.dry_run)
+    full_read = not args.from_csv                                     # the API/workbook pull is the whole log; a CSV may be a slice
+    result = record(entries, notes, path=args.output, dry_run=args.dry_run, replace_sources=full_read)
     print(f"{'[dry-run] ' if args.dry_run else ''}{result['new_entries']} submission(s) -> "
           f"{result['total_entries']} entries on file ({result['needs_review']} need review), "
           f"{result['total_notes']} shift notes")

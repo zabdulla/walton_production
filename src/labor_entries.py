@@ -15,7 +15,7 @@ from pathlib import Path
 
 import pandas as pd
 
-from config import DATA_DIR, SHIFT_FORM_MACHINE_MAP
+from config import DATA_DIR, SHIFT_FORM_MACHINE_MAP, KNOWN_OPERATORS
 
 LABOR_ENTRIES_PATH = DATA_DIR / "labor_entries.xlsx"
 
@@ -79,10 +79,34 @@ def split_operator_material(text: object) -> tuple[list[str], str | None]:
     return parse_operators(names_part), (", ".join(materials) or None)
 
 
+def _split_run_together(part: str) -> list[str]:
+    """'Brandon Marcus' -> ['Brandon', 'Marcus'] when both words are crew first names; an
+    initial or surname stays with the name before it ('Steven B', 'Marcus Robion')."""
+    words = part.split()
+    known = {n.lower() for n in KNOWN_OPERATORS}
+    if len(words) < 2 or words[0].lower() not in known or not any(w.lower() in known for w in words[1:]):
+        return [part]
+    people: list[str] = []
+    for w in words:
+        if w.lower() in known or not people:
+            people.append(w)
+        else:
+            people[-1] += " " + w
+    return people
+
+
 def parse_operators(text: object) -> list[str]:
-    """Split a crew cell on commas, slashes, ampersands and 'and'."""
-    parts = re.split(r"[,/&]|\band\b", str(text or ""))
-    return [p.strip(" .\t\n") for p in parts if p and p.strip(" .\t\n")]
+    """Split a crew cell on commas, slashes, ampersands and 'and'; then split two first names
+    typed together without a separator (config.KNOWN_OPERATORS)."""
+    if text is None or (isinstance(text, float) and pd.isna(text)):
+        return []
+    parts = re.split(r"[,/&]|\band\b", str(text))
+    out: list[str] = []
+    for p in parts:
+        p = p.strip(" .\t\n")
+        if p:
+            out.extend(_split_run_together(p))
+    return out
 
 
 def to_number(value: object) -> float | None:
@@ -113,7 +137,20 @@ def make_entry(**fields: object) -> dict:
     return row
 
 
-def merge_entries(existing: pd.DataFrame, new: pd.DataFrame) -> pd.DataFrame:
+def _replace_sources(existing: pd.DataFrame, new: pd.DataFrame) -> pd.DataFrame:
+    """When a landing is a full read of its source (the whole log sheet), the source's earlier
+    rows go first, so a report moved to another shift, or a row deleted at the source, does
+    not linger under its old key. Rows from other sources (photos) are untouched."""
+    if existing is None or not len(existing) or new is None or not len(new) or "Source" not in new.columns:
+        return existing
+    return existing[~existing["Source"].isin(set(new["Source"].dropna()))]
+
+
+def merge_entries(existing: pd.DataFrame, new: pd.DataFrame, replace_sources: bool = False) -> pd.DataFrame:
+    """Merge ``new`` into ``existing`` on DEDUP_KEY (later rows win). With ``replace_sources``
+    the new frame is a full read of its sources and replaces their earlier rows outright."""
+    if replace_sources:
+        existing = _replace_sources(existing, new)
     frames = [f for f in (existing, new) if f is not None and len(f)]
     if not frames:
         return empty_entries()
@@ -124,7 +161,9 @@ def merge_entries(existing: pd.DataFrame, new: pd.DataFrame) -> pd.DataFrame:
     return df.sort_values(["Date", "Shift", "Machine_Name"], kind="stable").reset_index(drop=True)
 
 
-def merge_notes(existing: pd.DataFrame, new: pd.DataFrame) -> pd.DataFrame:
+def merge_notes(existing: pd.DataFrame, new: pd.DataFrame, replace_sources: bool = False) -> pd.DataFrame:
+    if replace_sources:
+        existing = _replace_sources(existing, new)
     frames = [f for f in (existing, new) if f is not None and len(f)]
     if not frames:
         return empty_notes()
@@ -155,11 +194,13 @@ def save_entries(entries: pd.DataFrame, notes: pd.DataFrame, path: Path = LABOR_
 
 
 def record(entries: pd.DataFrame, notes: pd.DataFrame | None = None,
-           path: Path = LABOR_ENTRIES_PATH, dry_run: bool = False) -> dict:
-    """Merge new rows into the landing file. Returns counts for the caller's summary."""
+           path: Path = LABOR_ENTRIES_PATH, dry_run: bool = False, replace_sources: bool = False) -> dict:
+    """Merge new rows into the landing file. Returns counts for the caller's summary.
+    ``replace_sources``: the rows are a full read of their source (the whole End of Shift
+    log), so that source's earlier rows are dropped first rather than merged."""
     existing_e, existing_n = load_entries(path)
-    merged_e = merge_entries(existing_e, entries)
-    merged_n = merge_notes(existing_n, notes if notes is not None else empty_notes())
+    merged_e = merge_entries(existing_e, entries, replace_sources=replace_sources)
+    merged_n = merge_notes(existing_n, notes if notes is not None else empty_notes(), replace_sources=replace_sources)
     if not dry_run:
         save_entries(merged_e, merged_n, path)
     return {
