@@ -17,7 +17,6 @@ from __future__ import annotations
 import glob
 import json
 import logging
-import re
 import subprocess
 from datetime import datetime, timedelta
 from pathlib import Path
@@ -26,13 +25,11 @@ import pandas as pd
 
 from config import (
     CIETRADE_DATA_DIR, CIETRADE_SITES, LIVE_FEED_LENGTH, LIVE_GIST_ID,
-    LIVE_JSON_PATH, LIVE_QUIET_MINUTES, SHIFT_HOURS, UNTAGGED, line_to_machine,
+    LIVE_JSON_PATH, LIVE_QUIET_MINUTES, SHIFT_HOURS, UNTAGGED, line_to_machine, shift_tag, strip_shift_tag,
 )
 from cietrade_model import classify_window
 
 LOG = logging.getLogger("cietrade_live")
-SHIFT_RE = re.compile(r"\((\d)(?:ST|ND|RD) SHIFT\)")
-SHIFT_NAME = {"1": "1st", "2": "2nd", "3": "3rd"}
 DAY_START = timedelta(hours=SHIFT_HOURS["1st"][0])
 WORKDAYS = {0, 1, 2, 3, 4}
 
@@ -45,14 +42,38 @@ def load_snapshots(api_dir: Path = CIETRADE_DATA_DIR, sites: set = CIETRADE_SITE
     df = df[df["Warehouse"].astype(str).str.strip().isin(sites)].copy()
     df["ts"] = pd.to_datetime(df["Snapshot"])
     df["job"] = df["Job No"].astype(int)
-    df["line"] = df["Machine"].astype(str).str.replace(r"\s*\(\d(?:ST|ND|RD) SHIFT\)", "", regex=True).str.strip()
+    df["line"] = df["Machine"].map(strip_shift_tag)
     df["machine"] = df["line"].map(lambda s: line_to_machine(s, s))
-    df["shift"] = df["Machine"].astype(str).str.extract(SHIFT_RE)[0].map(SHIFT_NAME).fillna(UNTAGGED)   # no tag: the clock decides
+    df["shift"] = df["Machine"].map(shift_tag).fillna(UNTAGGED)   # no tag: the clock decides
     df["qty"] = pd.to_numeric(df["Output Qty"], errors="coerce").fillna(0.0)
     df["units"] = pd.to_numeric(df["Output Units"], errors="coerce").fillna(0).astype(int)
     start = pd.to_datetime(df["Start-Time"].astype(str).str.strip(), format="%I:%M%p", errors="coerce")
     df["created"] = pd.to_datetime(df["Job Date"]) + pd.to_timedelta(start.dt.hour.fillna(0) * 60 + start.dt.minute.fillna(0), unit="m")
     return df[["ts", "job", "machine", "shift", "line", "qty", "units", "created"]].sort_values(["job", "ts"]).reset_index(drop=True)
+
+
+def load_posted(api_dir: Path = CIETRADE_DATA_DIR, sites: set = CIETRADE_SITES) -> pd.DataFrame:
+    """The posted master as final observations: one row per posting the poller saw, at the
+    poll that first saw it. Same columns as load_snapshots plus ``posted``."""
+    cols = ["ts", "job", "machine", "shift", "line", "qty", "units", "created", "posted"]
+    path = api_dir / "posted.csv"
+    if not path.exists():
+        return pd.DataFrame(columns=cols)
+    df = pd.read_csv(path)
+    df = df[df["Warehouse"].astype(str).str.strip().isin(sites)].copy()
+    if df.empty:
+        return pd.DataFrame(columns=cols)
+    df["ts"] = pd.to_datetime(df["First Seen"])
+    df["job"] = df["Job No"].astype(int)
+    df["line"] = df["Machine"].map(strip_shift_tag)
+    df["machine"] = df["line"].map(lambda s: line_to_machine(s, s))
+    df["shift"] = df["Machine"].map(shift_tag).fillna(UNTAGGED)
+    df["qty"] = pd.to_numeric(df["Output Qty"], errors="coerce").fillna(0.0)
+    df["units"] = pd.to_numeric(df["Output Units"], errors="coerce").fillna(0).astype(int)
+    start = pd.to_datetime(df["Start-Time"].astype(str).str.strip(), format="%I:%M%p", errors="coerce")
+    df["created"] = pd.to_datetime(df["Job Date"]) + pd.to_timedelta(start.dt.hour.fillna(0) * 60 + start.dt.minute.fillna(0), unit="m")
+    df["posted"] = True
+    return df[cols].sort_values(["job", "ts"]).reset_index(drop=True)
 
 
 def load_polls(api_dir: Path = CIETRADE_DATA_DIR) -> pd.DataFrame:
@@ -81,8 +102,12 @@ def outage(polls: pd.DataFrame) -> dict:
             "last_error": str(err) if (not ok and err) else ""}
 
 
-def changes(snaps: pd.DataFrame, polls: pd.DataFrame) -> pd.DataFrame:
+def changes(snaps: pd.DataFrame, polls: pd.DataFrame, posted: pd.DataFrame | None = None) -> pd.DataFrame:
     """One row per (job, snapshot) whose quantity or unit count moved.
+
+    ``posted`` (load_posted) adds each posting as the job's final observation, so pounds
+    entered between the last snapshot and the posting are not lost; a posting of a job
+    never seen open counts only if the job was created after the previous poll.
 
     ``t1`` is the poll that saw the new value; ``t0`` is the last successful poll before
     it, so the window is one polling interval even when the job's previous snapshot is
@@ -91,6 +116,8 @@ def changes(snaps: pd.DataFrame, polls: pd.DataFrame) -> pd.DataFrame:
     began and its history is unknown.
     """
     cols = ["t0", "t1", "job", "machine", "shift", "lbs", "units", "correction", "s_eff", "off_shift", "eff_day"]
+    if posted is not None and len(posted):
+        snaps = pd.concat([snaps, posted.drop(columns=["posted"], errors="ignore")], ignore_index=True)
     if snaps.empty:
         return pd.DataFrame(columns=cols)
     ok_polls = polls.loc[polls["ok"], "ts"].sort_values().to_numpy() if len(polls) else pd.Series([], dtype="datetime64[ns]").to_numpy()
@@ -136,11 +163,29 @@ def current_shift(now: pd.Timestamp) -> str | None:
     return None
 
 
+def open_now(snaps: pd.DataFrame, polls: pd.DataFrame) -> tuple[int, int]:
+    """(open jobs, lbs on them) as of the last successful poll. The poll record is the
+    source: an open list that emptied writes no snapshot rows, so the latest snapshot
+    would still show the jobs that were just posted."""
+    okp = polls[polls["ok"].astype(bool)] if len(polls) else polls
+    if len(okp) and "monroe_open" in okp.columns:
+        last = okp.sort_values("ts").iloc[-1]
+        if pd.notna(last.get("monroe_open")):
+            lbs = last.get("open_lbs")
+            return int(last["monroe_open"]), int(round(float(lbs))) if pd.notna(lbs) else 0
+    if not len(snaps):
+        return 0, 0
+    rows = snaps[snaps["ts"] == snaps["ts"].max()]
+    return int(rows["job"].nunique()), int(rows["qty"].sum())
+
+
 def _curve(ch: pd.DataFrame, day_start: pd.Timestamp, end: pd.Timestamp) -> list:
-    """[[minutes since day start, cumulative lbs], ...] as a step curve with a final flat point."""
+    """[[minutes since day start, cumulative lbs], ...] as a step curve with a final flat point.
+    A change the clock placed on this day but logged just outside its 24 hours (grace) sits at the edge."""
     pts, cum = [[0, 0]], 0.0
+    span = int((end - day_start).total_seconds() // 60)
     for r in ch.sort_values("t1").itertuples(index=False):
-        m = int((r.t1 - day_start).total_seconds() // 60)
+        m = min(max(int((r.t1 - day_start).total_seconds() // 60), 0), max(span, 0))
         pts.append([m, round(cum)])
         cum += r.lbs
         pts.append([m, round(cum)])
@@ -153,12 +198,12 @@ def _curve(ch: pd.DataFrame, day_start: pd.Timestamp, end: pd.Timestamp) -> list
 def build_live(now: pd.Timestamp | None = None, api_dir: Path = CIETRADE_DATA_DIR) -> dict:
     now = pd.Timestamp(now) if now is not None else pd.Timestamp.now().floor("s")
     snaps, polls = load_snapshots(api_dir), load_polls(api_dir)
-    ch = changes(snaps, polls)
+    ch = changes(snaps, polls, load_posted(api_dir))
     day = production_day(now)
     day_start = day + DAY_START
-    today = ch[(ch["t1"] >= day_start) & (ch["t1"] < day_start + timedelta(days=1))]
+    today = ch[ch["eff_day"] == day]                               # the clock's day: a 6:20 AM entry on the 3rd shift is yesterday's
     yday_start = day_start - timedelta(days=1)
-    yesterday = ch[(ch["t1"] >= yday_start) & (ch["t1"] < day_start)]
+    yesterday = ch[ch["eff_day"] == day - timedelta(days=1)]
     last_poll = polls["ts"].max() if len(polls) else None
     out = outage(polls)
     ok = out["poll_ok"]
@@ -179,7 +224,7 @@ def build_live(now: pd.Timestamp | None = None, api_dir: Path = CIETRADE_DATA_DI
     machines.sort(key=lambda x: -x["lbs"])
     series = {m: _curve(g, day_start, end) for m, g in today.groupby("machine")}
     feed = ch.sort_values("t1", ascending=False).head(LIVE_FEED_LENGTH)
-    open_rows = snaps[snaps["ts"] == snaps["ts"].max()] if len(snaps) else snaps
+    open_jobs, open_lbs = open_now(snaps, polls)
     return dict(
         generated=now.isoformat(), day=day.strftime("%Y-%m-%d"), day_start=day_start.isoformat(),
         shift_hours={k: list(v) for k, v in SHIFT_HOURS.items()}, current_shift=shift_now,
@@ -187,8 +232,7 @@ def build_live(now: pd.Timestamp | None = None, api_dir: Path = CIETRADE_DATA_DI
         last_ok_poll=out["last_ok_poll"], api_down_since=out["api_down_since"], failed_polls=out["failed_polls"], last_error=out["last_error"],
         polls_today=int((polls["ts"] >= day_start).sum()) if len(polls) else 0, changes_today=int(len(today)),
         lbs_today=int(today["lbs"].sum()) if len(today) else 0,
-        open_jobs=int(open_rows["job"].nunique()) if len(open_rows) else 0,
-        open_lbs=int(open_rows["qty"].sum()) if len(open_rows) else 0,
+        open_jobs=open_jobs, open_lbs=open_lbs,
         machines=machines, series=series, flags=flags, weekend=bool(day.weekday() >= 5),
         yesterday=dict(day=(day - timedelta(days=1)).strftime("%Y-%m-%d"), total=_curve(yesterday, yday_start, day_start),
                        lbs=int(yesterday["lbs"].sum()) if len(yesterday) else 0),

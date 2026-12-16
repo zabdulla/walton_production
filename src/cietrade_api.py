@@ -18,6 +18,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -95,6 +96,18 @@ def list_converting_jobs(creds: dict[str, str], _fetch=_request, **filters: Any)
     if data and isinstance(data[0], dict) and "ERROR" in data[0]:
         raise CieTradeError(str(data[0]["ERROR"]))
     return data
+
+
+def redact(text: object, limit: int = 200) -> str:
+    """An error message fit for a public log: no user id or e-mail, no API key, no query
+    string, no local path. The poll log is committed, so every stored error goes through here."""
+    t = str(text if text is not None else "")
+    t = re.sub(r"(Bearer|Basic)\s+\S+", r"\1 ***", t, flags=re.IGNORECASE)
+    t = re.sub(r"\?[^\s'\"]*", "?***", t)                                   # query strings carry UserID=...
+    t = re.sub(r"[\w.+-]+@[\w-]+(?:\.[\w-]+)+", "***@***", t)
+    t = re.sub(r"(?:/(?:home|Users|root|tmp)|[A-Za-z]:\\)[^\s'\":,;)]*", "<path>", t)
+    t = re.sub(r"(?i)(user\s*id|api[_ -]?key|password|token)(\s*[:=]\s*)\S+", r"\1\2***", t)
+    return t[:limit]
 
 
 def _num(v: Any) -> float:
