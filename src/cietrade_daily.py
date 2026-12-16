@@ -266,7 +266,7 @@ def site_summary(res: dict, name: str = PRN_SE_NAME, entries: int = 12) -> dict:
     open_jobs = [{"job": int(r["Job No"]), "opened": r["start_dt"].strftime("%Y-%m-%dT%H:%M"), "lbs": round(float(r["Output Qty"])),
                   "bales": int(round(float(r["Output Units"]))),
                   "last_entry": last_change[r["Job No"]].strftime("%Y-%m-%dT%H:%M") if r["Job No"] in last_change.index else None}
-                 for _, r in m[~m["posted"]].sort_values("start_dt").iterrows()]
+                 for _, r in m[~m["posted"] & ~m["vanished"]].sort_values("start_dt").iterrows()]
     return {"name": name, "machine": sorted(set(m["machine"]))[0], "first_day": days[0][0] if days else None, "days": days,
             "open_jobs": open_jobs, "entries": latest, "warnings": list(res["meta"].get("warnings", []))}
 

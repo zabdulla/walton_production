@@ -381,10 +381,27 @@ CIETRADE_LINE_TO_MACHINE: dict[str, str] = {
 }
 
 
+# The shift tag cieTrade puts in a machine record's name, "(1ST SHIFT)", however it is
+# typed: any case, spaces inside the brackets, several spaces before SHIFT.
+SHIFT_TAG_RE = re.compile(r"\(\s*([123])\s*(?:ST|ND|RD)\s*SHIFT\s*\)", re.IGNORECASE)
+SHIFT_TAG_NAME = {"1": "1st", "2": "2nd", "3": "3rd"}
+
+
+def shift_tag(name: object) -> str | None:
+    """The shift a cieTrade machine name is tagged with ("1st"/"2nd"/"3rd"), or None (untagged)."""
+    m = SHIFT_TAG_RE.search(str(name if name is not None else ""))
+    return SHIFT_TAG_NAME[m.group(1)] if m else None
+
+
+def strip_shift_tag(name: object) -> str:
+    """The machine name without its shift tag: "EXTRUDER (1ST SHIFT)" -> "EXTRUDER"."""
+    return re.sub(r"\s+", " ", SHIFT_TAG_RE.sub(" ", str(name if name is not None else ""))).strip()
+
+
 def canon_line(name: object) -> str:
     """A cieTrade machine name the way the maps know it: upper case, hyphens and underscores
     as spaces, one space between words, no spaces around a slash, and no "(1ST SHIFT)" tag."""
-    s = re.sub(r"\s*\(\s*\d\s*(?:ST|ND|RD)\s+SHIFT\s*\)\s*", " ", str(name if name is not None else "").upper())
+    s = SHIFT_TAG_RE.sub(" ", str(name if name is not None else "").upper())
     s = re.sub(r"[-_]+", " ", s)
     s = re.sub(r"\s*/\s*", "/", s)
     return re.sub(r"\s+", " ", s).strip()

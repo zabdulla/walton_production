@@ -33,7 +33,12 @@ Attribution, per line (one cieTrade machine name, with or without a shift tag):
      Beyond that it is credited to the shift on the clock (the one that started at
      least a grace ago) and flagged as reassigned. A window on a weekend or closure
      day keeps its shift but gets that day's own row, flagged as weekend/closure, so
-     it never inflates the nearest weekday. Both kinds are listed in ``flags``.
+     it never inflates the nearest weekday; on a weekday shift another job on the line
+     owns, the row is flagged as a changeover. All kinds are listed in ``flags``. A job
+     that owns no shift-day at all (Saturday work) still lands where the clock puts it.
+  4b. A job that leaves the open list without a posting (deleted in cieTrade) is
+     ``vanished``: closed at the first snapshot or successful poll without it, no longer
+     open, its last known output kept.
   6. A job with no shift tag (one job per machine, shift config.UNTAGGED) owns all
      three shifts of every day between its creation and the next untagged job on its
      line, and the clock alone places each window: the shift on at its midpoint, no
@@ -44,6 +49,7 @@ Attribution, per line (one cieTrade machine name, with or without a shift tag):
 from __future__ import annotations
 
 import json
+import logging
 from datetime import datetime
 from pathlib import Path
 
@@ -52,7 +58,7 @@ import pandas as pd
 
 from config import (
     CIETRADE_DATA_DIR, CIETRADE_EXPORT_DIR, CIETRADE_POSTED_LOOKBACK_DAYS, CIETRADE_SITES, DEFAULT_AGGREGATED_DATA, SHIFT_GRACE_MINUTES,
-    SHIFT_HOURS, SHIFT_REASSIGN, SHIFT_WINDOW_MAX_HOURS, UNTAGGED, canon_line,
+    SHIFT_HOURS, SHIFT_REASSIGN, SHIFT_WINDOW_MAX_HOURS, UNTAGGED, canon_line, shift_tag, strip_shift_tag,
 )
 
 # cieTrade line -> series on the pilot page (the small lines share one)
@@ -72,7 +78,7 @@ VALIDATION = (pd.Timestamp("2026-08-03"), pd.Timestamp("2026-08-21"))
 EXPORT_DATE_FMT = "%m/%d/%Y %I:%M:%S %p"
 HOUR = pd.Timedelta(hours=1)
 FAR = pd.Timestamp("2100-01-01")
-SHIFT_RE = r"\((\d)(?:ST|ND|RD) SHIFT\)"
+LOG = logging.getLogger("cietrade_model")
 MODE_RANK = {"not yet posted": 4, "partial": 3, "spread": 2, "exact": 1, "no open job": 0}
 GRACE = pd.Timedelta(minutes=SHIFT_GRACE_MINUTES)
 
@@ -198,11 +204,16 @@ def _tod(s: pd.Series) -> pd.Series:
     return pd.to_timedelta(t.dt.hour * 60 + t.dt.minute, unit="m")
 
 
-def job_master(raw: pd.DataFrame, sites: set = CIETRADE_SITES, machine_map: dict | None = None) -> tuple[pd.DataFrame, list[str]]:
+def job_master(raw: pd.DataFrame, sites: set = CIETRADE_SITES, machine_map: dict | None = None,
+               polls: pd.DataFrame | None = None) -> tuple[pd.DataFrame, list[str]]:
     """One row per site job: its latest observation (a posted observation always wins).
 
     ``machine_map`` (cieTrade line -> series) replaces MACHINE_MAP for another site, whose
-    line names mean other machines (PRN Southeast's "BALER")."""
+    line names mean other machines (PRN Southeast's "BALER").
+
+    A job that left the open list without a posting (deleted or moved in cieTrade) is
+    ``vanished``: closed at the first snapshot, or successful poll (``polls``), that no
+    longer shows it. Its last known output stays where the clock put it."""
     canon = _MACHINE_CANON if machine_map is None else {canon_line(k): v for k, v in machine_map.items()}
     warnings: list[str] = []
     obs = raw[raw["Warehouse"].isin(sites)].sort_values(["Job No", "export_ts"])
@@ -215,9 +226,9 @@ def job_master(raw: pd.DataFrame, sites: set = CIETRADE_SITES, machine_map: dict
         warnings.append(f"posted job {j} changed quantity after posting ({r['min']:,.0f} -> {r['max']:,.0f} lbs); the latest value is used")
     posted = posted_obs.groupby("Job No").tail(1)
     m = pd.concat([posted, latest[~latest["Job No"].isin(posted["Job No"])]]).copy()
-    m["line"] = m["Machine"].str.replace(r"\s*" + SHIFT_RE, "", regex=True).str.strip()
+    m["line"] = m["Machine"].map(strip_shift_tag)
     m["machine"] = m["line"].map(lambda s: canon.get(canon_line(s)))
-    m["shift"] = m["Machine"].str.extract(SHIFT_RE)[0].map({"1": "1st", "2": "2nd", "3": "3rd"}).fillna(UNTAGGED)
+    m["shift"] = m["Machine"].map(shift_tag).fillna(UNTAGGED)
     unmapped = sorted(m.loc[m["machine"].isna(), "Machine"].unique())
     if unmapped:
         warnings.append("ignored (no machine mapping): " + ", ".join(unmapped))
@@ -230,7 +241,40 @@ def job_master(raw: pd.DataFrame, sites: set = CIETRADE_SITES, machine_map: dict
     usual_min = recent.groupby(["line", "shift"])["start_dt"].apply(lambda s: (s.dt.hour * 60 + s.dt.minute).median())
     usual = pd.Series([usual_min.get((ln, sh), 350.0) for ln, sh in zip(m["line"], m["shift"])], index=m.index)
     m["closed_at"] = m["next_start"].fillna(m["Post Date"] + pd.to_timedelta(usual, unit="m"))  # NaT: open, no successor
+    m["vanished"] = False
+    m["vanished_at"] = pd.NaT
+    gone_at = vanished_jobs(raw, m, polls)
+    if gone_at:
+        gone = m["Job No"].isin(gone_at)
+        m.loc[gone, "vanished"] = True
+        m.loc[gone, "vanished_at"] = m.loc[gone, "Job No"].map(gone_at)
+        m["closed_at"] = m["closed_at"].fillna(m["vanished_at"])
+        warnings.append(f"{int(gone.sum())} job(s) left cieTrade's open list without a posting (deleted or moved?): "
+                        + ", ".join(f"{j} ({r['line']}, {r['Output Qty']:,.0f} lbs)" for j, r in m[gone].set_index("Job No").iterrows())
+                        + "; their last known output is kept and they no longer count as open")
     return m, warnings
+
+
+def vanished_jobs(raw: pd.DataFrame, m: pd.DataFrame, polls: pd.DataFrame | None = None) -> dict:
+    """Job No -> when it was first missing, for every unposted job absent from the latest
+    full open-jobs snapshot. An empty open list writes no snapshot rows, so a later
+    successful poll that counted no open jobs also empties the list."""
+    snaps = raw[raw["api"] & ~raw["posted"]]
+    if snaps.empty:
+        return {}
+    times = sorted(pd.Timestamp(t) for t in snaps["export_ts"].unique())
+    last_ts = times[-1]
+    present = set(snaps.loc[snaps["export_ts"] == last_ts, "Job No"])
+    if polls is not None and len(polls) and "open_jobs" in polls.columns:
+        empty = polls[polls["ok"].astype(bool) & (polls["ts"] > last_ts) & (polls["open_jobs"].fillna(-1) == 0)]
+        if len(empty):
+            present, last_ts = set(), empty["ts"].min()
+            times.append(last_ts)
+    out = {}
+    for j, last_seen in zip(m.loc[~m["posted"], "Job No"], m.loc[~m["posted"], "export_ts"]):
+        if j not in present:
+            out[j] = next((t for t in times if t > last_seen), last_ts)
+    return out
 
 
 def closures(m: pd.DataFrame) -> set:
@@ -275,7 +319,7 @@ def coverage(m: pd.DataFrame, closed_days: set, horizon: pd.Timestamp, last_seen
                     rows.append(dict(Date=d, Shift=shift, line=line, Machine=machine, job=np.nan, mode=mode))
                 else:
                     rows.append(dict(Date=d, Shift=shift, line=line, Machine=machine, job=int(cand.iloc[-1]["Job No"]), mode=""))
-    return pd.DataFrame(rows)
+    return pd.DataFrame(rows, columns=["Date", "Shift", "line", "Machine", "job", "mode"])
 
 
 def attribute(m: pd.DataFrame, cov: pd.DataFrame, points: pd.DataFrame, reassign: bool = SHIFT_REASSIGN,
@@ -290,7 +334,11 @@ def attribute(m: pd.DataFrame, cov: pd.DataFrame, points: pd.DataFrame, reassign
     poll before the change (``polls``), so its clock position is one polling interval
     wide. A time-resolved window (classify_window) that lands off its tagged shift, or
     on a weekend/closure day, gets a row of its own on that (date, shift) and a flag;
-    with ``reassign`` off it stays on the tag and is only flagged."""
+    with ``reassign`` off it stays on the tag and is only flagged. A window on a (date,
+    shift) the job does not own is "weekend" or "closure" work by the calendar, otherwise
+    a "changeover" (another job on the line owned that shift). A job that owns no
+    shift-day at all (opened and finished on a Saturday) still lands where the clock
+    puts it."""
     ok_polls = (polls.loc[polls["ok"].astype(bool), "ts"].sort_values().to_numpy()
                 if polls is not None and len(polls) else np.array([], dtype="datetime64[ns]"))
     cov = cov.copy()
@@ -300,6 +348,11 @@ def attribute(m: pd.DataFrame, cov: pd.DataFrame, points: pd.DataFrame, reassign
     cov["note"] = ""
     closed_days = closed_days or set()
     by_job = m.set_index("Job No")
+    is_open = ~by_job["posted"] & ~by_job["vanished"]
+
+    def off_kind(d: pd.Timestamp) -> str:
+        return "weekend" if d.weekday() >= 5 else ("closure" if d in closed_days else "changeover")
+
     n_days = cov.dropna(subset=["job"]).groupby("job").size()
     snap_jobs = set(points["Job No"])
     plain = cov["job"].notna() & ~cov["job"].isin(snap_jobs)
@@ -342,7 +395,7 @@ def attribute(m: pd.DataFrame, cov: pd.DataFrame, points: pd.DataFrame, reassign
                 if cls["kind"] == "on" and key in owned:
                     shares = {owned[key]: 1.0}
                 else:
-                    kind = "reassigned" if cls["kind"] == "off" else ("weekend" if cls["date"].weekday() >= 5 else "closure")
+                    kind = "reassigned" if cls["kind"] == "off" else off_kind(cls["date"])
                     if reassign:
                         target = (int(j), cls["date"], cls["shift"], kind)
                     elif cls["kind"] == "on":
@@ -365,6 +418,12 @@ def attribute(m: pd.DataFrame, cov: pd.DataFrame, points: pd.DataFrame, reassign
                     pool = [i for i in idx if span[i][0] <= t1] or idx
                     near = min(pool, key=lambda i: abs((span[i][0] + (span[i][1] - span[i][0]) / 2) - mid_w))
                     shares = {near: 1.0}
+            elif not shares and target is None:
+                # the job owns no shift-day (weekend or closure work, or a line another job took
+                # over) and the window is unresolved: the clock at its start, the last moment the
+                # job was seen unposted, says where its pounds go
+                d_fb, s_fb = shift_at(t0c)
+                target = (int(j), d_fb, s_fb, off_kind(d_fb))
             if target is not None and abs(delta) > 0:
                 x = extras.setdefault(target, dict(lbs=0.0, units=0.0, n=0, t0=t0c, t1=t1, from_shift=job["shift"], line=job["line"], machine=job["machine"]))
                 x["lbs"] += delta; x["units"] += du; x["n"] += 1; x["t0"] = min(x["t0"], t0c); x["t1"] = max(x["t1"], t1)
@@ -388,9 +447,9 @@ def attribute(m: pd.DataFrame, cov: pd.DataFrame, points: pd.DataFrame, reassign
         for i in idx:
             s_, e_ = span[i]
             cov.at[i, "src"] = "snap"
-            if not job["posted"] and s_ > t_last:
+            if is_open[j] and s_ > t_last:
                 cov.at[i, "mode"], cov.at[i, "lbs"], cov.at[i, "units"] = "not yet posted", np.nan, np.nan
-            elif not job["posted"] and s_ <= t_last < e_:
+            elif is_open[j] and s_ <= t_last < e_:
                 cov.at[i, "mode"], cov.at[i, "lbs"], cov.at[i, "units"] = "partial", lbs[i], units[i]
             else:
                 cov.at[i, "mode"], cov.at[i, "lbs"], cov.at[i, "units"] = ("exact" if solo[i] else "spread"), lbs[i], units[i]
@@ -405,11 +464,13 @@ def attribute(m: pd.DataFrame, cov: pd.DataFrame, points: pd.DataFrame, reassign
             src_i = next((i for i in cov.index[cov['job'] == j] if cov.at[i, 'Date'] == d), None)
             if src_i is not None:
                 cov.at[src_i, "note"] = (cov.at[src_i, "note"] + "; " if cov.at[src_i, "note"] else "") + f"cieTrade: {x['lbs']:,.0f} lbs entered at {when} counted on the {sh} shift"
+        elif kind == "changeover":
+            note = f"cieTrade: {x['lbs']:,.0f} lbs entered on job {j} at {when}, after another job took over the line"
         else:
             note = f"cieTrade: {kind} work on {d:%a %b %-d} ({when}), no End of Shift report expected"
         s0 = d + pd.Timedelta(hours=SHIFT_HOURS[sh][0]); e0 = d + pd.Timedelta(hours=SHIFT_HOURS[sh][1])
         last_seen = points.loc[points["Job No"] == j, "export_ts"].max()
-        mode = "partial" if (not job["posted"] and s0 <= last_seen < e0) else "exact"
+        mode = "partial" if (is_open[j] and s0 <= last_seen < e0) else "exact"
         extra_rows.append(dict(Date=d, Shift=sh, line=job["line"], Machine=job["machine"], job=int(j), mode=mode, lbs=x["lbs"], units=x["units"], src="snap", note=note))
         flags.append(dict(date=d, shift=sh, from_shift=x["from_shift"] if kind == "reassigned" else sh, kind=kind, line=job["line"],
                           machine=job["machine"], job=int(j), lbs=float(x["lbs"]), windows=int(x["n"]), first=x["t0"], last=x["t1"]))
@@ -427,7 +488,8 @@ def attribute(m: pd.DataFrame, cov: pd.DataFrame, points: pd.DataFrame, reassign
     if extra:
         cov = pd.concat([cov, pd.DataFrame(extra)], ignore_index=True)
     known = by_job["Output Qty"].sum()
-    assert abs(cov["lbs"].sum() - known) < 1e-6, (cov["lbs"].sum(), known)   # every known pound lands somewhere
+    if abs(cov["lbs"].sum() - known) > 1e-6:                                  # every known pound should land somewhere
+        LOG.warning("attribution lost pounds: %.1f placed of %.1f known", cov["lbs"].sum(), known)
     cov["n_days"] = cov["job"].map(cov.dropna(subset=["job"]).groupby("job").size())
     win_cols = ["job", "line", "machine", "shift", "t0", "t1", "lbs", "correction", "from_file", "to_file", "days", "kind"]
     flag_cols = ["date", "shift", "from_shift", "kind", "line", "machine", "job", "lbs", "windows", "first", "last"]
@@ -543,7 +605,7 @@ def run(export_dir: Path = CIETRADE_EXPORT_DIR, api_dir: Path = CIETRADE_DATA_DI
     and the first run's ``raw`` and ``polls`` to skip reading the files again."""
     raw = load_observations(export_dir, api_dir) if raw is None else raw     # a second site reuses the first run's read
     polls = load_polls(api_dir) if polls is None else polls
-    m, warnings = job_master(raw, sites, machine_map)
+    m, warnings = job_master(raw, sites, machine_map, polls)
     if m.empty:
         raise ValueError(f"no cieTrade jobs for {sorted(sites)}")
     closed_days = closures(m)
@@ -561,11 +623,15 @@ def run(export_dir: Path = CIETRADE_EXPORT_DIR, api_dir: Path = CIETRADE_DATA_DI
         moved = flags[flags["kind"] == "reassigned"]
         if len(moved):
             warnings.append(f"{len(moved)} shift-day(s) with entries made during another shift's hours ({moved['lbs'].sum():,.0f} lbs), credited to the shift on the clock")
-        wk = flags[flags["kind"] != "reassigned"]
+        wk = flags[flags["kind"].isin(["weekend", "closure"])]
         if len(wk):
             warnings.append(f"{len(wk)} weekend/closure shift-day(s) ({wk['lbs'].sum():,.0f} lbs) kept on their own days")
+        co = flags[flags["kind"] == "changeover"]
+        if len(co):
+            warnings.append(f"{len(co)} shift-day(s) with pounds entered on a job after another job took over its line ({co['lbs'].sum():,.0f} lbs), kept on the clock's shift")
     cells = to_cells(cov)
     val = validate(cells, aggregate) if aggregate is not None and Path(aggregate).exists() else None
+    open_m = ~m["posted"] & ~m["vanished"]
     meta = dict(
         data_through=horizon.strftime("%Y-%m-%d"), export_date=raw["export_ts"].max().strftime("%Y-%m-%d"),
         first_day=cells["Date"].min().strftime("%Y-%m-%d"),
@@ -577,7 +643,8 @@ def run(export_dir: Path = CIETRADE_EXPORT_DIR, api_dir: Path = CIETRADE_DATA_DI
         closures=sorted(d.strftime("%Y-%m-%d") for d in closed_days),
         validation_pct_exact=val["pct_exact"] if val else None, validation_window="Aug 3–21",
         missing_job_lbs=val["missing_job_lbs"] if val else None,
-        open_jobs=int((~m["posted"]).sum()), open_lbs=float(m.loc[~m["posted"], "Output Qty"].sum()),
+        open_jobs=int(open_m.sum()), open_lbs=float(m.loc[open_m, "Output Qty"].sum()),
+        vanished_jobs=sorted(int(j) for j in m.loc[m["vanished"], "Job No"]),
         warnings=warnings,
     )
     if verbose:

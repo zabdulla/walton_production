@@ -407,6 +407,8 @@ JS = r"""
     const hm = t => new Date(t).toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" });
     $("#todayFlags").innerHTML = fl.map(f => '<li>' + WARN_SVG + '<span>' + (f.kind === "reassigned"
       ? '<b>' + h(name(f.machine)) + '</b>: ' + fmt(f.lbs) + ' lbs entered on the ' + h(f.from_shift) + '-shift job at ' + h(hm(f.first) === hm(f.last) ? hm(f.last) : hm(f.first) + "–" + hm(f.last)) + ', during ' + h(f.shift) + ' shift hours; counted as ' + h(f.shift) + '.'
+      : f.kind === "changeover"
+      ? '<b>' + h(name(f.machine)) + '</b>: ' + fmt(f.lbs) + ' lbs entered on job ' + h(f.job) + ' at ' + h(hm(f.first) === hm(f.last) ? hm(f.last) : hm(f.first) + "–" + hm(f.last)) + ', after another job took over the line; counted on the ' + h(f.shift) + ' shift.'
       : '<b>' + h(name(f.machine)) + '</b>: ' + fmt(f.lbs) + ' lbs of ' + h(f.kind) + ' work on the ' + h(f.shift) + ' shift, kept on this day; no End of Shift report expected.') + '</span></li>').join("");
     // one-line key under the bars; the Guillotine rule behind a disclosure
     $("#todayKey").innerHTML = !ms.length ? "" : (norm.n ? '<span><i class="k-tick"></i>normal ' + wdName[dow(day)] + ' for the machine, with the difference beside the value</span>' : '<span>No earlier ' + wdName[dow(day)] + 's to compare against</span>')

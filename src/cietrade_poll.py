@@ -55,18 +55,22 @@ def snapshot_hash(open_rows: pd.DataFrame) -> str:
     return hashlib.sha1(key.encode()).hexdigest()[:16]
 
 
-def last_poll(path: Path | None = None) -> dict | None:
+def last_poll(path: Path | None = None, ok_only: bool = False, lookback: int = 500) -> dict | None:
+    """The newest poll record; with ``ok_only`` the newest successful one (within the last
+    ``lookback`` lines), since a failed record carries no open-jobs hash to compare with."""
     path = path or POLLS
     if not path.exists():
         return None
     with path.open("rb") as fh:
-        tail = deque(fh, maxlen=1)
-    if not tail:
-        return None
-    try:
-        return json.loads(tail[0].decode())
-    except json.JSONDecodeError:
-        return None
+        tail = deque(fh, maxlen=lookback if ok_only else 1)
+    for line in reversed(tail):
+        try:
+            rec = json.loads(line.decode())
+        except json.JSONDecodeError:
+            continue
+        if not ok_only or rec.get("ok"):
+            return rec
+    return None
 
 
 def append_snapshot(open_rows: pd.DataFrame, ts: datetime, root: Path | None = None) -> Path:
@@ -141,7 +145,7 @@ def poll(dry_run: bool = False, backfill_posted: bool = False, fetch=None) -> di
         since = BACKFILL_FROM if backfill_posted else (ts - timedelta(days=CIETRADE_POSTED_LOOKBACK_DAYS)).strftime("%m/%d/%Y")
         posted_rows = api.normalize(fetch(creds, Status="POSTED", DateFrom=since, **({} if backfill_posted else {"DateType": "POST"})))
     except Exception as e:  # noqa: BLE001 — record the failure and move on
-        rec["error"] = f"{e.__class__.__name__}: {str(e)[:200]}"
+        rec["error"] = api.redact(f"{e.__class__.__name__}: {e}")
         rec["ms"] = int((time.time() - t0) * 1000)
         LOG.error("poll failed: %s", rec["error"])
         if not dry_run:
@@ -150,8 +154,9 @@ def poll(dry_run: bool = False, backfill_posted: bool = False, fetch=None) -> di
     rec["ms"] = int((time.time() - t0) * 1000)
     site = open_rows[open_rows["Warehouse"].isin(CIETRADE_SITES)]
     h = snapshot_hash(open_rows)
-    first_today = prev is None or str(prev.get("ts", ""))[:10] != rec["ts"][:10]
-    changed = first_today or prev.get("open_hash") != h
+    prev_ok = prev if (prev and prev.get("ok")) else last_poll(ok_only=True)   # a failed poll has no hash: compare with the last good one
+    first_today = prev_ok is None or str(prev_ok.get("ts", ""))[:10] != rec["ts"][:10]
+    changed = first_today or prev_ok.get("open_hash") != h
     rec.update(ok=True, open_jobs=int(len(open_rows)), monroe_open=int(len(site)),
                open_lbs=float(site["Output Qty"].fillna(0).sum()), open_hash=h, changed=bool(changed),
                posted_recent=int(len(posted_rows)))
