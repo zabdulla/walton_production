@@ -13173,3 +13173,4 @@
 {"ts": "2026-12-16T18:25:33", "ok": true, "ms": 1168, "changed": true, "error": null, "open_jobs": 8, "monroe_open": 7, "open_lbs": 53971.0, "open_hash": "7439d2461492694a", "posted_recent": 13, "posted_new": 0, "posted_changed": 0, "posted_total": 1987}
 {"ts": "2026-12-16T18:35:23", "ok": true, "ms": 1061, "changed": true, "error": null, "open_jobs": 8, "monroe_open": 7, "open_lbs": 55148.0, "open_hash": "c261ff83a8bdb01f", "posted_recent": 13, "posted_new": 0, "posted_changed": 0, "posted_total": 1987}
 {"ts": "2026-12-16T18:44:49", "ok": true, "ms": 1005, "changed": false, "error": null, "open_jobs": 8, "monroe_open": 7, "open_lbs": 55148.0, "open_hash": "c261ff83a8bdb01f", "posted_recent": 13, "posted_new": 0, "posted_changed": 0, "posted_total": 1987}
+{"ts": "2026-12-16T18:54:11", "ok": false, "ms": 15631, "changed": false, "error": "HTTPError: HTTP Error 500: Internal Server Error"}
