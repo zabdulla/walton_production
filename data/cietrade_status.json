@@ -4,7 +4,7 @@
    "date": "2026-12-15",
    "shift": "1st",
    "from_shift": "1st",
-   "kind": "closure",
+   "kind": "changeover",
    "machine": "EXTRUDER",
    "job": 17177,
    "lbs": 700,
@@ -16,7 +16,7 @@
    "date": "2026-12-08",
    "shift": "2nd",
    "from_shift": "2nd",
-   "kind": "closure",
+   "kind": "changeover",
    "machine": "GRINDER",
    "job": 17167,
    "lbs": 2288,
@@ -121,12 +121,12 @@
    "last": "2026-11-21T12:00"
   }
  ],
- "data_through": "2026-12-16",
- "last_poll": "2026-12-16T06:10:24",
- "last_snapshot": "2026-12-16T05:02:25",
- "polls": 13098,
- "open_jobs": 11,
- "open_lbs": 29623,
+ "data_through": "2026-12-17",
+ "last_poll": "2026-12-17T02:16:44",
+ "last_snapshot": "2026-12-17T01:37:19",
+ "polls": 13221,
+ "open_jobs": 7,
+ "open_lbs": 73100,
  "from_date": "2026-08-24",
  "closures": [
   "2026-04-03",
@@ -141,628 +141,154 @@
  ],
  "awaiting": [
   [
-   "2026-11-09",
-   "2nd",
-   "AUTO TIE BALER"
-  ],
-  [
-   "2026-11-09",
-   "2nd",
-   "SHREDDER"
-  ],
-  [
-   "2026-11-09",
-   "3rd",
-   "GRINDER"
-  ],
-  [
-   "2026-11-09",
-   "3rd",
-   "SHREDDER"
-  ],
-  [
-   "2026-11-10",
-   "2nd",
-   "AUTO TIE BALER"
-  ],
-  [
-   "2026-11-10",
-   "2nd",
-   "SHREDDER"
-  ],
-  [
-   "2026-11-10",
-   "3rd",
-   "GRINDER"
-  ],
-  [
-   "2026-11-10",
-   "3rd",
-   "SHREDDER"
-  ],
-  [
-   "2026-11-11",
-   "2nd",
-   "AUTO TIE BALER"
-  ],
-  [
-   "2026-11-11",
-   "2nd",
-   "SHREDDER"
-  ],
-  [
-   "2026-11-11",
-   "3rd",
-   "GRINDER"
-  ],
-  [
-   "2026-11-11",
-   "3rd",
-   "SHREDDER"
-  ],
-  [
-   "2026-11-12",
-   "2nd",
-   "AUTO TIE BALER"
-  ],
-  [
-   "2026-11-12",
-   "2nd",
-   "SHREDDER"
-  ],
-  [
-   "2026-11-12",
-   "3rd",
-   "GRINDER"
-  ],
-  [
-   "2026-11-12",
-   "3rd",
-   "SHREDDER"
-  ],
-  [
-   "2026-11-13",
-   "2nd",
-   "AUTO TIE BALER"
-  ],
-  [
-   "2026-11-13",
-   "2nd",
-   "SHREDDER"
-  ],
-  [
-   "2026-11-13",
-   "3rd",
-   "GRINDER"
-  ],
-  [
-   "2026-11-13",
-   "3rd",
-   "SHREDDER"
-  ],
-  [
-   "2026-11-16",
-   "2nd",
-   "AUTO TIE BALER"
-  ],
-  [
-   "2026-11-16",
-   "2nd",
-   "SHREDDER"
-  ],
-  [
-   "2026-11-16",
-   "3rd",
-   "GRINDER"
-  ],
-  [
-   "2026-11-16",
-   "3rd",
-   "SHREDDER"
-  ],
-  [
-   "2026-11-17",
-   "2nd",
-   "AUTO TIE BALER"
-  ],
-  [
-   "2026-11-17",
-   "2nd",
-   "SHREDDER"
-  ],
-  [
-   "2026-11-17",
-   "3rd",
-   "GRINDER"
-  ],
-  [
-   "2026-11-17",
-   "3rd",
-   "SHREDDER"
-  ],
-  [
-   "2026-11-18",
-   "2nd",
-   "AUTO TIE BALER"
-  ],
-  [
-   "2026-11-18",
-   "2nd",
-   "SHREDDER"
-  ],
-  [
-   "2026-11-18",
-   "3rd",
-   "GRINDER"
-  ],
-  [
-   "2026-11-18",
-   "3rd",
-   "SHREDDER"
-  ],
-  [
-   "2026-11-19",
-   "2nd",
-   "AUTO TIE BALER"
-  ],
-  [
-   "2026-11-19",
-   "2nd",
-   "SHREDDER"
-  ],
-  [
-   "2026-11-19",
-   "3rd",
-   "GRINDER"
-  ],
-  [
-   "2026-11-19",
-   "3rd",
-   "SHREDDER"
-  ],
-  [
-   "2026-11-20",
-   "2nd",
-   "AUTO TIE BALER"
-  ],
-  [
-   "2026-11-20",
-   "2nd",
-   "SHREDDER"
-  ],
-  [
-   "2026-11-20",
-   "3rd",
-   "GRINDER"
-  ],
-  [
-   "2026-11-20",
-   "3rd",
-   "SHREDDER"
-  ],
-  [
-   "2026-11-23",
-   "2nd",
-   "AUTO TIE BALER"
-  ],
-  [
-   "2026-11-23",
-   "2nd",
-   "SHREDDER"
-  ],
-  [
-   "2026-11-23",
-   "3rd",
-   "GRINDER"
-  ],
-  [
-   "2026-11-23",
-   "3rd",
-   "SHREDDER"
-  ],
-  [
-   "2026-11-24",
-   "2nd",
-   "AUTO TIE BALER"
-  ],
-  [
-   "2026-11-24",
-   "2nd",
-   "SHREDDER"
-  ],
-  [
-   "2026-11-24",
-   "3rd",
-   "GRINDER"
-  ],
-  [
-   "2026-11-24",
-   "3rd",
-   "SHREDDER"
-  ],
-  [
-   "2026-11-25",
-   "2nd",
-   "AUTO TIE BALER"
-  ],
-  [
-   "2026-11-25",
-   "2nd",
-   "SHREDDER"
-  ],
-  [
-   "2026-11-25",
-   "3rd",
-   "GRINDER"
-  ],
-  [
-   "2026-11-25",
-   "3rd",
-   "SHREDDER"
-  ],
-  [
-   "2026-11-30",
-   "2nd",
-   "AUTO TIE BALER"
-  ],
-  [
-   "2026-11-30",
-   "2nd",
-   "SHREDDER"
-  ],
-  [
-   "2026-11-30",
-   "3rd",
-   "GRINDER"
-  ],
-  [
-   "2026-11-30",
-   "3rd",
-   "SHREDDER"
-  ],
-  [
-   "2026-12-01",
-   "2nd",
-   "AUTO TIE BALER"
-  ],
-  [
-   "2026-12-01",
-   "2nd",
-   "SHREDDER"
-  ],
-  [
-   "2026-12-01",
-   "3rd",
-   "GRINDER"
-  ],
-  [
-   "2026-12-01",
-   "3rd",
-   "SHREDDER"
-  ],
-  [
-   "2026-12-02",
-   "2nd",
-   "AUTO TIE BALER"
-  ],
-  [
-   "2026-12-02",
-   "2nd",
-   "SHREDDER"
-  ],
-  [
-   "2026-12-02",
-   "3rd",
-   "GRINDER"
-  ],
-  [
-   "2026-12-02",
-   "3rd",
-   "SHREDDER"
-  ],
-  [
-   "2026-12-03",
-   "2nd",
-   "AUTO TIE BALER"
-  ],
-  [
-   "2026-12-03",
-   "2nd",
-   "SHREDDER"
-  ],
-  [
-   "2026-12-03",
-   "3rd",
-   "GRINDER"
-  ],
-  [
-   "2026-12-03",
-   "3rd",
-   "SHREDDER"
-  ],
-  [
-   "2026-12-04",
-   "2nd",
-   "AUTO TIE BALER"
-  ],
-  [
-   "2026-12-04",
-   "2nd",
-   "SHREDDER"
-  ],
-  [
-   "2026-12-04",
-   "3rd",
-   "GRINDER"
-  ],
-  [
-   "2026-12-04",
-   "3rd",
-   "SHREDDER"
-  ],
-  [
-   "2026-12-07",
-   "2nd",
-   "AUTO TIE BALER"
-  ],
-  [
-   "2026-12-07",
-   "2nd",
-   "SHREDDER"
-  ],
-  [
-   "2026-12-07",
-   "3rd",
-   "GRINDER"
-  ],
-  [
-   "2026-12-07",
-   "3rd",
-   "SHREDDER"
-  ],
-  [
-   "2026-12-08",
-   "2nd",
-   "AUTO TIE BALER"
-  ],
-  [
-   "2026-12-08",
-   "2nd",
-   "SHREDDER"
-  ],
-  [
-   "2026-12-08",
-   "3rd",
-   "GRINDER"
-  ],
-  [
-   "2026-12-08",
-   "3rd",
-   "SHREDDER"
-  ],
-  [
-   "2026-12-09",
-   "2nd",
-   "AUTO TIE BALER"
-  ],
-  [
-   "2026-12-09",
-   "2nd",
-   "SHREDDER"
-  ],
-  [
-   "2026-12-09",
-   "3rd",
-   "GRINDER"
-  ],
-  [
-   "2026-12-09",
-   "3rd",
-   "SHREDDER"
-  ],
-  [
-   "2026-12-10",
-   "2nd",
-   "AUTO TIE BALER"
-  ],
-  [
-   "2026-12-10",
-   "2nd",
-   "SHREDDER"
-  ],
-  [
-   "2026-12-10",
-   "3rd",
-   "GRINDER"
-  ],
-  [
-   "2026-12-10",
-   "3rd",
-   "SHREDDER"
-  ],
-  [
-   "2026-12-11",
-   "2nd",
-   "AUTO TIE BALER"
-  ],
-  [
-   "2026-12-11",
-   "2nd",
-   "SHREDDER"
-  ],
-  [
-   "2026-12-11",
-   "3rd",
-   "GRINDER"
-  ],
-  [
-   "2026-12-11",
-   "3rd",
-   "SHREDDER"
-  ],
-  [
-   "2026-12-14",
-   "2nd",
-   "AUTO TIE BALER"
-  ],
-  [
-   "2026-12-14",
-   "2nd",
-   "SHREDDER"
-  ],
-  [
-   "2026-12-14",
-   "3rd",
-   "GRINDER"
-  ],
-  [
-   "2026-12-14",
-   "3rd",
-   "SHREDDER"
-  ],
-  [
-   "2026-12-15",
-   "2nd",
-   "AUTO TIE BALER"
-  ],
-  [
-   "2026-12-15",
-   "2nd",
-   "SHREDDER"
-  ],
-  [
-   "2026-12-15",
-   "3rd",
-   "GRINDER"
-  ],
-  [
-   "2026-12-15",
-   "3rd",
-   "SHREDDER"
-  ],
-  [
-   "2026-12-16",
+   "2026-12-17",
    "1st",
    "AUTO TIE BALER"
   ],
   [
-   "2026-12-16",
+   "2026-12-17",
    "1st",
    "EXTRUDER"
   ],
   [
-   "2026-12-16",
+   "2026-12-17",
    "1st",
    "GREEN MAX DENSIFIER (NEW)"
   ],
   [
-   "2026-12-16",
+   "2026-12-17",
    "1st",
    "GRINDER"
   ],
   [
-   "2026-12-16",
+   "2026-12-17",
    "1st",
    "GUILLOTINE"
   ],
   [
-   "2026-12-16",
+   "2026-12-17",
    "1st",
    "SHREDDER"
   ],
   [
-   "2026-12-16",
+   "2026-12-17",
    "1st",
    "SMALL GRINDER"
   ],
   [
-   "2026-12-16",
+   "2026-12-17",
    "2nd",
    "AUTO TIE BALER"
   ],
   [
-   "2026-12-16",
+   "2026-12-17",
    "2nd",
    "EXTRUDER"
   ],
   [
-   "2026-12-16",
+   "2026-12-17",
    "2nd",
    "GREEN MAX DENSIFIER (NEW)"
   ],
   [
-   "2026-12-16",
+   "2026-12-17",
    "2nd",
    "GRINDER"
   ],
   [
-   "2026-12-16",
+   "2026-12-17",
    "2nd",
    "GUILLOTINE"
   ],
   [
-   "2026-12-16",
+   "2026-12-17",
    "2nd",
    "SHREDDER"
   ],
   [
-   "2026-12-16",
+   "2026-12-17",
    "2nd",
    "SMALL GRINDER"
   ],
   [
-   "2026-12-16",
+   "2026-12-17",
    "3rd",
    "AUTO TIE BALER"
   ],
   [
-   "2026-12-16",
+   "2026-12-17",
    "3rd",
    "EXTRUDER"
   ],
   [
-   "2026-12-16",
+   "2026-12-17",
    "3rd",
    "GREEN MAX DENSIFIER (NEW)"
   ],
   [
-   "2026-12-16",
+   "2026-12-17",
    "3rd",
    "GRINDER"
   ],
   [
-   "2026-12-16",
+   "2026-12-17",
    "3rd",
    "GUILLOTINE"
   ],
   [
-   "2026-12-16",
+   "2026-12-17",
    "3rd",
    "SHREDDER"
   ],
   [
-   "2026-12-16",
+   "2026-12-17",
    "3rd",
    "SMALL GRINDER"
   ]
  ],
  "warnings": [
   "ignored (no machine mapping): REPACKAGING",
+  "4 job(s) left cieTrade's open list without a posting (deleted or moved?): 17156 (AUTO-TIE BALER, 0 lbs), 17161 (SHREDDER, 0 lbs), 17154 (SHREDDER, 0 lbs), 17155 (SHREDDER/GRINDER, 0 lbs); their last known output is kept and they no longer count as open",
   "12 window(s) where a job's output went DOWN between observations (deleted or re-weighed items); carried as negative pounds",
   "26 shift-day(s) with entries made during another shift's hours (79,984 lbs), credited to the shift on the clock",
-  "21 weekend/closure shift-day(s) (102,019 lbs) kept on their own days"
+  "19 weekend/closure shift-day(s) (99,031 lbs) kept on their own days",
+  "2 shift-day(s) with pounds entered on a job after another job took over its line (2,988 lbs), kept on the clock's shift"
  ],
  "end_of_shift": {
-  "as_of": "2026-12-16",
+  "as_of": "2026-12-17",
   "days": [
    {
-    "date": "2026-12-16",
+    "date": "2026-12-17",
     "shifts": {
      "1st": {
       "filed": false
      },
      "2nd": {
       "filed": false
+     },
+     "3rd": {
+      "filed": false
+     }
+    }
+   },
+   {
+    "date": "2026-12-16",
+    "shifts": {
+     "1st": {
+      "filed": true,
+      "by": "Tim",
+      "machines": 4,
+      "machine_hours": 27.0,
+      "man_hours": 37.0,
+      "downtime_min": 0
+     },
+     "2nd": {
+      "filed": true,
+      "by": "Brandon",
+      "machines": 4,
+      "machine_hours": 28.0,
+      "man_hours": 35.0,
+      "downtime_min": 0
      },
      "3rd": {
       "filed": false
@@ -878,41 +404,42 @@
       "filed": false
      }
     }
-   },
-   {
-    "date": "2026-12-10",
-    "shifts": {
-     "1st": {
-      "filed": true,
-      "by": "Tim",
-      "machines": 5,
-      "machine_hours": 34.2,
-      "man_hours": 41.2,
-      "downtime_min": 0
-     },
-     "2nd": {
-      "filed": true,
-      "by": "Brandon",
-      "machines": 3,
-      "machine_hours": 22.5,
-      "man_hours": 22.5,
-      "downtime_min": 0
-     },
-     "3rd": {
-      "filed": true,
-      "by": "Connor",
-      "machines": 3,
-      "machine_hours": 21.0,
-      "man_hours": 21.0,
-      "downtime_min": 0
-     }
-    }
    }
   ],
-  "filed": 11,
-  "entries": 521,
-  "last_filed": "2026-12-15",
+  "filed": 10,
+  "entries": 529,
+  "last_filed": "2026-12-16",
   "recent": [
+   {
+    "date": "2026-12-16",
+    "shift": "2nd",
+    "machine": "EXTRUDER",
+    "operator": "Brandon, Marcus",
+    "hours": 7.5,
+    "downtime_min": 0,
+    "reason": "",
+    "comment": "Did a screen change and a blade change"
+   },
+   {
+    "date": "2026-12-16",
+    "shift": "2nd",
+    "machine": "GRINDER",
+    "operator": "Tevin",
+    "hours": 5.5,
+    "downtime_min": 0,
+    "reason": "",
+    "comment": "Was waiting on maintenance to fix it"
+   },
+   {
+    "date": "2026-12-16",
+    "shift": "1st",
+    "machine": "GRINDER",
+    "operator": "Kemonica, Anthony",
+    "hours": 5.0,
+    "downtime_min": 0,
+    "reason": "",
+    "comment": "Had to shut down for blade change and for maintenance to fix the dust collection bags"
+   },
    {
     "date": "2026-12-15",
     "shift": "3rd",
@@ -982,39 +509,14 @@
     "downtime_min": 0,
     "reason": "",
     "comment": "Did a screen change and a blade change"
-   },
-   {
-    "date": "2026-12-10",
-    "shift": "3rd",
-    "machine": "EXTRUDER",
-    "operator": "Connor, James",
-    "hours": 7.0,
-    "downtime_min": 0,
-    "reason": "",
-    "comment": "Screen change and blade change at start"
-   },
-   {
-    "date": "2026-12-10",
-    "shift": "2nd",
-    "machine": "EXTRUDER",
-    "operator": "Brandon, Marcus",
-    "hours": 7.5,
-    "downtime_min": 0,
-    "reason": "",
-    "comment": "Did a screen change and a blade change"
-   },
-   {
-    "date": "2026-12-09",
-    "shift": "3rd",
-    "machine": "EXTRUDER",
-    "operator": "Connor, James",
-    "hours": 6.3,
-    "downtime_min": 30,
-    "reason": "Blades",
-    "comment": "Had to to do a blade change and drill dieface"
    }
   ],
   "notes": [
+   {
+    "date": "2026-12-16",
+    "shift": "2nd",
+    "note": "Devin was cleaning"
+   },
    {
     "date": "2026-12-15",
     "shift": "3rd",
@@ -1039,14 +541,111 @@
     "date": "2026-12-11",
     "shift": "2nd",
     "note": "Devin was cleaning"
-   },
-   {
-    "date": "2026-12-10",
-    "shift": "2nd",
-    "note": "Devin was cleaning outside"
    }
   ],
   "reports": [
+   {
+    "date": "2026-12-16",
+    "shift": "2nd",
+    "by": "Brandon",
+    "filed_at": "2026-12-16 21:39:06",
+    "source": "form",
+    "machines": [
+     {
+      "machine": "AUTO TIE BALER",
+      "machine_hours": 7.5,
+      "man_hours": 7.5,
+      "operators": "Steven",
+      "material": "Mixed plastic",
+      "downtime_min": 0,
+      "reason": "",
+      "comment": ""
+     },
+     {
+      "machine": "EXTRUDER",
+      "machine_hours": 7.5,
+      "man_hours": 14.5,
+      "operators": "Brandon, Marcus",
+      "material": "BOPP",
+      "downtime_min": 0,
+      "reason": "",
+      "comment": "Did a screen change and a blade change"
+     },
+     {
+      "machine": "GRINDER",
+      "machine_hours": 5.5,
+      "man_hours": 5.5,
+      "operators": "Tevin",
+      "material": "Hdpe",
+      "downtime_min": 0,
+      "reason": "",
+      "comment": "Was waiting on maintenance to fix it"
+     },
+     {
+      "machine": "GUILLOTINE",
+      "machine_hours": 7.5,
+      "man_hours": 7.5,
+      "operators": "Robion",
+      "material": "Hdpe/slicone bopp",
+      "downtime_min": 0,
+      "reason": "",
+      "comment": ""
+     }
+    ],
+    "notes": [
+     "Devin was cleaning"
+    ]
+   },
+   {
+    "date": "2026-12-16",
+    "shift": "1st",
+    "by": "Tim",
+    "filed_at": "2026-12-16 14:48:39",
+    "source": "form",
+    "machines": [
+     {
+      "machine": "AUTO TIE BALER",
+      "machine_hours": 7.25,
+      "man_hours": 7.25,
+      "operators": "Tony",
+      "material": "Cardboard",
+      "downtime_min": 0,
+      "reason": "",
+      "comment": ""
+     },
+     {
+      "machine": "EXTRUDER",
+      "machine_hours": 7.5,
+      "man_hours": 14.5,
+      "operators": "Daniel, Steven",
+      "material": "BOPP",
+      "downtime_min": 0,
+      "reason": "",
+      "comment": ""
+     },
+     {
+      "machine": "GRINDER",
+      "machine_hours": 5.0,
+      "man_hours": 8.0,
+      "operators": "Kemonica, Anthony",
+      "material": "HDPE",
+      "downtime_min": 0,
+      "reason": "",
+      "comment": "Had to shut down for blade change and for maintenance to fix the dust collection bags"
+     },
+     {
+      "machine": "GUILLOTINE",
+      "machine_hours": 7.25,
+      "man_hours": 7.25,
+      "operators": "Trevon",
+      "material": "BOPP/HDPE",
+      "downtime_min": 0,
+      "reason": "",
+      "comment": ""
+     }
+    ],
+    "notes": []
+   },
    {
     "date": "2026-12-15",
     "shift": "3rd",
@@ -2974,158 +2573,6 @@
       "machine": "GUILLOTINE",
       "machine_hours": 7.25,
       "man_hours": 7.28,
-      "operators": "Vince",
-      "material": "BOPP",
-      "downtime_min": 0,
-      "reason": "",
-      "comment": ""
-     }
-    ],
-    "notes": []
-   },
-   {
-    "date": "2026-11-19",
-    "shift": "3rd",
-    "by": "Connor",
-    "filed_at": "2026-11-20 05:21:31",
-    "source": "form",
-    "machines": [
-     {
-      "machine": "EXTRUDER",
-      "machine_hours": 5.3,
-      "man_hours": 10.6,
-      "operators": "Connor, James",
-      "material": "BOPP resin",
-      "downtime_min": 90,
-      "reason": "Other",
-      "comment": "2 screen changes 3 blade changes water filter change"
-     },
-     {
-      "machine": "GREEN MAX DENSIFIER (NEW)",
-      "machine_hours": 7.0,
-      "man_hours": 7.0,
-      "operators": "Darius",
-      "material": "Eps",
-      "downtime_min": 0,
-      "reason": "",
-      "comment": ""
-     },
-     {
-      "machine": "GUILLOTINE",
-      "machine_hours": 7.0,
-      "man_hours": 14.0,
-      "operators": "Daniel, Marcus",
-      "material": "BOPP",
-      "downtime_min": 0,
-      "reason": "",
-      "comment": ""
-     }
-    ],
-    "notes": []
-   },
-   {
-    "date": "2026-11-19",
-    "shift": "2nd",
-    "by": "Brandon",
-    "filed_at": "2026-11-19 22:06:15",
-    "source": "form",
-    "machines": [
-     {
-      "machine": "AUTO TIE BALER",
-      "machine_hours": 7.5,
-      "man_hours": 7.5,
-      "operators": "Steven",
-      "material": "Cores/ cardboard",
-      "downtime_min": 0,
-      "reason": "",
-      "comment": ""
-     },
-     {
-      "machine": "EXTRUDER",
-      "machine_hours": 7.5,
-      "man_hours": 14.5,
-      "operators": "Brandon, Marcus",
-      "material": "BOPP",
-      "downtime_min": 0,
-      "reason": "",
-      "comment": "Did a screen change and a blade change"
-     },
-     {
-      "machine": "GRINDER",
-      "machine_hours": 7.5,
-      "man_hours": 7.5,
-      "operators": "Tevin",
-      "material": "Ldpe",
-      "downtime_min": 0,
-      "reason": "",
-      "comment": ""
-     },
-     {
-      "machine": "GUILLOTINE",
-      "machine_hours": 7.5,
-      "man_hours": 7.5,
-      "operators": "Devin",
-      "material": "BOPP/ldpe",
-      "downtime_min": 0,
-      "reason": "",
-      "comment": ""
-     }
-    ],
-    "notes": [
-     "Andrew was unloading a trailer and getting material for the auto tie and the Guillotine"
-    ]
-   },
-   {
-    "date": "2026-11-19",
-    "shift": "1st",
-    "by": "Tim",
-    "filed_at": "2026-11-19 22:57:06",
-    "source": "form",
-    "machines": [
-     {
-      "machine": "AUTO TIE BALER",
-      "machine_hours": 7.25,
-      "man_hours": 7.25,
-      "operators": "Tony",
-      "material": "Cardboard",
-      "downtime_min": 0,
-      "reason": "",
-      "comment": ""
-     },
-     {
-      "machine": "EXTRUDER",
-      "machine_hours": 7.5,
-      "man_hours": 14.5,
-      "operators": "Daniel, Steven",
-      "material": "BOPP",
-      "downtime_min": 0,
-      "reason": "",
-      "comment": ""
-     },
-     {
-      "machine": "GREEN MAX DENSIFIER (NEW)",
-      "machine_hours": 5.0,
-      "man_hours": 5.0,
-      "operators": "Kemonica",
-      "material": "EPS fines",
-      "downtime_min": 0,
-      "reason": "",
-      "comment": ""
-     },
-     {
-      "machine": "GRINDER",
-      "machine_hours": 7.25,
-      "man_hours": 7.25,
-      "operators": "Anthony",
-      "material": "LDPE",
-      "downtime_min": 0,
-      "reason": "",
-      "comment": ""
-     },
-     {
-      "machine": "GUILLOTINE",
-      "machine_hours": 7.25,
-      "man_hours": 7.25,
       "operators": "Vince",
       "material": "BOPP",
       "downtime_min": 0,
@@ -5274,11 +4721,11 @@
    }
   ],
   "warnings": [
-   "3 weekend/closure shift-day(s) (30,373 lbs) kept on their own days"
+   "3 shift-day(s) with pounds entered on a job after another job took over its line (30,373 lbs), kept on the clock's shift"
   ]
  },
  "api_down_since": null,
  "failed_polls": 0,
  "last_error": "",
- "generated": "2026-12-16T06:10:47"
+ "generated": "2026-12-17T02:17:14"
 }
