@@ -122,11 +122,11 @@
   }
  ],
  "data_through": "2026-12-17",
- "last_poll": "2026-12-17T02:16:44",
- "last_snapshot": "2026-12-17T01:37:19",
- "polls": 13221,
+ "last_poll": "2026-12-17T22:17:30",
+ "last_snapshot": "2026-12-17T21:37:19",
+ "polls": 13343,
  "open_jobs": 7,
- "open_lbs": 73100,
+ "open_lbs": 125678,
  "from_date": "2026-08-24",
  "closures": [
   "2026-04-03",
@@ -140,76 +140,6 @@
   "2027-01-01"
  ],
  "awaiting": [
-  [
-   "2026-12-17",
-   "1st",
-   "AUTO TIE BALER"
-  ],
-  [
-   "2026-12-17",
-   "1st",
-   "EXTRUDER"
-  ],
-  [
-   "2026-12-17",
-   "1st",
-   "GREEN MAX DENSIFIER (NEW)"
-  ],
-  [
-   "2026-12-17",
-   "1st",
-   "GRINDER"
-  ],
-  [
-   "2026-12-17",
-   "1st",
-   "GUILLOTINE"
-  ],
-  [
-   "2026-12-17",
-   "1st",
-   "SHREDDER"
-  ],
-  [
-   "2026-12-17",
-   "1st",
-   "SMALL GRINDER"
-  ],
-  [
-   "2026-12-17",
-   "2nd",
-   "AUTO TIE BALER"
-  ],
-  [
-   "2026-12-17",
-   "2nd",
-   "EXTRUDER"
-  ],
-  [
-   "2026-12-17",
-   "2nd",
-   "GREEN MAX DENSIFIER (NEW)"
-  ],
-  [
-   "2026-12-17",
-   "2nd",
-   "GRINDER"
-  ],
-  [
-   "2026-12-17",
-   "2nd",
-   "GUILLOTINE"
-  ],
-  [
-   "2026-12-17",
-   "2nd",
-   "SHREDDER"
-  ],
-  [
-   "2026-12-17",
-   "2nd",
-   "SMALL GRINDER"
-  ],
   [
    "2026-12-17",
    "3rd",
@@ -261,10 +191,20 @@
     "date": "2026-12-17",
     "shifts": {
      "1st": {
-      "filed": false
+      "filed": true,
+      "by": "Tim",
+      "machines": 4,
+      "machine_hours": 25.5,
+      "man_hours": 32.5,
+      "downtime_min": 0
      },
      "2nd": {
-      "filed": false
+      "filed": true,
+      "by": "Brandon",
+      "machines": 4,
+      "machine_hours": 27.0,
+      "man_hours": 27.0,
+      "downtime_min": 0
      },
      "3rd": {
       "filed": false
@@ -291,7 +231,12 @@
       "downtime_min": 0
      },
      "3rd": {
-      "filed": false
+      "filed": true,
+      "by": "Connor",
+      "machines": 3,
+      "machine_hours": 19.0,
+      "man_hours": 19.0,
+      "downtime_min": 0
      }
     }
    },
@@ -406,10 +351,60 @@
     }
    }
   ],
-  "filed": 10,
-  "entries": 529,
-  "last_filed": "2026-12-16",
+  "filed": 13,
+  "entries": 540,
+  "last_filed": "2026-12-17",
   "recent": [
+   {
+    "date": "2026-12-17",
+    "shift": "2nd",
+    "machine": "EXTRUDER",
+    "operator": "Brandon, Marcus",
+    "hours": 7.5,
+    "downtime_min": 0,
+    "reason": "",
+    "comment": "Did a screen change and a blade change"
+   },
+   {
+    "date": "2026-12-17",
+    "shift": "2nd",
+    "machine": "GRINDER",
+    "operator": "Tevin",
+    "hours": 7.5,
+    "downtime_min": 0,
+    "reason": "",
+    "comment": "Had to go get material and have it cut"
+   },
+   {
+    "date": "2026-12-17",
+    "shift": "1st",
+    "machine": "AUTO TIE BALER",
+    "operator": "Tony",
+    "hours": 4.0,
+    "downtime_min": 0,
+    "reason": "",
+    "comment": "Ram rod disconnected had to reconnect"
+   },
+   {
+    "date": "2026-12-17",
+    "shift": "1st",
+    "machine": "EXTRUDER",
+    "operator": "Daniel, Steven",
+    "hours": 7.0,
+    "downtime_min": 0,
+    "reason": "",
+    "comment": "Belt motor went out had to manually dump"
+   },
+   {
+    "date": "2026-12-16",
+    "shift": "3rd",
+    "machine": "GRINDER",
+    "operator": "Darius",
+    "hours": 5.0,
+    "downtime_min": 0,
+    "reason": "",
+    "comment": "Was down because he switched from auto due to problems"
+   },
    {
     "date": "2026-12-16",
     "shift": "2nd",
@@ -459,59 +454,14 @@
     "downtime_min": 0,
     "reason": "",
     "comment": "Had something going on outside of work"
-   },
-   {
-    "date": "2026-12-15",
-    "shift": "2nd",
-    "machine": "EXTRUDER",
-    "operator": "Brandon, Marcus",
-    "hours": 7.5,
-    "downtime_min": 0,
-    "reason": "",
-    "comment": "Did a screen change a blade change and a drill out"
-   },
-   {
-    "date": "2026-12-14",
-    "shift": "2nd",
-    "machine": "EXTRUDER",
-    "operator": "Brandon, Marcus",
-    "hours": 7.5,
-    "downtime_min": 0,
-    "reason": "",
-    "comment": "Blower clogged did a blade change and a screen change"
-   },
-   {
-    "date": "2026-12-14",
-    "shift": "2nd",
-    "machine": "GRINDER",
-    "operator": "Tevin",
-    "hours": 7.5,
-    "downtime_min": 0,
-    "reason": "",
-    "comment": "Had to get the material cut"
-   },
-   {
-    "date": "2026-12-11",
-    "shift": "2nd",
-    "machine": "AUTO TIE BALER",
-    "operator": "Steven",
-    "hours": 7.5,
-    "downtime_min": 0,
-    "reason": "",
-    "comment": "Had to fill it up with Hydrolic fluid"
-   },
-   {
-    "date": "2026-12-11",
-    "shift": "2nd",
-    "machine": "EXTRUDER",
-    "operator": "Brandon, Marcus",
-    "hours": 7.5,
-    "downtime_min": 0,
-    "reason": "",
-    "comment": "Did a screen change and a blade change"
    }
   ],
   "notes": [
+   {
+    "date": "2026-12-17",
+    "shift": "2nd",
+    "note": "Devin was cleaning"
+   },
    {
     "date": "2026-12-16",
     "shift": "2nd",
@@ -536,14 +486,151 @@
     "date": "2026-12-14",
     "shift": "2nd",
     "note": "Devin was down stacking"
-   },
-   {
-    "date": "2026-12-11",
-    "shift": "2nd",
-    "note": "Devin was cleaning"
    }
   ],
   "reports": [
+   {
+    "date": "2026-12-17",
+    "shift": "2nd",
+    "by": "Brandon",
+    "filed_at": "2026-12-17 21:46:07",
+    "source": "form",
+    "machines": [
+     {
+      "machine": "AUTO TIE BALER",
+      "machine_hours": 4.5,
+      "man_hours": 4.5,
+      "operators": "Steven",
+      "material": "Cardboard",
+      "downtime_min": 0,
+      "reason": "",
+      "comment": ""
+     },
+     {
+      "machine": "EXTRUDER",
+      "machine_hours": 7.5,
+      "man_hours": 7.5,
+      "operators": "Brandon, Marcus",
+      "material": "BOPP",
+      "downtime_min": 0,
+      "reason": "",
+      "comment": "Did a screen change and a blade change"
+     },
+     {
+      "machine": "GRINDER",
+      "machine_hours": 7.5,
+      "man_hours": 7.5,
+      "operators": "Tevin",
+      "material": "Hdpe",
+      "downtime_min": 0,
+      "reason": "",
+      "comment": "Had to go get material and have it cut"
+     },
+     {
+      "machine": "GUILLOTINE",
+      "machine_hours": 7.5,
+      "man_hours": 7.5,
+      "operators": "Robion",
+      "material": "BOPP/hdpe",
+      "downtime_min": 0,
+      "reason": "",
+      "comment": ""
+     }
+    ],
+    "notes": [
+     "Devin was cleaning"
+    ]
+   },
+   {
+    "date": "2026-12-17",
+    "shift": "1st",
+    "by": "Tim",
+    "filed_at": "2026-12-17 16:03:13",
+    "source": "form",
+    "machines": [
+     {
+      "machine": "AUTO TIE BALER",
+      "machine_hours": 4.0,
+      "man_hours": 4.0,
+      "operators": "Tony",
+      "material": "Cardboard",
+      "downtime_min": 0,
+      "reason": "",
+      "comment": "Ram rod disconnected had to reconnect"
+     },
+     {
+      "machine": "EXTRUDER",
+      "machine_hours": 7.0,
+      "man_hours": 14.0,
+      "operators": "Daniel, Steven",
+      "material": "BOPP",
+      "downtime_min": 0,
+      "reason": "",
+      "comment": "Belt motor went out had to manually dump"
+     },
+     {
+      "machine": "GRINDER",
+      "machine_hours": 7.25,
+      "man_hours": 7.25,
+      "operators": "Anthony",
+      "material": "HDPE",
+      "downtime_min": 0,
+      "reason": "",
+      "comment": ""
+     },
+     {
+      "machine": "GUILLOTINE",
+      "machine_hours": 7.25,
+      "man_hours": 7.25,
+      "operators": "Trevon",
+      "material": "Hd",
+      "downtime_min": 0,
+      "reason": "",
+      "comment": ""
+     }
+    ],
+    "notes": []
+   },
+   {
+    "date": "2026-12-16",
+    "shift": "3rd",
+    "by": "Connor",
+    "filed_at": "2026-12-17 05:28:40",
+    "source": "form",
+    "machines": [
+     {
+      "machine": "EXTRUDER",
+      "machine_hours": 7.0,
+      "man_hours": 7.0,
+      "operators": "Connor, James",
+      "material": "BOPP resin",
+      "downtime_min": 0,
+      "reason": "",
+      "comment": ""
+     },
+     {
+      "machine": "GRINDER",
+      "machine_hours": 5.0,
+      "man_hours": 5.0,
+      "operators": "Darius",
+      "material": "Hdpe",
+      "downtime_min": 0,
+      "reason": "",
+      "comment": "Was down because he switched from auto due to problems"
+     },
+     {
+      "machine": "GUILLOTINE",
+      "machine_hours": 7.0,
+      "man_hours": 7.0,
+      "operators": "Marcus",
+      "material": "Hdpe pallets",
+      "downtime_min": 0,
+      "reason": "",
+      "comment": ""
+     }
+    ],
+    "notes": []
+   },
    {
     "date": "2026-12-16",
     "shift": "2nd",
@@ -4635,18 +4722,30 @@
     12166,
     8.0,
     0
+   ],
+   [
+    "2026-12-17",
+    3560,
+    4.0,
+    0
    ]
   ],
   "open_jobs": [
    {
     "job": 17182,
     "opened": "2026-12-15T13:26",
-    "lbs": 12166,
-    "bales": 8,
-    "last_entry": "2026-12-15T13:41"
+    "lbs": 15726,
+    "bales": 12,
+    "last_entry": "2026-12-17T08:27"
    }
   ],
   "entries": [
+   {
+    "t": "2026-12-17T08:27",
+    "job": 17182,
+    "lbs": 3560,
+    "bales": 4
+   },
    {
     "t": "2026-12-15T13:41",
     "job": 17182,
@@ -4712,12 +4811,6 @@
     "job": 17040,
     "lbs": 2382,
     "bales": 3
-   },
-   {
-    "t": "2026-12-02T13:13",
-    "job": 17040,
-    "lbs": 1590,
-    "bales": 1
    }
   ],
   "warnings": [
@@ -4727,5 +4820,5 @@
  "api_down_since": null,
  "failed_polls": 0,
  "last_error": "",
- "generated": "2026-12-17T02:17:14"
+ "generated": "2026-12-17T22:17:51"
 }
