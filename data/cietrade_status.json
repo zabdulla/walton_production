@@ -1,6 +1,18 @@
 {
  "shift_flags": [
   {
+   "date": "2026-12-19",
+   "shift": "1st",
+   "from_shift": "1st",
+   "kind": "weekend",
+   "machine": "EXTRUDER",
+   "job": 17177,
+   "lbs": 5485,
+   "windows": 4,
+   "first": "2026-12-19T07:16",
+   "last": "2026-12-19T11:55"
+  },
+  {
    "date": "2026-12-15",
    "shift": "1st",
    "from_shift": "1st",
@@ -107,26 +119,14 @@
    "windows": 1,
    "first": "2026-11-23T04:13",
    "last": "2026-11-23T04:22"
-  },
-  {
-   "date": "2026-11-21",
-   "shift": "1st",
-   "from_shift": "1st",
-   "kind": "weekend",
-   "machine": "EXTRUDER",
-   "job": 17164,
-   "lbs": 5828,
-   "windows": 4,
-   "first": "2026-11-21T07:43",
-   "last": "2026-11-21T12:00"
   }
  ],
- "data_through": "2026-12-18",
- "last_poll": "2026-12-18T18:25:08",
- "last_snapshot": "2026-12-18T17:44:49",
- "polls": 13463,
+ "data_through": "2026-12-19",
+ "last_poll": "2026-12-19T14:33:35",
+ "last_snapshot": "2026-12-19T11:55:49",
+ "polls": 13584,
  "open_jobs": 7,
- "open_lbs": 163061,
+ "open_lbs": 189010,
  "from_date": "2026-08-24",
  "closures": [
   "2026-04-03",
@@ -139,54 +139,32 @@
   "2026-12-25",
   "2027-01-01"
  ],
- "awaiting": [
-  [
-   "2026-12-18",
-   "3rd",
-   "AUTO TIE BALER"
-  ],
-  [
-   "2026-12-18",
-   "3rd",
-   "EXTRUDER"
-  ],
-  [
-   "2026-12-18",
-   "3rd",
-   "GREEN MAX DENSIFIER (NEW)"
-  ],
-  [
-   "2026-12-18",
-   "3rd",
-   "GRINDER"
-  ],
-  [
-   "2026-12-18",
-   "3rd",
-   "GUILLOTINE"
-  ],
-  [
-   "2026-12-18",
-   "3rd",
-   "SHREDDER"
-  ],
-  [
-   "2026-12-18",
-   "3rd",
-   "SMALL GRINDER"
-  ]
- ],
+ "awaiting": [],
  "warnings": [
   "ignored (no machine mapping): REPACKAGING",
   "4 job(s) left cieTrade's open list without a posting (deleted or moved?): 17156 (AUTO-TIE BALER, 0 lbs), 17161 (SHREDDER, 0 lbs), 17154 (SHREDDER, 0 lbs), 17155 (SHREDDER/GRINDER, 0 lbs); their last known output is kept and they no longer count as open",
   "12 window(s) where a job's output went DOWN between observations (deleted or re-weighed items); carried as negative pounds",
   "26 shift-day(s) with entries made during another shift's hours (79,984 lbs), credited to the shift on the clock",
-  "19 weekend/closure shift-day(s) (99,031 lbs) kept on their own days",
+  "20 weekend/closure shift-day(s) (104,516 lbs) kept on their own days",
   "2 shift-day(s) with pounds entered on a job after another job took over its line (2,988 lbs), kept on the clock's shift"
  ],
  "end_of_shift": {
-  "as_of": "2026-12-18",
+  "as_of": "2026-12-19",
   "days": [
+   {
+    "date": "2026-12-19",
+    "shifts": {
+     "1st": {
+      "filed": false
+     },
+     "2nd": {
+      "filed": false
+     },
+     "3rd": {
+      "filed": false
+     }
+    }
+   },
    {
     "date": "2026-12-18",
     "shifts": {
@@ -199,10 +177,20 @@
       "downtime_min": 0
      },
      "2nd": {
-      "filed": false
+      "filed": true,
+      "by": "Brandon",
+      "machines": 4,
+      "machine_hours": 29.0,
+      "man_hours": 37.0,
+      "downtime_min": 0
      },
      "3rd": {
-      "filed": false
+      "filed": true,
+      "by": "Brandon",
+      "machines": 4,
+      "machine_hours": 29.0,
+      "man_hours": 37.0,
+      "downtime_min": 0
      }
     }
    },
@@ -335,26 +323,32 @@
       "filed": false
      }
     }
-   },
-   {
-    "date": "2026-12-12",
-    "shifts": {
-     "1st": {
-      "filed": false
-     },
-     "2nd": {
-      "filed": false
-     },
-     "3rd": {
-      "filed": false
-     }
-    }
    }
   ],
-  "filed": 13,
-  "entries": 547,
+  "filed": 15,
+  "entries": 555,
   "last_filed": "2026-12-18",
   "recent": [
+   {
+    "date": "2026-12-18",
+    "shift": "3rd",
+    "machine": "EXTRUDER",
+    "operator": "Brandon, Marcus",
+    "hours": 6.5,
+    "downtime_min": 0,
+    "reason": "",
+    "comment": "Did a screen change and a blade change the heater band went out down for maintenance the cutter compactor backfilled"
+   },
+   {
+    "date": "2026-12-18",
+    "shift": "2nd",
+    "machine": "EXTRUDER",
+    "operator": "Brandon, Marcus",
+    "hours": 6.5,
+    "downtime_min": 0,
+    "reason": "",
+    "comment": "Did a screen change and a blade change the heater band went out down for maintenance the cutter compactor backfilled"
+   },
    {
     "date": "2026-12-17",
     "shift": "2nd",
@@ -434,29 +428,14 @@
     "downtime_min": 0,
     "reason": "",
     "comment": "Had to shut down for blade change and for maintenance to fix the dust collection bags"
-   },
-   {
-    "date": "2026-12-15",
-    "shift": "3rd",
-    "machine": "EXTRUDER",
-    "operator": "Connor, James",
-    "hours": 5.0,
-    "downtime_min": 120,
-    "reason": "",
-    "comment": "2 screen changes 3 blade changes"
-   },
-   {
-    "date": "2026-12-15",
-    "shift": "2nd",
-    "machine": "AUTO TIE BALER",
-    "operator": "Steven",
-    "hours": 5.5,
-    "downtime_min": 0,
-    "reason": "",
-    "comment": "Had something going on outside of work"
    }
   ],
   "notes": [
+   {
+    "date": "2026-12-18",
+    "shift": "3rd",
+    "note": "Devin was cleaning"
+   },
    {
     "date": "2026-12-17",
     "shift": "2nd",
@@ -481,14 +460,111 @@
     "date": "2026-12-14",
     "shift": "3rd",
     "note": "Darius moved material from one pallet to another and put red pallets on truck\nMarcus wrapped bopp boxes for shipment"
-   },
-   {
-    "date": "2026-12-14",
-    "shift": "2nd",
-    "note": "Devin was down stacking"
    }
   ],
   "reports": [
+   {
+    "date": "2026-12-18",
+    "shift": "3rd",
+    "by": "Brandon",
+    "filed_at": "2026-12-18 22:11:00",
+    "source": "form",
+    "machines": [
+     {
+      "machine": "AUTO TIE BALER",
+      "machine_hours": 7.5,
+      "man_hours": 7.5,
+      "operators": "Steven",
+      "material": "Mixed plastic",
+      "downtime_min": 0,
+      "reason": "",
+      "comment": ""
+     },
+     {
+      "machine": "EXTRUDER",
+      "machine_hours": 6.5,
+      "man_hours": 14.5,
+      "operators": "Brandon, Marcus",
+      "material": "BOPP",
+      "downtime_min": 0,
+      "reason": "",
+      "comment": "Did a screen change and a blade change the heater band went out down for maintenance the cutter compactor backfilled"
+     },
+     {
+      "machine": "GRINDER",
+      "machine_hours": 7.5,
+      "man_hours": 7.5,
+      "operators": "Tevin",
+      "material": "LDPE",
+      "downtime_min": 0,
+      "reason": "",
+      "comment": ""
+     },
+     {
+      "machine": "GUILLOTINE",
+      "machine_hours": 7.5,
+      "man_hours": 7.5,
+      "operators": "Robion",
+      "material": "BOPP/ldpe",
+      "downtime_min": 0,
+      "reason": "",
+      "comment": ""
+     }
+    ],
+    "notes": [
+     "Devin was cleaning"
+    ]
+   },
+   {
+    "date": "2026-12-18",
+    "shift": "2nd",
+    "by": "Brandon",
+    "filed_at": "2026-12-18 22:11:12",
+    "source": "form",
+    "machines": [
+     {
+      "machine": "AUTO TIE BALER",
+      "machine_hours": 7.5,
+      "man_hours": 7.5,
+      "operators": "Steven",
+      "material": "Mixed plastic",
+      "downtime_min": 0,
+      "reason": "",
+      "comment": ""
+     },
+     {
+      "machine": "EXTRUDER",
+      "machine_hours": 6.5,
+      "man_hours": 14.5,
+      "operators": "Brandon, Marcus",
+      "material": "BOPP",
+      "downtime_min": 0,
+      "reason": "",
+      "comment": "Did a screen change and a blade change the heater band went out down for maintenance the cutter compactor backfilled"
+     },
+     {
+      "machine": "GRINDER",
+      "machine_hours": 7.5,
+      "man_hours": 7.5,
+      "operators": "Tevin",
+      "material": "LDPE",
+      "downtime_min": 0,
+      "reason": "",
+      "comment": ""
+     },
+     {
+      "machine": "GUILLOTINE",
+      "machine_hours": 7.5,
+      "man_hours": 7.5,
+      "operators": "Robion",
+      "material": "BOPP/ldpe",
+      "downtime_min": 0,
+      "reason": "",
+      "comment": ""
+     }
+    ],
+    "notes": []
+   },
    {
     "date": "2026-12-18",
     "shift": "1st",
@@ -4774,5 +4850,5 @@
  "api_down_since": null,
  "failed_polls": 0,
  "last_error": "",
- "generated": "2026-12-18T18:25:37"
+ "generated": "2026-12-19T14:33:59"
 }
