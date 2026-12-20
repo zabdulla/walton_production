@@ -121,10 +121,10 @@
    "last": "2026-11-23T04:22"
   }
  ],
- "data_through": "2026-12-19",
- "last_poll": "2026-12-19T14:33:35",
- "last_snapshot": "2026-12-19T11:55:49",
- "polls": 13584,
+ "data_through": "2026-12-20",
+ "last_poll": "2026-12-20T10:42:47",
+ "last_snapshot": "2026-12-20T00:01:46",
+ "polls": 13705,
  "open_jobs": 7,
  "open_lbs": 189010,
  "from_date": "2026-08-24",
@@ -149,8 +149,22 @@
   "2 shift-day(s) with pounds entered on a job after another job took over its line (2,988 lbs), kept on the clock's shift"
  ],
  "end_of_shift": {
-  "as_of": "2026-12-19",
+  "as_of": "2026-12-20",
   "days": [
+   {
+    "date": "2026-12-20",
+    "shifts": {
+     "1st": {
+      "filed": false
+     },
+     "2nd": {
+      "filed": false
+     },
+     "3rd": {
+      "filed": false
+     }
+    }
+   },
    {
     "date": "2026-12-19",
     "shifts": {
@@ -307,20 +321,6 @@
       "machine_hours": 18.0,
       "man_hours": 25.0,
       "downtime_min": 0
-     }
-    }
-   },
-   {
-    "date": "2026-12-13",
-    "shifts": {
-     "1st": {
-      "filed": false
-     },
-     "2nd": {
-      "filed": false
-     },
-     "3rd": {
-      "filed": false
      }
     }
    }
@@ -2652,46 +2652,6 @@
      }
     ],
     "notes": []
-   },
-   {
-    "date": "2026-11-22",
-    "shift": "2nd",
-    "by": "Brandon",
-    "filed_at": "2026-11-22 21:57:39",
-    "source": "form",
-    "machines": [
-     {
-      "machine": "AUTO TIE BALER",
-      "machine_hours": 7.5,
-      "man_hours": 7.5,
-      "operators": "Steven",
-      "material": "BOPP",
-      "downtime_min": 0,
-      "reason": "",
-      "comment": ""
-     },
-     {
-      "machine": "EXTRUDER",
-      "machine_hours": 7.5,
-      "man_hours": 7.5,
-      "operators": "Brandon, Marcus",
-      "material": "BOPP",
-      "downtime_min": 0,
-      "reason": "",
-      "comment": "Had a wrap up and the shredder belt motor broke"
-     },
-     {
-      "machine": "GUILLOTINE",
-      "machine_hours": 7.5,
-      "man_hours": 7.5,
-      "operators": "Devin",
-      "material": "",
-      "downtime_min": 0,
-      "reason": "",
-      "comment": ""
-     }
-    ],
-    "notes": []
    }
   ]
  },
@@ -4850,5 +4810,5 @@
  "api_down_since": null,
  "failed_polls": 0,
  "last_error": "",
- "generated": "2026-12-19T14:33:59"
+ "generated": "2026-12-20T10:43:04"
 }
