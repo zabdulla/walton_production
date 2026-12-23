@@ -3,7 +3,7 @@ name: cieTrade poll
 # The poll log is the official data set; everything else is derived from it.
 # Every ten minutes, around the clock, this workflow:
 #   1. polls cieTrade (src/cietrade_poll.py) and republishes the Live card's gist;
-#   2. commits data/cietrade/ (polls.jsonl, snapshots/, posted.csv) to main —
+#   2. commits data/cietrade/ (polls.jsonl, snapshots/, posted.csv, api_calls.csv) to main —
 #      the runner is discarded after each run and the snapshots cannot be
 #      re-fetched;
 #   3. rebuilds the dashboards from the fresh poll log
@@ -110,7 +110,7 @@ jobs:
 
       - name: Commit the poll log
         run: |
-          git add data/cietrade/polls.jsonl data/cietrade/posted.csv data/cietrade/snapshots
+          git add data/cietrade/polls.jsonl data/cietrade/posted.csv data/cietrade/snapshots data/cietrade/api_calls.csv
           if git diff --cached --quiet; then
             echo "Nothing new to commit."
             exit 0

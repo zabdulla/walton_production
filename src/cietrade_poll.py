@@ -35,7 +35,8 @@ from pathlib import Path
 import pandas as pd
 
 from config import (
-    CIETRADE_DATA_DIR, CIETRADE_POSTED_LOOKBACK_DAYS, CIETRADE_SITES, LIVE_PAGE_COPY, PROJECT_ROOT,
+    CIETRADE_API_CALLS_PATH, CIETRADE_DATA_DIR, CIETRADE_POSTED_EVERY_MINUTES, CIETRADE_POSTED_LOOKBACK_DAYS,
+    CIETRADE_SITES, LIVE_PAGE_COPY, PROJECT_ROOT,
 )
 import cietrade_api as api
 import cietrade_live
@@ -55,21 +56,45 @@ def snapshot_hash(open_rows: pd.DataFrame) -> str:
     return hashlib.sha1(key.encode()).hexdigest()[:16]
 
 
-def last_poll(path: Path | None = None, ok_only: bool = False, lookback: int = 500) -> dict | None:
+def last_poll(path: Path | None = None, ok_only: bool = False, lookback: int = 500, having=None) -> dict | None:
     """The newest poll record; with ``ok_only`` the newest successful one (within the last
-    ``lookback`` lines), since a failed record carries no open-jobs hash to compare with."""
+    ``lookback`` lines), since a failed record carries no open-jobs hash to compare with.
+    ``having`` narrows further (a predicate on the record)."""
     path = path or POLLS
     if not path.exists():
         return None
     with path.open("rb") as fh:
-        tail = deque(fh, maxlen=lookback if ok_only else 1)
+        tail = deque(fh, maxlen=lookback if (ok_only or having) else 1)
     for line in reversed(tail):
         try:
             rec = json.loads(line.decode())
         except json.JSONDecodeError:
             continue
-        if not ok_only or rec.get("ok"):
+        if (not ok_only or rec.get("ok")) and (having is None or having(rec)):
             return rec
+    return None
+
+
+def postings_due(prev_ok: dict | None, open_ids: list[int], now: datetime, every_min: int = CIETRADE_POSTED_EVERY_MINUTES) -> str | None:
+    """Why this poll should re-read the postings, or None to skip the call.
+
+    Postings are slow to matter (the model spreads a posting's last pounds over the days
+    the job owned), so they are checked once an hour, plus whenever a job has left the
+    open list since the last good poll (a posting is the usual reason, and reading it at
+    once keeps the job from looking deleted)."""
+    if prev_ok is None:
+        return "first poll"
+    if "open_ids" not in prev_ok:
+        return "no open list to compare"
+    gone = sorted(set(prev_ok.get("open_ids") or []) - set(open_ids))
+    if gone:
+        return f"job(s) left the open list: {', '.join(map(str, gone))}"
+    last = last_poll(ok_only=True, having=lambda r: r.get("posted_checked", True))
+    if last is None:
+        return "no postings check on record"
+    age = now - datetime.strptime(last["ts"], "%Y-%m-%dT%H:%M:%S")
+    if age >= timedelta(minutes=every_min):
+        return f"last check {int(age.total_seconds() // 60)} min ago"
     return None
 
 
@@ -132,42 +157,57 @@ def rebuild_pilot() -> bool:
 
 def poll(dry_run: bool = False, backfill_posted: bool = False, fetch=None) -> dict:
     """One poll. ``fetch`` (creds, **filters) -> rows is injectable for tests."""
-    fetch = fetch or (lambda creds, **f: api.list_converting_jobs(creds, **f))
+    inner = fetch or (lambda creds, **f: api.list_converting_jobs(creds, **f))
+    n_calls = [0]
+
+    def fetch(creds, **f):                                        # every attempt counts, injected or real
+        n_calls[0] += 1
+        return inner(creds, **f)
     ts = datetime.now().replace(microsecond=0)
     prev = last_poll()
     if prev and prev.get("ts") and datetime.strptime(prev["ts"], "%Y-%m-%dT%H:%M:%S") >= ts:
         ts = datetime.strptime(prev["ts"], "%Y-%m-%dT%H:%M:%S") + timedelta(seconds=1)   # snapshots must never share a second
     rec: dict = {"ts": ts.strftime("%Y-%m-%dT%H:%M:%S"), "ok": False, "ms": 0, "changed": False, "error": None}
+    prev_ok = prev if (prev and prev.get("ok")) else last_poll(ok_only=True)   # a failed poll has no hash: compare with the last good one
     t0 = time.time()
     try:
         creds = api.load_credentials()
         open_rows = api.normalize(fetch(creds, Status="WORK"))
-        since = BACKFILL_FROM if backfill_posted else (ts - timedelta(days=CIETRADE_POSTED_LOOKBACK_DAYS)).strftime("%m/%d/%Y")
-        posted_rows = api.normalize(fetch(creds, Status="POSTED", DateFrom=since, **({} if backfill_posted else {"DateType": "POST"})))
+        open_ids = sorted(int(j) for j in pd.to_numeric(open_rows["Job No"], errors="coerce").dropna())
+        why = "backfill" if backfill_posted else postings_due(prev_ok, open_ids, ts)
+        posted_rows = None
+        if why:
+            since = BACKFILL_FROM if backfill_posted else (ts - timedelta(days=CIETRADE_POSTED_LOOKBACK_DAYS)).strftime("%m/%d/%Y")
+            posted_rows = api.normalize(fetch(creds, Status="POSTED", DateFrom=since, **({} if backfill_posted else {"DateType": "POST"})))
     except Exception as e:  # noqa: BLE001 — record the failure and move on
         rec["error"] = api.redact(f"{e.__class__.__name__}: {e}")
         rec["ms"] = int((time.time() - t0) * 1000)
+        rec["calls"] = n_calls[0]
         LOG.error("poll failed: %s", rec["error"])
         if not dry_run:
             _append_poll(rec)
+            api.record_calls("poll", CIETRADE_API_CALLS_PATH)
         return rec
     rec["ms"] = int((time.time() - t0) * 1000)
     site = open_rows[open_rows["Warehouse"].isin(CIETRADE_SITES)]
     h = snapshot_hash(open_rows)
-    prev_ok = prev if (prev and prev.get("ok")) else last_poll(ok_only=True)   # a failed poll has no hash: compare with the last good one
     first_today = prev_ok is None or str(prev_ok.get("ts", ""))[:10] != rec["ts"][:10]
     changed = first_today or prev_ok.get("open_hash") != h
     rec.update(ok=True, open_jobs=int(len(open_rows)), monroe_open=int(len(site)),
                open_lbs=float(site["Output Qty"].fillna(0).sum()), open_hash=h, changed=bool(changed),
-               posted_recent=int(len(posted_rows)))
+               open_ids=open_ids, posted_checked=bool(why), posted_why=why,
+               posted_recent=int(len(posted_rows)) if posted_rows is not None else None,
+               calls=n_calls[0])
     if dry_run:
         rec["dry_run"] = True
+        api.CALLS.clear()
         return rec
     if changed:
         append_snapshot(open_rows, ts)
-    if len(posted_rows):
+    if posted_rows is not None and len(posted_rows):
         rec.update(upsert_posted(posted_rows, ts))
     _append_poll(rec)
+    api.record_calls("poll", CIETRADE_API_CALLS_PATH)
     return rec
 
 
@@ -188,10 +228,11 @@ def main(argv: list[str] | None = None) -> int:
                         handlers=[logging.StreamHandler(sys.stdout)])
     rec = poll(dry_run=args.dry_run, backfill_posted=args.backfill_posted)
     if rec["ok"]:
-        LOG.info("open jobs %d (Monroe %d, %s lbs so far) · postings seen %d (new %d, changed %d) · %s · %d ms",
-                 rec["open_jobs"], rec["monroe_open"], f"{rec['open_lbs']:,.0f}", rec.get("posted_recent", 0),
-                 rec.get("posted_new", 0), rec.get("posted_changed", 0),
-                 "snapshot appended" if rec["changed"] else "no change", rec["ms"])
+        postings = (f"postings seen {rec.get('posted_recent', 0)} (new {rec.get('posted_new', 0)}, changed {rec.get('posted_changed', 0)}; {rec.get('posted_why')})"
+                    if rec.get("posted_checked") else "postings not checked this poll")
+        LOG.info("open jobs %d (Monroe %d, %s lbs so far) · %s · %s · %d API call(s) · %d ms",
+                 rec["open_jobs"], rec["monroe_open"], f"{rec['open_lbs']:,.0f}", postings,
+                 "snapshot appended" if rec["changed"] else "no change", rec.get("calls", 0), rec["ms"])
     if not args.dry_run:
         # Published after a failed poll as well: the feed then carries api_down_since and the error,
         # so the dashboard says "cieTrade unavailable since ..." instead of looking frozen.
