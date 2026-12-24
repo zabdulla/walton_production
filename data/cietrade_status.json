@@ -109,12 +109,12 @@
    "last": "2026-12-05T11:12"
   }
  ],
- "data_through": "2026-12-22",
- "last_poll": "2026-12-22T22:58:08",
- "last_snapshot": "2026-12-22T21:48:40",
- "polls": 14054,
+ "data_through": "2026-12-23",
+ "last_poll": "2026-12-23T19:05:29",
+ "last_snapshot": "2026-12-23T11:21:54",
+ "polls": 14174,
  "open_jobs": 7,
- "open_lbs": 289229,
+ "open_lbs": 309834,
  "from_date": "2026-08-24",
  "closures": [
   "2026-04-03",
@@ -129,37 +129,72 @@
  ],
  "awaiting": [
   [
-   "2026-12-22",
+   "2026-12-23",
+   "2nd",
+   "AUTO TIE BALER"
+  ],
+  [
+   "2026-12-23",
+   "2nd",
+   "EXTRUDER"
+  ],
+  [
+   "2026-12-23",
+   "2nd",
+   "GREEN MAX DENSIFIER (NEW)"
+  ],
+  [
+   "2026-12-23",
+   "2nd",
+   "GRINDER"
+  ],
+  [
+   "2026-12-23",
+   "2nd",
+   "GUILLOTINE"
+  ],
+  [
+   "2026-12-23",
+   "2nd",
+   "SHREDDER"
+  ],
+  [
+   "2026-12-23",
+   "2nd",
+   "SMALL GRINDER"
+  ],
+  [
+   "2026-12-23",
    "3rd",
    "AUTO TIE BALER"
   ],
   [
-   "2026-12-22",
+   "2026-12-23",
    "3rd",
    "EXTRUDER"
   ],
   [
-   "2026-12-22",
+   "2026-12-23",
    "3rd",
    "GREEN MAX DENSIFIER (NEW)"
   ],
   [
-   "2026-12-22",
+   "2026-12-23",
    "3rd",
    "GRINDER"
   ],
   [
-   "2026-12-22",
+   "2026-12-23",
    "3rd",
    "GUILLOTINE"
   ],
   [
-   "2026-12-22",
+   "2026-12-23",
    "3rd",
    "SHREDDER"
   ],
   [
-   "2026-12-22",
+   "2026-12-23",
    "3rd",
    "SMALL GRINDER"
   ]
@@ -173,8 +208,22 @@
   "2 shift-day(s) with pounds entered on a job after another job took over its line (2,988 lbs), kept on the clock's shift"
  ],
  "end_of_shift": {
-  "as_of": "2026-12-22",
+  "as_of": "2026-12-23",
   "days": [
+   {
+    "date": "2026-12-23",
+    "shifts": {
+     "1st": {
+      "filed": false
+     },
+     "2nd": {
+      "filed": false
+     },
+     "3rd": {
+      "filed": false
+     }
+    }
+   },
    {
     "date": "2026-12-22",
     "shifts": {
@@ -195,7 +244,12 @@
       "downtime_min": 0
      },
      "3rd": {
-      "filed": false
+      "filed": true,
+      "by": "Connor",
+      "machines": 2,
+      "machine_hours": 10.0,
+      "man_hours": 14.0,
+      "downtime_min": 0
      }
     }
    },
@@ -318,41 +372,22 @@
       "downtime_min": 0
      }
     }
-   },
-   {
-    "date": "2026-12-16",
-    "shifts": {
-     "1st": {
-      "filed": true,
-      "by": "Tim",
-      "machines": 4,
-      "machine_hours": 27.0,
-      "man_hours": 37.0,
-      "downtime_min": 0
-     },
-     "2nd": {
-      "filed": true,
-      "by": "Brandon",
-      "machines": 4,
-      "machine_hours": 28.0,
-      "man_hours": 35.0,
-      "downtime_min": 0
-     },
-     "3rd": {
-      "filed": true,
-      "by": "Connor",
-      "machines": 3,
-      "machine_hours": 19.0,
-      "man_hours": 19.0,
-      "downtime_min": 0
-     }
-    }
    }
   ],
-  "filed": 15,
-  "entries": 576,
+  "filed": 13,
+  "entries": 578,
   "last_filed": "2026-12-22",
   "recent": [
+   {
+    "date": "2026-12-22",
+    "shift": "3rd",
+    "machine": "EXTRUDER",
+    "operator": "Connor, James",
+    "hours": 4.0,
+    "downtime_min": 0,
+    "reason": "",
+    "comment": "Had no blades had to go through old blades 2 screen changes 4 blade changes"
+   },
    {
     "date": "2026-12-22",
     "shift": "2nd",
@@ -442,19 +477,14 @@
     "downtime_min": 0,
     "reason": "",
     "comment": "Ram rod disconnected had to reconnect"
-   },
-   {
-    "date": "2026-12-17",
-    "shift": "1st",
-    "machine": "EXTRUDER",
-    "operator": "Daniel, Steven",
-    "hours": 7.0,
-    "downtime_min": 0,
-    "reason": "",
-    "comment": "Belt motor went out had to manually dump"
    }
   ],
   "notes": [
+   {
+    "date": "2026-12-22",
+    "shift": "3rd",
+    "note": "Had Marcus clean and move boxes to the back"
+   },
    {
     "date": "2026-12-22",
     "shift": "2nd",
@@ -479,14 +509,41 @@
     "date": "2026-12-16",
     "shift": "2nd",
     "note": "Devin was cleaning"
-   },
-   {
-    "date": "2026-12-15",
-    "shift": "3rd",
-    "note": "Had Marcus and Darius clean and stack plastic forks on pallet and put red pallets on truck"
    }
   ],
   "reports": [
+   {
+    "date": "2026-12-22",
+    "shift": "3rd",
+    "by": "Connor",
+    "filed_at": "2026-12-23 05:21:31",
+    "source": "form",
+    "machines": [
+     {
+      "machine": "AUTO TIE BALER",
+      "machine_hours": 6.0,
+      "man_hours": 6.0,
+      "operators": "Darius",
+      "material": "SBS",
+      "downtime_min": 0,
+      "reason": "",
+      "comment": ""
+     },
+     {
+      "machine": "EXTRUDER",
+      "machine_hours": 4.0,
+      "man_hours": 8.0,
+      "operators": "Connor, James",
+      "material": "BOPP resin",
+      "downtime_min": 0,
+      "reason": "",
+      "comment": "Had no blades had to go through old blades 2 screen changes 4 blade changes"
+     }
+    ],
+    "notes": [
+     "Had Marcus clean and move boxes to the back"
+    ]
+   },
    {
     "date": "2026-12-22",
     "shift": "2nd",
@@ -4147,6 +4204,12 @@
     "3rd",
     "AUTO TIE BALER",
     2.0
+   ],
+   [
+    "2026-12-22",
+    "3rd",
+    "AUTO TIE BALER",
+    2.0
    ]
   ]
  },
@@ -4772,18 +4835,30 @@
     3560,
     4.0,
     0
+   ],
+   [
+    "2026-12-23",
+    18868,
+    13.0,
+    0
    ]
   ],
   "open_jobs": [
    {
     "job": 17182,
     "opened": "2026-12-15T13:26",
-    "lbs": 15726,
-    "bales": 12,
-    "last_entry": "2026-12-17T08:27"
+    "lbs": 34594,
+    "bales": 25,
+    "last_entry": "2026-12-23T10:50"
    }
   ],
   "entries": [
+   {
+    "t": "2026-12-23T10:50",
+    "job": 17182,
+    "lbs": 18868,
+    "bales": 13
+   },
    {
     "t": "2026-12-17T08:27",
     "job": 17182,
@@ -4849,12 +4924,6 @@
     "job": 17040,
     "lbs": 6736,
     "bales": 3
-   },
-   {
-    "t": "2026-12-02T13:23",
-    "job": 17040,
-    "lbs": 2382,
-    "bales": 3
    }
   ],
   "warnings": [
@@ -4864,5 +4933,5 @@
  "api_down_since": null,
  "failed_polls": 0,
  "last_error": "",
- "generated": "2026-12-22T22:58:24"
+ "generated": "2026-12-23T19:05:48"
 }
