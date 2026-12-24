@@ -121,6 +121,11 @@ def test_postings_are_read_hourly_or_when_a_job_leaves_the_open_list(poll_dirs, 
             return clock["now"].to_pydatetime()
     monkeypatch.setattr(poll, "datetime", FakeDT)
 
+    class FakeTime:                                               # the ledger stamps each call with time.strftime
+        time = staticmethod(api.time.time)
+        strftime = staticmethod(lambda fmt: clock["now"].strftime(fmt))
+    monkeypatch.setattr(api, "time", FakeTime)
+
     r1 = poll.poll(fetch=fetch)                                   # first poll: both calls
     assert r1["posted_checked"] and r1["posted_why"] == "first poll" and r1["calls"] == 2 and r1["open_ids"] == [1, 2]
     clock["now"] += pd.Timedelta(minutes=10)

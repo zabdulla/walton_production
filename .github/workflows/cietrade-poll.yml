@@ -110,7 +110,9 @@ jobs:
 
       - name: Commit the poll log
         run: |
-          git add data/cietrade/polls.jsonl data/cietrade/posted.csv data/cietrade/snapshots data/cietrade/api_calls.csv
+          git add data/cietrade/polls.jsonl data/cietrade/posted.csv data/cietrade/snapshots
+          # The call ledger exists once a poll has made a call; a run that fails before its first call leaves none.
+          [ -f data/cietrade/api_calls.csv ] && git add data/cietrade/api_calls.csv || true
           if git diff --cached --quiet; then
             echo "Nothing new to commit."
             exit 0
