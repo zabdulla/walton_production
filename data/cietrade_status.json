@@ -109,10 +109,10 @@
    "last": "2026-12-05T11:12"
   }
  ],
- "data_through": "2026-12-23",
- "last_poll": "2026-12-23T19:05:29",
- "last_snapshot": "2026-12-23T11:21:54",
- "polls": 14174,
+ "data_through": "2026-12-24",
+ "last_poll": "2026-12-24T15:10:47",
+ "last_snapshot": "2026-12-24T00:08:27",
+ "polls": 14294,
  "open_jobs": 7,
  "open_lbs": 309834,
  "from_date": "2026-08-24",
@@ -127,78 +127,7 @@
   "2026-12-25",
   "2027-01-01"
  ],
- "awaiting": [
-  [
-   "2026-12-23",
-   "2nd",
-   "AUTO TIE BALER"
-  ],
-  [
-   "2026-12-23",
-   "2nd",
-   "EXTRUDER"
-  ],
-  [
-   "2026-12-23",
-   "2nd",
-   "GREEN MAX DENSIFIER (NEW)"
-  ],
-  [
-   "2026-12-23",
-   "2nd",
-   "GRINDER"
-  ],
-  [
-   "2026-12-23",
-   "2nd",
-   "GUILLOTINE"
-  ],
-  [
-   "2026-12-23",
-   "2nd",
-   "SHREDDER"
-  ],
-  [
-   "2026-12-23",
-   "2nd",
-   "SMALL GRINDER"
-  ],
-  [
-   "2026-12-23",
-   "3rd",
-   "AUTO TIE BALER"
-  ],
-  [
-   "2026-12-23",
-   "3rd",
-   "EXTRUDER"
-  ],
-  [
-   "2026-12-23",
-   "3rd",
-   "GREEN MAX DENSIFIER (NEW)"
-  ],
-  [
-   "2026-12-23",
-   "3rd",
-   "GRINDER"
-  ],
-  [
-   "2026-12-23",
-   "3rd",
-   "GUILLOTINE"
-  ],
-  [
-   "2026-12-23",
-   "3rd",
-   "SHREDDER"
-  ],
-  [
-   "2026-12-23",
-   "3rd",
-   "SMALL GRINDER"
-  ]
- ],
+ "awaiting": [],
  "warnings": [
   "ignored (no machine mapping): REPACKAGING",
   "4 job(s) left cieTrade's open list without a posting (deleted or moved?): 17156 (AUTO-TIE BALER, 0 lbs), 17161 (SHREDDER, 0 lbs), 17154 (SHREDDER, 0 lbs), 17155 (SHREDDER/GRINDER, 0 lbs); their last known output is kept and they no longer count as open",
@@ -208,8 +137,22 @@
   "2 shift-day(s) with pounds entered on a job after another job took over its line (2,988 lbs), kept on the clock's shift"
  ],
  "end_of_shift": {
-  "as_of": "2026-12-23",
+  "as_of": "2026-12-24",
   "days": [
+   {
+    "date": "2026-12-24",
+    "shifts": {
+     "1st": {
+      "filed": false
+     },
+     "2nd": {
+      "filed": false
+     },
+     "3rd": {
+      "filed": false
+     }
+    }
+   },
    {
     "date": "2026-12-23",
     "shifts": {
@@ -343,38 +286,9 @@
       "downtime_min": 0
      }
     }
-   },
-   {
-    "date": "2026-12-17",
-    "shifts": {
-     "1st": {
-      "filed": true,
-      "by": "Tim",
-      "machines": 4,
-      "machine_hours": 25.5,
-      "man_hours": 32.5,
-      "downtime_min": 0
-     },
-     "2nd": {
-      "filed": true,
-      "by": "Brandon",
-      "machines": 4,
-      "machine_hours": 27.0,
-      "man_hours": 27.0,
-      "downtime_min": 0
-     },
-     "3rd": {
-      "filed": true,
-      "by": "Connor",
-      "machines": 3,
-      "machine_hours": 21.0,
-      "man_hours": 21.0,
-      "downtime_min": 0
-     }
-    }
    }
   ],
-  "filed": 13,
+  "filed": 10,
   "entries": 578,
   "last_filed": "2026-12-22",
   "recent": [
@@ -4933,5 +4847,5 @@
  "api_down_since": null,
  "failed_polls": 0,
  "last_error": "",
- "generated": "2026-12-23T19:05:48"
+ "generated": "2026-12-24T15:11:09"
 }
