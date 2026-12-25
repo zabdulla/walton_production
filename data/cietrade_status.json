@@ -109,10 +109,10 @@
    "last": "2026-12-05T11:12"
   }
  ],
- "data_through": "2026-12-24",
- "last_poll": "2026-12-24T15:10:47",
- "last_snapshot": "2026-12-24T00:08:27",
- "polls": 14294,
+ "data_through": "2026-12-25",
+ "last_poll": "2026-12-25T11:12:50",
+ "last_snapshot": "2026-12-25T00:01:54",
+ "polls": 14414,
  "open_jobs": 7,
  "open_lbs": 309834,
  "from_date": "2026-08-24",
@@ -137,8 +137,22 @@
   "2 shift-day(s) with pounds entered on a job after another job took over its line (2,988 lbs), kept on the clock's shift"
  ],
  "end_of_shift": {
-  "as_of": "2026-12-24",
+  "as_of": "2026-12-25",
   "days": [
+   {
+    "date": "2026-12-25",
+    "shifts": {
+     "1st": {
+      "filed": false
+     },
+     "2nd": {
+      "filed": false
+     },
+     "3rd": {
+      "filed": false
+     }
+    }
+   },
    {
     "date": "2026-12-24",
     "shifts": {
@@ -257,38 +271,9 @@
       "filed": false
      }
     }
-   },
-   {
-    "date": "2026-12-18",
-    "shifts": {
-     "1st": {
-      "filed": true,
-      "by": "Tim",
-      "machines": 4,
-      "machine_hours": 29.2,
-      "man_hours": 36.5,
-      "downtime_min": 0
-     },
-     "2nd": {
-      "filed": true,
-      "by": "Brandon",
-      "machines": 4,
-      "machine_hours": 29.0,
-      "man_hours": 37.0,
-      "downtime_min": 0
-     },
-     "3rd": {
-      "filed": true,
-      "by": "Brandon",
-      "machines": 4,
-      "machine_hours": 29.0,
-      "man_hours": 37.0,
-      "downtime_min": 0
-     }
-    }
    }
   ],
-  "filed": 10,
+  "filed": 7,
   "entries": 578,
   "last_filed": "2026-12-22",
   "recent": [
@@ -4847,5 +4832,5 @@
  "api_down_since": null,
  "failed_polls": 0,
  "last_error": "",
- "generated": "2026-12-24T15:11:09"
+ "generated": "2026-12-25T11:13:10"
 }
