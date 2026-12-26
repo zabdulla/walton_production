@@ -47,26 +47,20 @@ DEFAULT_WAREHOUSE = "Plus Monroe Warehouse"
 # ---------------------------------------------------------------- fetch
 
 def _get(creds: dict, endpoint: str, **params: Any) -> list[dict]:
-    q = {"UserID": creds["user_id"]}
-    q.update({k: str(v) for k, v in params.items() if v not in (None, "")})
-    url = f"{creds['base_url'].rstrip('/')}/{endpoint}?{urllib.parse.urlencode(q)}"
-    body = api._request(url, {"Authorization": f"Bearer {creds['api_key']}", "Accept": "application/json"})
-    data = json.loads(body)
-    if isinstance(data, dict):
-        data = [data]
-    if data and isinstance(data[0], dict) and ("ERROR" in data[0] or "INPUT ERROR" in data[0]):
-        raise api.CieTradeError(str(data[0].get("ERROR") or data[0].get("INPUT ERROR")))
-    return data
+    return api.request(creds, endpoint, **params)      # counted in the call ledger
 
 
 def fetch(days: int = 91, creds: dict | None = None) -> tuple[list[dict], list[dict]]:
     """(trading lines for PR worksheets received in the window, OPEN purchase orders of the last year)."""
     creds = creds or api.load_credentials()
     today = date.today()
-    lines = _get(creds, "TradingInquiry", Status="ALL", DateType="SHIP",
-                 DateFrom=(today - timedelta(days=days)).strftime("%m/%d/%Y"), DateTo=today.strftime("%m/%d/%Y"))
-    pos = _get(creds, "ListOrders", Source="PO", Status="OPEN",
-               DateFrom=(today - timedelta(days=365)).strftime("%m/%d/%Y"), DateTo=today.strftime("%m/%d/%Y"))
+    try:
+        lines = _get(creds, "TradingInquiry", Status="ALL", DateType="SHIP",
+                     DateFrom=(today - timedelta(days=days)).strftime("%m/%d/%Y"), DateTo=today.strftime("%m/%d/%Y"))
+        pos = _get(creds, "ListOrders", Source="PO", Status="OPEN",
+                   DateFrom=(today - timedelta(days=365)).strftime("%m/%d/%Y"), DateTo=today.strftime("%m/%d/%Y"))
+    finally:
+        api.record_calls("inbound")
     return [r for r in lines if str(r.get("WorksheetNo", "")).startswith("PR-")], pos
 
 

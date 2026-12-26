@@ -42,3 +42,16 @@ def tmp_data_dir(tmp_path: Path) -> Path:
     d = tmp_path / "data"
     d.mkdir()
     return d
+
+
+@pytest.fixture(autouse=True)
+def _cietrade_ledger_sandbox(tmp_path: Path, monkeypatch):
+    """cieTrade calls made by tests never reach the committed call ledger: the counters
+    start empty and the ledger path points into tmp_path for every test."""
+    import cietrade_api
+    import cietrade_poll
+    cietrade_api.CALLS.clear()
+    monkeypatch.setattr(cietrade_api, "CIETRADE_API_CALLS_PATH", tmp_path / "api_calls.csv")
+    monkeypatch.setattr(cietrade_poll, "CIETRADE_API_CALLS_PATH", tmp_path / "api_calls.csv")
+    yield
+    cietrade_api.CALLS.clear()
