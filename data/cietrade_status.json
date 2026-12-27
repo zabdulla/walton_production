@@ -109,10 +109,10 @@
    "last": "2026-12-05T11:12"
   }
  ],
- "data_through": "2026-12-26",
- "last_poll": "2026-12-26T07:18:14",
- "last_snapshot": "2026-12-26T00:02:47",
- "polls": 14534,
+ "data_through": "2026-12-27",
+ "last_poll": "2026-12-27T03:27:56",
+ "last_snapshot": "2026-12-27T00:07:58",
+ "polls": 14654,
  "open_jobs": 7,
  "open_lbs": 309834,
  "from_date": "2026-08-24",
@@ -137,8 +137,22 @@
   "2 shift-day(s) with pounds entered on a job after another job took over its line (2,988 lbs), kept on the clock's shift"
  ],
  "end_of_shift": {
-  "as_of": "2026-12-26",
+  "as_of": "2026-12-27",
   "days": [
+   {
+    "date": "2026-12-27",
+    "shifts": {
+     "1st": {
+      "filed": false
+     },
+     "2nd": {
+      "filed": false
+     },
+     "3rd": {
+      "filed": false
+     }
+    }
+   },
    {
     "date": "2026-12-26",
     "shifts": {
@@ -247,33 +261,9 @@
       "downtime_min": 0
      }
     }
-   },
-   {
-    "date": "2026-12-20",
-    "shifts": {
-     "1st": {
-      "filed": false
-     },
-     "2nd": {
-      "filed": true,
-      "by": "Brandon",
-      "machines": 3,
-      "machine_hours": 18.5,
-      "man_hours": 24.5,
-      "downtime_min": 0
-     },
-     "3rd": {
-      "filed": true,
-      "by": "Connor",
-      "machines": 2,
-      "machine_hours": 11.0,
-      "man_hours": 15.0,
-      "downtime_min": 180
-     }
-    }
    }
   ],
-  "filed": 7,
+  "filed": 5,
   "entries": 578,
   "last_filed": "2026-12-22",
   "recent": [
@@ -4832,5 +4822,5 @@
  "api_down_since": null,
  "failed_polls": 0,
  "last_error": "",
- "generated": "2026-12-26T07:18:45"
+ "generated": "2026-12-27T03:28:17"
 }
