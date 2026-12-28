@@ -1,6 +1,42 @@
 {
  "shift_flags": [
   {
+   "date": "2026-12-27",
+   "shift": "2nd",
+   "from_shift": "2nd",
+   "kind": "weekend",
+   "machine": "AUTO TIE BALER",
+   "job": 17184,
+   "lbs": 3142,
+   "windows": 2,
+   "first": "2026-12-27T21:28",
+   "last": "2026-12-27T21:46"
+  },
+  {
+   "date": "2026-12-27",
+   "shift": "2nd",
+   "from_shift": "2nd",
+   "kind": "weekend",
+   "machine": "EXTRUDER",
+   "job": 17177,
+   "lbs": 6494,
+   "windows": 2,
+   "first": "2026-12-27T15:02",
+   "last": "2026-12-27T20:55"
+  },
+  {
+   "date": "2026-12-27",
+   "shift": "2nd",
+   "from_shift": "2nd",
+   "kind": "weekend",
+   "machine": "GUILLOTINE",
+   "job": 17180,
+   "lbs": 2586,
+   "windows": 2,
+   "first": "2026-12-27T21:05",
+   "last": "2026-12-27T21:25"
+  },
+  {
    "date": "2026-12-20",
    "shift": "2nd",
    "from_shift": "2nd",
@@ -110,11 +146,11 @@
   }
  ],
  "data_through": "2026-12-27",
- "last_poll": "2026-12-27T03:27:56",
- "last_snapshot": "2026-12-27T00:07:58",
- "polls": 14654,
+ "last_poll": "2026-12-27T23:29:50",
+ "last_snapshot": "2026-12-27T21:46:21",
+ "polls": 14773,
  "open_jobs": 7,
- "open_lbs": 309834,
+ "open_lbs": 3142,
  "from_date": "2026-08-24",
  "closures": [
   "2026-04-03",
@@ -131,9 +167,9 @@
  "warnings": [
   "ignored (no machine mapping): REPACKAGING",
   "4 job(s) left cieTrade's open list without a posting (deleted or moved?): 17156 (AUTO-TIE BALER, 0 lbs), 17161 (SHREDDER, 0 lbs), 17154 (SHREDDER, 0 lbs), 17155 (SHREDDER/GRINDER, 0 lbs); their last known output is kept and they no longer count as open",
-  "12 window(s) where a job's output went DOWN between observations (deleted or re-weighed items); carried as negative pounds",
+  "13 window(s) where a job's output went DOWN between observations (deleted or re-weighed items); carried as negative pounds",
   "26 shift-day(s) with entries made during another shift's hours (79,984 lbs), credited to the shift on the clock",
-  "24 weekend/closure shift-day(s) (114,872 lbs) kept on their own days",
+  "27 weekend/closure shift-day(s) (127,094 lbs) kept on their own days",
   "2 shift-day(s) with pounds entered on a job after another job took over its line (2,988 lbs), kept on the clock's shift"
  ],
  "end_of_shift": {
@@ -146,7 +182,12 @@
       "filed": false
      },
      "2nd": {
-      "filed": false
+      "filed": true,
+      "by": "Brandon",
+      "machines": 3,
+      "machine_hours": 20.5,
+      "man_hours": 27.5,
+      "downtime_min": 0
      },
      "3rd": {
       "filed": false
@@ -263,10 +304,20 @@
     }
    }
   ],
-  "filed": 5,
-  "entries": 578,
-  "last_filed": "2026-12-22",
+  "filed": 6,
+  "entries": 581,
+  "last_filed": "2026-12-27",
   "recent": [
+   {
+    "date": "2026-12-27",
+    "shift": "2nd",
+    "machine": "EXTRUDER",
+    "operator": "Brandon, Marcus",
+    "hours": 7.5,
+    "downtime_min": 0,
+    "reason": "",
+    "comment": "Did 3 screen changes and a blade change had to wait for the cutter compactor temperature to get up"
+   },
    {
     "date": "2026-12-22",
     "shift": "3rd",
@@ -356,19 +407,14 @@
     "downtime_min": 0,
     "reason": "",
     "comment": "Had to go get material and have it cut"
-   },
-   {
-    "date": "2026-12-17",
-    "shift": "1st",
-    "machine": "AUTO TIE BALER",
-    "operator": "Tony",
-    "hours": 4.0,
-    "downtime_min": 0,
-    "reason": "",
-    "comment": "Ram rod disconnected had to reconnect"
    }
   ],
   "notes": [
+   {
+    "date": "2026-12-27",
+    "shift": "2nd",
+    "note": "Devin was cleaning"
+   },
    {
     "date": "2026-12-22",
     "shift": "3rd",
@@ -393,14 +439,51 @@
     "date": "2026-12-17",
     "shift": "2nd",
     "note": "Devin was cleaning"
-   },
-   {
-    "date": "2026-12-16",
-    "shift": "2nd",
-    "note": "Devin was cleaning"
    }
   ],
   "reports": [
+   {
+    "date": "2026-12-27",
+    "shift": "2nd",
+    "by": "Brandon",
+    "filed_at": "2026-12-27 21:36:12",
+    "source": "form",
+    "machines": [
+     {
+      "machine": "AUTO TIE BALER",
+      "machine_hours": 5.5,
+      "man_hours": 5.5,
+      "operators": "Steven",
+      "material": "Cardboard",
+      "downtime_min": 0,
+      "reason": "",
+      "comment": ""
+     },
+     {
+      "machine": "EXTRUDER",
+      "machine_hours": 7.5,
+      "man_hours": 14.5,
+      "operators": "Brandon, Marcus",
+      "material": "BOPP",
+      "downtime_min": 0,
+      "reason": "",
+      "comment": "Did 3 screen changes and a blade change had to wait for the cutter compactor temperature to get up"
+     },
+     {
+      "machine": "GUILLOTINE",
+      "machine_hours": 7.5,
+      "man_hours": 7.5,
+      "operators": "Robion",
+      "material": "BOPP",
+      "downtime_min": 0,
+      "reason": "",
+      "comment": ""
+     }
+    ],
+    "notes": [
+     "Devin was cleaning"
+    ]
+   },
    {
     "date": "2026-12-22",
     "shift": "3rd",
@@ -4734,11 +4817,11 @@
   ],
   "open_jobs": [
    {
-    "job": 17182,
-    "opened": "2026-12-15T13:26",
-    "lbs": 34594,
-    "bales": 25,
-    "last_entry": "2026-12-23T10:50"
+    "job": 17187,
+    "opened": "2026-12-27T21:36",
+    "lbs": 0,
+    "bales": 0,
+    "last_entry": null
    }
   ],
   "entries": [
@@ -4822,5 +4905,5 @@
  "api_down_since": null,
  "failed_polls": 0,
  "last_error": "",
- "generated": "2026-12-27T03:28:17"
+ "generated": "2026-12-27T23:30:09"
 }
