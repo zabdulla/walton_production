@@ -169,12 +169,12 @@
    "last": "2026-12-05T11:12"
   }
  ],
- "data_through": "2026-12-28",
- "last_poll": "2026-12-28T19:32:58",
- "last_snapshot": "2026-12-28T19:32:58",
- "polls": 14892,
+ "data_through": "2026-12-29",
+ "last_poll": "2026-12-29T15:39:24",
+ "last_snapshot": "2026-12-29T15:08:49",
+ "polls": 15003,
  "open_jobs": 7,
- "open_lbs": 32066,
+ "open_lbs": 66695,
  "from_date": "2026-08-24",
  "closures": [
   "2026-04-03",
@@ -189,37 +189,37 @@
  ],
  "awaiting": [
   [
-   "2026-12-28",
+   "2026-12-29",
    "3rd",
    "AUTO TIE BALER"
   ],
   [
-   "2026-12-28",
+   "2026-12-29",
    "3rd",
    "EXTRUDER"
   ],
   [
-   "2026-12-28",
+   "2026-12-29",
    "3rd",
    "GREEN MAX DENSIFIER (NEW)"
   ],
   [
-   "2026-12-28",
+   "2026-12-29",
    "3rd",
    "GRINDER"
   ],
   [
-   "2026-12-28",
+   "2026-12-29",
    "3rd",
    "GUILLOTINE"
   ],
   [
-   "2026-12-28",
+   "2026-12-29",
    "3rd",
    "SHREDDER"
   ],
   [
-   "2026-12-28",
+   "2026-12-29",
    "3rd",
    "SMALL GRINDER"
   ]
@@ -233,8 +233,27 @@
   "2 shift-day(s) with pounds entered on a job after another job took over its line (2,988 lbs), kept on the clock's shift"
  ],
  "end_of_shift": {
-  "as_of": "2026-12-28",
+  "as_of": "2026-12-29",
   "days": [
+   {
+    "date": "2026-12-29",
+    "shifts": {
+     "1st": {
+      "filed": true,
+      "by": "Tim",
+      "machines": 2,
+      "machine_hours": 10.5,
+      "man_hours": 14.0,
+      "downtime_min": 120
+     },
+     "2nd": {
+      "filed": false
+     },
+     "3rd": {
+      "filed": false
+     }
+    }
+   },
    {
     "date": "2026-12-28",
     "shifts": {
@@ -247,10 +266,20 @@
       "downtime_min": 0
      },
      "2nd": {
-      "filed": false
+      "filed": true,
+      "by": "Brandon",
+      "machines": 4,
+      "machine_hours": 30.0,
+      "man_hours": 37.0,
+      "downtime_min": 0
      },
      "3rd": {
-      "filed": false
+      "filed": true,
+      "by": "Connor",
+      "machines": 2,
+      "machine_hours": 14.0,
+      "man_hours": 14.0,
+      "downtime_min": 0
      }
     }
    },
@@ -333,41 +362,32 @@
       "filed": false
      }
     }
-   },
-   {
-    "date": "2026-12-22",
-    "shifts": {
-     "1st": {
-      "filed": true,
-      "by": "Tim",
-      "machines": 5,
-      "machine_hours": 31.2,
-      "man_hours": 38.2,
-      "downtime_min": 0
-     },
-     "2nd": {
-      "filed": true,
-      "by": "Brandon",
-      "machines": 4,
-      "machine_hours": 29.0,
-      "man_hours": 36.0,
-      "downtime_min": 0
-     },
-     "3rd": {
-      "filed": true,
-      "by": "Connor",
-      "machines": 2,
-      "machine_hours": 10.0,
-      "man_hours": 14.0,
-      "downtime_min": 0
-     }
-    }
    }
   ],
   "filed": 6,
-  "entries": 587,
-  "last_filed": "2026-12-28",
+  "entries": 595,
+  "last_filed": "2026-12-29",
   "recent": [
+   {
+    "date": "2026-12-29",
+    "shift": "1st",
+    "machine": "EXTRUDER",
+    "operator": "Steven, Anthony",
+    "hours": 6.5,
+    "downtime_min": 120,
+    "reason": "Breakdown",
+    "comment": "Had trouble with the cutter compactor and had 1 wrap up"
+   },
+   {
+    "date": "2026-12-28",
+    "shift": "2nd",
+    "machine": "EXTRUDER",
+    "operator": "Brandon, Marcus",
+    "hours": 7.5,
+    "downtime_min": 0,
+    "reason": "",
+    "comment": "Had Ld on the belt had to keep doing drill outs did 2 screen changes and a blade change"
+   },
    {
     "date": "2026-12-27",
     "shift": "3rd",
@@ -447,29 +467,14 @@
     "downtime_min": 0,
     "reason": "",
     "comment": "Did a screen change and a blade change the heater band went out down for maintenance the cutter compactor backfilled"
-   },
-   {
-    "date": "2026-12-18",
-    "shift": "2nd",
-    "machine": "EXTRUDER",
-    "operator": "Brandon, Marcus",
-    "hours": 6.5,
-    "downtime_min": 0,
-    "reason": "",
-    "comment": "Did a screen change and a blade change the heater band went out down for maintenance the cutter compactor backfilled"
-   },
-   {
-    "date": "2026-12-17",
-    "shift": "2nd",
-    "machine": "EXTRUDER",
-    "operator": "Brandon, Marcus",
-    "hours": 7.5,
-    "downtime_min": 0,
-    "reason": "",
-    "comment": "Did a screen change and a blade change"
    }
   ],
   "notes": [
+   {
+    "date": "2026-12-28",
+    "shift": "2nd",
+    "note": "Devin was cleaning"
+   },
    {
     "date": "2026-12-27",
     "shift": "2nd",
@@ -494,14 +499,121 @@
     "date": "2026-12-18",
     "shift": "3rd",
     "note": "Devin was cleaning"
-   },
-   {
-    "date": "2026-12-17",
-    "shift": "2nd",
-    "note": "Devin was cleaning"
    }
   ],
   "reports": [
+   {
+    "date": "2026-12-29",
+    "shift": "1st",
+    "by": "Tim",
+    "filed_at": "2026-12-29 13:53:48",
+    "source": "form",
+    "machines": [
+     {
+      "machine": "EXTRUDER",
+      "machine_hours": 6.5,
+      "man_hours": 10.0,
+      "operators": "Steven, Anthony",
+      "material": "BOPP",
+      "downtime_min": 120,
+      "reason": "Breakdown",
+      "comment": "Had trouble with the cutter compactor and had 1 wrap up"
+     },
+     {
+      "machine": "GRINDER",
+      "machine_hours": 4.0,
+      "man_hours": 4.0,
+      "operators": "Anthony",
+      "material": "Caps",
+      "downtime_min": 0,
+      "reason": "",
+      "comment": ""
+     }
+    ],
+    "notes": []
+   },
+   {
+    "date": "2026-12-28",
+    "shift": "3rd",
+    "by": "Connor",
+    "filed_at": "2026-12-29 05:24:50",
+    "source": "form",
+    "machines": [
+     {
+      "machine": "AUTO TIE BALER",
+      "machine_hours": 7.0,
+      "man_hours": 7.0,
+      "operators": "Darius",
+      "material": "LDPE Cardboard",
+      "downtime_min": 0,
+      "reason": "",
+      "comment": ""
+     },
+     {
+      "machine": "EXTRUDER",
+      "machine_hours": 7.0,
+      "man_hours": 7.0,
+      "operators": "James, Marcus",
+      "material": "BOPP resin",
+      "downtime_min": 0,
+      "reason": "",
+      "comment": ""
+     }
+    ],
+    "notes": []
+   },
+   {
+    "date": "2026-12-28",
+    "shift": "2nd",
+    "by": "Brandon",
+    "filed_at": "2026-12-28 21:40:41",
+    "source": "form",
+    "machines": [
+     {
+      "machine": "AUTO TIE BALER",
+      "machine_hours": 7.5,
+      "man_hours": 7.5,
+      "operators": "Steven",
+      "material": "LDPE",
+      "downtime_min": 0,
+      "reason": "",
+      "comment": ""
+     },
+     {
+      "machine": "EXTRUDER",
+      "machine_hours": 7.5,
+      "man_hours": 14.5,
+      "operators": "Brandon, Marcus",
+      "material": "BOPP",
+      "downtime_min": 0,
+      "reason": "",
+      "comment": "Had Ld on the belt had to keep doing drill outs did 2 screen changes and a blade change"
+     },
+     {
+      "machine": "GRINDER",
+      "machine_hours": 7.5,
+      "man_hours": 7.5,
+      "operators": "Tevin",
+      "material": "LDPE/ppregrind",
+      "downtime_min": 0,
+      "reason": "",
+      "comment": ""
+     },
+     {
+      "machine": "GUILLOTINE",
+      "machine_hours": 7.5,
+      "man_hours": 7.5,
+      "operators": "Robion",
+      "material": "LDPE",
+      "downtime_min": 0,
+      "reason": "",
+      "comment": ""
+     }
+    ],
+    "notes": [
+     "Devin was cleaning"
+    ]
+   },
    {
     "date": "2026-12-28",
     "shift": "1st",
@@ -2623,130 +2735,6 @@
     "notes": [
      "Steven b was deboxing"
     ]
-   },
-   {
-    "date": "2026-12-01",
-    "shift": "3rd",
-    "by": "Connor",
-    "filed_at": "2026-12-02 05:06:07",
-    "source": "form",
-    "machines": [
-     {
-      "machine": "EXTRUDER",
-      "machine_hours": 6.0,
-      "man_hours": 6.0,
-      "operators": "Connor, James",
-      "material": "BOPP resin",
-      "downtime_min": 60,
-      "reason": "",
-      "comment": "Screen and blade change and find boxes"
-     },
-     {
-      "machine": "GUILLOTINE",
-      "machine_hours": 7.0,
-      "man_hours": 7.0,
-      "operators": "Marcus",
-      "material": "BOPP",
-      "downtime_min": 0,
-      "reason": "",
-      "comment": ""
-     }
-    ],
-    "notes": [
-     "Darius sorted the paper plates into boxes"
-    ]
-   },
-   {
-    "date": "2026-12-01",
-    "shift": "2nd",
-    "by": "Brandon",
-    "filed_at": "2026-12-01 21:24:06",
-    "source": "form",
-    "machines": [
-     {
-      "machine": "EXTRUDER",
-      "machine_hours": 7.5,
-      "man_hours": 14.5,
-      "operators": "Brandon, Marcus robion",
-      "material": "BOPP",
-      "downtime_min": 0,
-      "reason": "",
-      "comment": "Did a blade change and a screen change had a wrap up and the cutter compactor backfilled"
-     },
-     {
-      "machine": "GRINDER",
-      "machine_hours": 7.5,
-      "man_hours": 7.5,
-      "operators": "Tevin",
-      "material": "LDPE",
-      "downtime_min": 0,
-      "reason": "",
-      "comment": ""
-     },
-     {
-      "machine": "GUILLOTINE",
-      "machine_hours": 7.5,
-      "man_hours": 7.5,
-      "operators": "Devin",
-      "material": "BOPP",
-      "downtime_min": 0,
-      "reason": "",
-      "comment": ""
-     }
-    ],
-    "notes": [
-     "Steven b was moving the stuff at the densifire into a Gaylord"
-    ]
-   },
-   {
-    "date": "2026-12-01",
-    "shift": "1st",
-    "by": "Tim",
-    "filed_at": "2026-12-01 13:27:19",
-    "source": "form",
-    "machines": [
-     {
-      "machine": "AUTO TIE BALER",
-      "machine_hours": 7.25,
-      "man_hours": 7.25,
-      "operators": "Tony",
-      "material": "LDPE",
-      "downtime_min": 0,
-      "reason": "",
-      "comment": ""
-     },
-     {
-      "machine": "EXTRUDER",
-      "machine_hours": 7.5,
-      "man_hours": 21.75,
-      "operators": "Daniel, Steven, Anthony",
-      "material": "BOPP",
-      "downtime_min": 0,
-      "reason": "",
-      "comment": ""
-     },
-     {
-      "machine": "GRINDER",
-      "machine_hours": 4.0,
-      "man_hours": 4.0,
-      "operators": "Jay",
-      "material": "PP",
-      "downtime_min": 0,
-      "reason": "",
-      "comment": "Had to share tilt lift with extruder"
-     },
-     {
-      "machine": "GUILLOTINE",
-      "machine_hours": 7.25,
-      "man_hours": 7.25,
-      "operators": "Trevon",
-      "material": "BOPP",
-      "downtime_min": 0,
-      "reason": "",
-      "comment": ""
-     }
-    ],
-    "notes": []
    }
   ]
  },
@@ -4206,6 +4194,12 @@
     "3rd",
     "AUTO TIE BALER",
     3.0
+   ],
+   [
+    "2026-12-28",
+    "3rd",
+    "AUTO TIE BALER",
+    3.0
    ]
   ]
  },
@@ -4929,5 +4923,5 @@
  "api_down_since": null,
  "failed_polls": 0,
  "last_error": "",
- "generated": "2026-12-28T19:33:29"
+ "generated": "2026-12-29T15:39:47"
 }
