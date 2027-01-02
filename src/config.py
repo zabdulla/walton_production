@@ -356,8 +356,10 @@ BALE_MACHINES: tuple[str, ...] = ("AUTO TIE BALER", "BALER 1", "BALER 2")
 BALE_LBS_RANGE = (500, 2500)
 BALE_TYPICAL_LBS = 1200          # used until a machine has enough counted bales of its own
 
-CIETRADE_POSTED_LOOKBACK_DAYS = 14                        # each poll re-reads postings this far back
+CIETRADE_POSTED_LOOKBACK_DAYS = 14                        # a postings check re-reads this far back
+CIETRADE_POSTED_EVERY_MINUTES = 60                        # postings are checked this often, and whenever a job leaves the open list
 CIETRADE_POLL_INTERVAL_MIN = 10
+CIETRADE_API_CALLS_PATH = DATA_DIR / "cietrade" / "api_calls.csv"   # one row per day, program and endpoint (committed)
 
 # First production day fed by cieTrade instead of the hand-built workbooks
 # (the last workbook covers Fri 2026-08-21). Rows from this date on are

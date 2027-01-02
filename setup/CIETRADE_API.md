@@ -35,7 +35,9 @@ every poll.** The poller runs every 10 minutes, around the clock, in GitHub Acti
 dashboards were rebuilt only once a day at 07:30 by another launchd job. Each cloud run now:
 
 1. fetches every unposted job (`Status=WORK`) — the open-jobs snapshot;
-2. fetches jobs posted in the last 14 days (`DateType=POST`);
+2. once an hour, and whenever a job has left the open list since the last good poll (it
+   was posted, or deleted), fetches jobs posted in the last 14 days (`DateType=POST`);
+   otherwise the postings call is skipped (`CIETRADE_POSTED_EVERY_MINUTES`);
 3. appends one line to `data/cietrade/polls.jsonl` (also on failure);
 4. when the open-jobs list differs from the previous poll, appends it to
    `data/cietrade/snapshots/<date>.csv` stamped with the poll time;
@@ -79,6 +81,32 @@ The landing file itself stays out of the repo (operator names). See `setup/LABOR
 
 `--backfill-posted` fetches every posting since 2026-01-01 (run once; done 2026-09-17).
 `--dry-run` calls the API and writes nothing.
+
+## API call budget
+
+cieTrade meters API calls per login, so every call this repository makes is counted.
+Everything goes through `cietrade_api.request()`, which appends to an in-process list; a
+program flushes it with `cietrade_api.record_calls(<program>)` into
+`data/cietrade/api_calls.csv`, one row per day, program and endpoint (calls, failures, rows
+returned, milliseconds). The poll run commits the ledger with the poll log. Each poll record
+also carries `calls` (attempted this poll), `posted_checked` and `posted_why`.
+
+    python3 src/cietrade_api.py --usage      # calls today, last 7 and 30 days, by endpoint
+
+Who calls what, as of December 2026:
+
+| Program | Endpoint | When | Calls |
+|---|---|---|---|
+| `cietrade_poll.py` (Actions, every ~10 min) | `ListConvertingJobs` `Status=WORK` | every poll | ~150/day |
+| `cietrade_poll.py` | `ListConvertingJobs` `Status=POSTED` | hourly, or when a job leaves the open list | ~30/day (was ~150) |
+| `cietrade_inbound.py` (by hand) | `TradingInquiry`, `ListOrders` | each run | 2 |
+| `explorations/cietrade_ops/explore.py` (by hand) | many | probing only | — |
+
+Nothing else in this repository calls cieTrade: the daily build, the digest, the dashboards
+and the weekly run work from the committed files. Until 2026-12-23 the poller read the
+postings on every poll (about 300 calls a day, 8,400 a month); the hourly check brings the
+poller to about 180 a day. A new caller must use `request()` and flush the ledger, so the
+count stays complete.
 
 ## The model — `src/cietrade_model.py`
 
